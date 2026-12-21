@@ -1,0 +1,12 @@
+{
+  "source": "Zenodo 19239342 flank-wear microscopic (104 inserts / 277 imgs)",
+  "mapping": "expert 1/2/3 -> 轻微/中等/严重",
+  "train_n": 221,
+  "val_n": 52,
+  "val_acc": 0.8077,
+  "best_epoch": 40,
+  "vb_mean_um": 1231.87,
+  "vb_std_um": 540.44,
+  "epochs": 60,
+  "vb_w": 0.3
+}

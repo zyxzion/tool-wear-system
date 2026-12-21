@@ -1,0 +1,268 @@
+{
+  "generated_at": "2026-11-21 16:58:52",
+  "method": "FastAPI TestClient 进程内调用，临时 SQLite 库与临时上传目录；计时不含网络传输，每类接口先预热一次以排除权重加载等首次开销。",
+  "environment": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "cpu": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "cpu_cores": 12,
+    "python": "3.13.2",
+    "fastapi": "0.162.5",
+    "sqlalchemy": "2.0.51",
+    "torch": "2.9.1+cpu",
+    "inference_device": "CPU（未启用 GPU）",
+    "database": "SQLite 临时库",
+    "test_image": "T1R2B1.jpg",
+    "test_image_bytes": 741055
+  },
+  "functional": [
+    {
+      "id": "TC-01",
+      "item": "管理员账户登录",
+      "expected": "200，返回令牌",
+      "actual": "HTTP 200",
+      "result": "通过"
+    },
+    {
+      "id": "TC-02",
+      "item": "错误密码登录",
+      "expected": "401",
+      "actual": "HTTP 401",
+      "result": "通过"
+    },
+    {
+      "id": "TC-03",
+      "item": "未携带令牌访问受保护接口",
+      "expected": "401",
+      "actual": "HTTP 401",
+      "result": "通过"
+    },
+    {
+      "id": "TC-04",
+      "item": "操作员越权新增刀具",
+      "expected": "403",
+      "actual": "HTTP 403",
+      "result": "通过"
+    },
+    {
+      "id": "TC-05",
+      "item": "管理员新增刀具",
+      "expected": "200",
+      "actual": "HTTP 200",
+      "result": "通过"
+    },
+    {
+      "id": "TC-06",
+      "item": "重复刀具编号校验",
+      "expected": "400",
+      "actual": "HTTP 400",
+      "result": "通过"
+    },
+    {
+      "id": "TC-07",
+      "item": "加工记录录入并触发寿命核算",
+      "expected": "200",
+      "actual": "HTTP 200",
+      "result": "通过"
+    },
+    {
+      "id": "TC-08",
+      "item": "磨损图片上传与 CNN 识别",
+      "expected": "200，返回等级/模型/置信度",
+      "actual": "HTTP 200，轻微 / resnet18 / 置信度 0.9938",
+      "result": "通过"
+    },
+    {
+      "id": "TC-09",
+      "item": "识别图片登记入 wear_images 表",
+      "expected": "登记行数 ≥ 1",
+      "actual": "HTTP 200",
+      "result": "通过"
+    },
+    {
+      "id": "TC-10",
+      "item": "看板聚合接口",
+      "expected": "200，返回刀具总数",
+      "actual": "HTTP 200",
+      "result": "通过"
+    },
+    {
+      "id": "TC-11",
+      "item": "磨损趋势接口",
+      "expected": "200，返回序列",
+      "actual": "HTTP 200",
+      "result": "通过"
+    },
+    {
+      "id": "TC-12",
+      "item": "预警列表与处理",
+      "expected": "200",
+      "actual": "HTTP 200",
+      "result": "通过"
+    },
+    {
+      "id": "TC-13",
+      "item": "机器学习对照通道",
+      "expected": "200 或数据不足时 500 明确报错",
+      "actual": "HTTP 200",
+      "result": "通过"
+    },
+    {
+      "id": "TC-14",
+      "item": "前端静态首页",
+      "expected": "200",
+      "actual": "HTTP 200",
+      "result": "通过"
+    }
+  ],
+  "performance": [
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "label": "身份校验（PBKDF2）",
+      "samples": 20,
+      "min_ms": 36.11,
+      "mean_ms": 45.69,
+      "p50_ms": 41.39,
+      "p95_ms": 56.61,
+      "max_ms": 81.52,
+      "server_errors": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "label": "账户注册",
+      "samples": 10,
+      "min_ms": 39.87,
+      "mean_ms": 46.11,
+      "p50_ms": 43.34,
+      "p95_ms": 59.44,
+      "max_ms": 59.44,
+      "server_errors": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/tools",
+      "label": "刀具列表（含寿命核算）",
+      "samples": 30,
+      "min_ms": 6.25,
+      "mean_ms": 9.23,
+      "p50_ms": 9.05,
+      "p95_ms": 12.16,
+      "max_ms": 23.44,
+      "server_errors": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/tools",
+      "label": "新增刀具",
+      "samples": 10,
+      "min_ms": 9.97,
+      "mean_ms": 15.35,
+      "p50_ms": 13.04,
+      "p95_ms": 26.03,
+      "max_ms": 26.03,
+      "server_errors": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/records",
+      "label": "加工记录列表",
+      "samples": 30,
+      "min_ms": 5.01,
+      "mean_ms": 8.12,
+      "p50_ms": 6.99,
+      "p95_ms": 21.41,
+      "max_ms": 24.07,
+      "server_errors": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/records",
+      "label": "加工记录录入",
+      "samples": 10,
+      "min_ms": 10.93,
+      "mean_ms": 18.86,
+      "p50_ms": 14.78,
+      "p95_ms": 45.32,
+      "max_ms": 45.32,
+      "server_errors": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard",
+      "label": "看板聚合",
+      "samples": 30,
+      "min_ms": 9.58,
+      "mean_ms": 12.58,
+      "p50_ms": 12.37,
+      "p95_ms": 17.42,
+      "max_ms": 18.42,
+      "server_errors": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/trend/1",
+      "label": "磨损趋势",
+      "samples": 30,
+      "min_ms": 4.83,
+      "mean_ms": 6.95,
+      "p50_ms": 6.28,
+      "p95_ms": 9.18,
+      "max_ms": 16.87,
+      "server_errors": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/alerts",
+      "label": "预警列表",
+      "samples": 30,
+      "min_ms": 5.11,
+      "mean_ms": 7.09,
+      "p50_ms": 6.57,
+      "p95_ms": 9.21,
+      "max_ms": 21.78,
+      "server_errors": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/ml-compare",
+      "label": "机器学习对照通道",
+      "samples": 5,
+      "min_ms": 20.05,
+      "mean_ms": 21.88,
+      "p50_ms": 21.72,
+      "p95_ms": 23.65,
+      "max_ms": 23.65,
+      "server_errors": 0
+    },
+    {
+      "method": "POST",
+      "path": "/api/records/upload-image",
+      "label": "单张图像识别（CPU 推理）",
+      "samples": 10,
+      "min_ms": 77.99,
+      "mean_ms": 82.29,
+      "p50_ms": 82.59,
+      "p95_ms": 87.78,
+      "max_ms": 87.78,
+      "server_errors": 0
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "label": "前端首页",
+      "samples": 20,
+      "min_ms": 5.38,
+      "mean_ms": 6.37,
+      "p50_ms": 6.38,
+      "p95_ms": 7.44,
+      "max_ms": 7.7,
+      "server_errors": 0
+    }
+  ],
+  "limitations": [
+    "本表为单机串行调用的逐接口耗时；多用户并发表现另见 tests/concurrency_result.json 与独立测试报告 4.3 节，两者测量方式不同，不在此合并。",
+    "识别耗时包含图片解码、预处理与 ResNet18 CPU 前向推理，权重常驻内存后测量。",
+    "数据库为 SQLite 开发库，MySQL 环境下的耗时需另行测量。"
+  ]
+}

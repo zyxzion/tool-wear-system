@@ -1,0 +1,96 @@
+{
+  "full": {
+    "mean_acc": 0.6953,
+    "precision_macro": 0.6829,
+    "recall_macro": 0.683,
+    "f1_macro": 0.6774,
+    "confusion_matrix": [
+      [
+        169,
+        13,
+        15
+      ],
+      [
+        38,
+        76,
+        46
+      ],
+      [
+        14,
+        30,
+        111
+      ]
+    ],
+    "n_test": 512
+  },
+  "drop": {
+    "mean_acc": 0.7227,
+    "precision_macro": 0.7097,
+    "recall_macro": 0.7112,
+    "f1_macro": 0.7096,
+    "confusion_matrix": [
+      [
+        171,
+        15,
+        11
+      ],
+      [
+        22,
+        91,
+        47
+      ],
+      [
+        9,
+        38,
+        108
+      ]
+    ],
+    "n_test": 512
+  },
+  "downweight": {
+    "mean_acc": 0.6758,
+    "precision_macro": 0.6597,
+    "recall_macro": 0.6638,
+    "f1_macro": 0.6597,
+    "confusion_matrix": [
+      [
+        164,
+        19,
+        14
+      ],
+      [
+        34,
+        76,
+        50
+      ],
+      [
+        10,
+        39,
+        106
+      ]
+    ],
+    "n_test": 512
+  },
+  "_config": {
+    "folds": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10"
+    ],
+    "epochs": 12,
+    "batch": 32,
+    "size": [
+      224,
+      224
+    ],
+    "class_weight": true,
+    "noise_samples_excluded_or_downweighted": 71
+  }
+}

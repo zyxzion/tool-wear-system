@@ -1,0 +1,132 @@
+{
+  "cross_modal_reference": {
+    "n_total": 512,
+    "agree_with_force_phase": 0.6836,
+    "cohen_kappa_vs_force_phase": 0.5221,
+    "cohen_kappa_vs_image_label": 0.5381,
+    "observed_agreement": 0.6836,
+    "sync_subset": {
+      "n": 441,
+      "acc_vs_image_label": 0.7347,
+      "agree_with_force_phase": 0.7347
+    },
+    "nosync_subset": {
+      "n": 71,
+      "prediction_affinity": {
+        "near_image": 32,
+        "near_force": 26,
+        "neither": 13
+      },
+      "acc_vs_image_label": 0.4507
+    }
+  },
+  "vb_stratified": {
+    "vb_bins": [
+      {
+        "vb_range_um": "0–50",
+        "n": 121,
+        "errors": 12,
+        "error_rate": 0.0992,
+        "mean_vb": 38.09
+      },
+      {
+        "vb_range_um": "50–80",
+        "n": 126,
+        "errors": 51,
+        "error_rate": 0.4048,
+        "mean_vb": 64.72
+      },
+      {
+        "vb_range_um": "80–120",
+        "n": 150,
+        "errors": 72,
+        "error_rate": 0.48,
+        "mean_vb": 99.76
+      },
+      {
+        "vb_range_um": "120–150",
+        "n": 82,
+        "errors": 19,
+        "error_rate": 0.2317,
+        "mean_vb": 132.72
+      },
+      {
+        "vb_range_um": "150–∞",
+        "n": 33,
+        "errors": 2,
+        "error_rate": 0.0606,
+        "mean_vb": 193.19
+      }
+    ],
+    "by_class": [
+      {
+        "class": "轻微",
+        "n": 197,
+        "errors": 28,
+        "error_rate": 0.1421
+      },
+      {
+        "class": "中等",
+        "n": 160,
+        "errors": 84,
+        "error_rate": 0.525
+      },
+      {
+        "class": "严重",
+        "n": 155,
+        "errors": 44,
+        "error_rate": 0.2839
+      }
+    ],
+    "by_sync": [
+      {
+        "group": "sync",
+        "n": 441,
+        "errors": 117,
+        "error_rate": 0.2653
+      },
+      {
+        "group": "nosync",
+        "n": 71,
+        "errors": 39,
+        "error_rate": 0.5493
+      }
+    ],
+    "n_errors": 156,
+    "adjacent_class_errors": 127,
+    "adjacent_ratio": 0.8141,
+    "mean_conf_correct": 0.9183,
+    "mean_conf_wrong": 0.8049
+  },
+  "domain_shift_synth": {
+    "n": 96,
+    "tools": 4,
+    "accuracy": 0.4167,
+    "precision_macro": 0.304,
+    "recall_macro": 0.4167,
+    "f1_macro": 0.3508,
+    "mean_confidence": 0.5803,
+    "confusion_matrix": [
+      [
+        32,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        29
+      ],
+      [
+        11,
+        13,
+        8
+      ]
+    ],
+    "per_class_acc": [
+      1.0,
+      0.0,
+      0.25
+    ]
+  }
+}

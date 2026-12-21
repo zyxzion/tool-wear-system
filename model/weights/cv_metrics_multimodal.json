@@ -1,0 +1,230 @@
+{
+  "MM_work_s2": {
+    "mean_acc": 0.8629,
+    "merged_acc": 0.8613,
+    "precision_macro": 0.8584,
+    "recall_macro": 0.8576,
+    "f1_macro": 0.8578,
+    "confusion_matrix": [
+      [
+        179,
+        18,
+        0
+      ],
+      [
+        12,
+        129,
+        19
+      ],
+      [
+        1,
+        21,
+        133
+      ]
+    ],
+    "fold_detail": [
+      {
+        "held": "T01",
+        "acc": 0.85
+      },
+      {
+        "held": "T02",
+        "acc": 0.9464
+      },
+      {
+        "held": "T03",
+        "acc": 0.8077
+      },
+      {
+        "held": "T04",
+        "acc": 0.9
+      },
+      {
+        "held": "T05",
+        "acc": 0.8333
+      },
+      {
+        "held": "T06",
+        "acc": 0.7
+      },
+      {
+        "held": "T07",
+        "acc": 0.9286
+      },
+      {
+        "held": "T08",
+        "acc": 0.8846
+      },
+      {
+        "held": "T09",
+        "acc": 0.9038
+      },
+      {
+        "held": "T10",
+        "acc": 0.875
+      }
+    ],
+    "config": {
+      "view": "work",
+      "seeds": 2,
+      "epochs": 20,
+      "vb_aux": 0.3,
+      "drop_unsynced": true,
+      "fusion": "concat 2xResNet18",
+      "protocol": "LOTO 与 train.py 同口径；cv_metrics.json 未改动"
+    },
+    "_baseline_ref": 0.7562
+  },
+  "MM_chip_s2": {
+    "mean_acc": 0.7077,
+    "merged_acc": 0.7129,
+    "precision_macro": 0.7083,
+    "recall_macro": 0.7053,
+    "f1_macro": 0.7064,
+    "confusion_matrix": [
+      [
+        159,
+        27,
+        11
+      ],
+      [
+        31,
+        100,
+        29
+      ],
+      [
+        7,
+        42,
+        106
+      ]
+    ],
+    "fold_detail": [
+      {
+        "held": "T01",
+        "acc": 0.5
+      },
+      {
+        "held": "T02",
+        "acc": 0.5179
+      },
+      {
+        "held": "T03",
+        "acc": 0.75
+      },
+      {
+        "held": "T04",
+        "acc": 0.6
+      },
+      {
+        "held": "T05",
+        "acc": 0.8542
+      },
+      {
+        "held": "T06",
+        "acc": 0.6333
+      },
+      {
+        "held": "T07",
+        "acc": 0.8214
+      },
+      {
+        "held": "T08",
+        "acc": 0.8269
+      },
+      {
+        "held": "T09",
+        "acc": 0.7692
+      },
+      {
+        "held": "T10",
+        "acc": 0.8036
+      }
+    ],
+    "config": {
+      "view": "chip",
+      "seeds": 2,
+      "epochs": 20,
+      "vb_aux": 0.3,
+      "drop_unsynced": true,
+      "fusion": "concat 2xResNet18",
+      "protocol": "LOTO 与 train.py 同口径；cv_metrics.json 未改动"
+    },
+    "_baseline_ref": 0.7562
+  },
+  "MM_work_s2_pc": {
+    "mean_acc": 0.8629,
+    "merged_acc": 0.8613,
+    "precision_macro": 0.8584,
+    "recall_macro": 0.8576,
+    "f1_macro": 0.8578,
+    "confusion_matrix": [
+      [
+        179,
+        18,
+        0
+      ],
+      [
+        12,
+        129,
+        19
+      ],
+      [
+        1,
+        21,
+        133
+      ]
+    ],
+    "fold_detail": [
+      {
+        "held": "T01",
+        "acc": 0.85
+      },
+      {
+        "held": "T02",
+        "acc": 0.9464
+      },
+      {
+        "held": "T03",
+        "acc": 0.8077
+      },
+      {
+        "held": "T04",
+        "acc": 0.9
+      },
+      {
+        "held": "T05",
+        "acc": 0.8333
+      },
+      {
+        "held": "T06",
+        "acc": 0.7
+      },
+      {
+        "held": "T07",
+        "acc": 0.9286
+      },
+      {
+        "held": "T08",
+        "acc": 0.8846
+      },
+      {
+        "held": "T09",
+        "acc": 0.9038
+      },
+      {
+        "held": "T10",
+        "acc": 0.875
+      }
+    ],
+    "config": {
+      "view": "work",
+      "seeds": 2,
+      "epochs": 20,
+      "vb_aux": 0.3,
+      "drop_unsynced": true,
+      "fusion": "concat 2xResNet18",
+      "protocol": "LOTO 与 train.py 同口径；cv_metrics.json 未改动"
+    },
+    "_baseline_ref": 0.7562
+  }
+}

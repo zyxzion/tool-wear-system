@@ -1,0 +1,25 @@
+{
+  "run_key": "MM_work_s2_pc",
+  "merged_acc": 0.8613,
+  "target": 0.9,
+  "single_tier_global_tau": {
+    "n": 16,
+    "coverage": 0.0312,
+    "acc": 0.9375
+  },
+  "hierarchical_global_tau": {
+    "n": 512,
+    "coverage": 1.0,
+    "acc": 0.9395,
+    "tier1_n": 16,
+    "tier2_n": 496
+  },
+  "hierarchical_loto_tau": {
+    "n": 511,
+    "coverage": 0.998,
+    "acc": 0.9374,
+    "tier1_n": 34,
+    "tier2_n": 477
+  },
+  "note": "第二层为二分类（轻微 vs 非轻微）粒度；与 r1_strengthen.py 同协议"
+}

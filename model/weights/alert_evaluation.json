@@ -1,0 +1,1008 @@
+{
+  "generated_at": "2026-11-21 17:04:43",
+  "definitions": {
+    "actual_level": "按人工测量 VB 分档：<0.15 轻微，0.15~0.30 中等，≥0.30 严重（ISO 3685 磨钝标准）",
+    "positive": "序列中出现 VB≥0.30 mm，判定为需要换刀",
+    "prediction": "回放过程中任一通道首次触发预警",
+    "match_rate": "(TP+TN)/刀具数，预警状态与实际是否需要换刀一致的比例",
+    "false_alarm_rate": "FP/(FP+TN)，实际无需换刀却发出预警的比例",
+    "miss_rate": "FN/(FN+TP)，需要换刀却未预警或预警晚于磨钝的比例",
+    "lead": "首次预警到 VB 首次达到 0.30 mm 之间的累计加工时长差（min）与记录条数差",
+    "early_warning": "预警触发时实测 VB 仍低于 0.15 mm（轻微）的样本，用于反映机理寿命额度与实际磨损量不同步带来的保守预警",
+    "channels": "life=仅机理寿命额度；vb=仅磨损量；both=双通道任一触发"
+  },
+  "constants": {
+    "taylor_n": 0.25,
+    "base_speed_v0": 150.0,
+    "vb_blunt_mm": 0.3,
+    "vb_mid_mm": 0.15
+  },
+  "data_note": "8 把仿真刀具、每把 20 条渐进磨损记录，VB 由 0.04 mm 起单调增长并叠加小幅噪声；其中 2 把终点 VB 未达磨钝标准。数据为按磨钝趋势构造的演示序列，非真实工况采集，仅用于检验预警逻辑正确性与阈值敏感性。",
+  "demo_snapshot": {
+    "available": true,
+    "tools": [
+      {
+        "code": "T-MILL-01",
+        "record_count": 12,
+        "used_min": 92.3,
+        "avg_speed": 153.11,
+        "corrected_life_min": 82.91,
+        "remaining_min": 0.0,
+        "remaining_ratio": 0.0,
+        "latest_vb": 0.28,
+        "actual_level": "中等",
+        "life_alert": true,
+        "vb_alert": false
+      },
+      {
+        "code": "T-MILL-02",
+        "record_count": 4,
+        "used_min": 23.4,
+        "avg_speed": 176.8,
+        "corrected_life_min": 46.63,
+        "remaining_min": 23.23,
+        "remaining_ratio": 0.4982,
+        "latest_vb": 0.071,
+        "actual_level": "轻微",
+        "life_alert": false,
+        "vb_alert": false
+      },
+      {
+        "code": "T-TURN-01",
+        "record_count": 4,
+        "used_min": 42.1,
+        "avg_speed": 172.35,
+        "corrected_life_min": 34.42,
+        "remaining_min": 0.0,
+        "remaining_ratio": 0.0,
+        "latest_vb": 0.101,
+        "actual_level": "轻微",
+        "life_alert": true,
+        "vb_alert": false
+      },
+      {
+        "code": "T-DRILL-01",
+        "record_count": 7,
+        "used_min": 53.1,
+        "avg_speed": 166.61,
+        "corrected_life_min": 29.56,
+        "remaining_min": 0.0,
+        "remaining_ratio": 0.0,
+        "latest_vb": 0.338,
+        "actual_level": "严重",
+        "life_alert": true,
+        "vb_alert": true
+      }
+    ],
+    "note": "机理预警按剩余额度低于 20% 判定；磨损量预警按 VB≥0.30 mm 判定。"
+  },
+  "threshold_sweep": [
+    {
+      "alert_ratio": 0.1,
+      "channels": "both",
+      "n_tools": 8,
+      "confusion": {
+        "TP": 6,
+        "FP": 0,
+        "FN": 0,
+        "TN": 2
+      },
+      "match_rate": 1.0,
+      "false_alarm_rate": 0.0,
+      "miss_rate": 0.0,
+      "precision": 1.0,
+      "lead_min_mean": 9.5,
+      "lead_min_min": 0.0,
+      "lead_min_max": 36.1,
+      "lead_steps_mean": 1.33,
+      "alert_vb_mean": 0.2854,
+      "early_warning_count": 0,
+      "early_warning_ratio": 0.0,
+      "channel_mix": {
+        "机理寿命": 4,
+        "磨损量": 2
+      },
+      "per_tool": [
+        {
+          "code": "SIM-01",
+          "end_vb": 0.34,
+          "needs_change": true,
+          "alerted": true,
+          "timely": true,
+          "event_cum_min": 131.4,
+          "alert_cum_min": 131.4,
+          "lead_min": 0.0,
+          "alert_vb": 0.3127
+        },
+        {
+          "code": "SIM-02",
+          "end_vb": 0.38,
+          "needs_change": true,
+          "alerted": true,
+          "timely": true,
+          "event_cum_min": 121.3,
+          "alert_cum_min": 115.0,
+          "lead_min": 6.3,
+          "alert_vb": 0.2873
+        },
+        {
+          "code": "SIM-03",
+          "end_vb": 0.29,
+          "needs_change": false,
+          "alerted": false,
+          "timely": false,
+          "event_cum_min": null,
+          "alert_cum_min": null,
+          "lead_min": null,
+          "alert_vb": null
+        },
+        {
+          "code": "SIM-04",
+          "end_vb": 0.36,
+          "needs_change": true,
+          "alerted": true,
+          "timely": true,
+          "event_cum_min": 131.4,
+          "alert_cum_min": 95.3,
+          "lead_min": 36.1,
+          "alert_vb": 0.2208
+        },
+        {
+          "code": "SIM-05",
+          "end_vb": 0.27,
+          "needs_change": false,
+          "alerted": false,
+          "timely": false,
+          "event_cum_min": null,
+          "alert_cum_min": null,
+          "lead_min": null,
+          "alert_vb": null
+        },
+        {
+          "code": "SIM-06",
+          "end_vb": 0.4,
+          "needs_change": true,
+          "alerted": true,
+          "timely": true,
+          "event_cum_min": 118.7,
+          "alert_cum_min": 118.7,
+          "lead_min": 0.0,
+          "alert_vb": 0.3163
+        },
+        {
+          "code": "SIM-07",
+          "end_vb": 0.33,
+          "needs_change": true,
+          "alerted": true,
+          "timely": true,
+          "event_cum_min": 139.3,
+          "alert_cum_min": 139.3,
+          "lead_min": 0.0,
+          "alert_vb": 0.3004
+        },
+        {
+          "code": "SIM-08",
+          "end_vb": 0.31,
+          "needs_change": true,
+          "alerted": true,
+          "timely": true,
+          "event_cum_min": 148.6,
+          "alert_cum_min": 134.0,
+          "lead_min": 14.6,
+          "alert_vb": 0.2748
+        }
+      ]
+    },
+    {
+      "alert_ratio": 0.2,
+      "channels": "both",
+      "n_tools": 8,
+      "confusion": {
+        "TP": 6,
+        "FP": 0,
+        "FN": 0,
+        "TN": 2
+      },
+      "match_rate": 1.0,
+      "false_alarm_rate": 0.0,
+      "miss_rate": 0.0,
+      "precision": 1.0,
+      "lead_min_mean": 20.97,
+      "lead_min_min": 0.0,
+      "lead_min_max": 49.3,
+      "lead_steps_mean": 3.0,
+      "alert_vb_mean": 0.2553,
+      "early_warning_count": 0,
+      "early_warning_ratio": 0.0,
+      "channel_mix": {
+        "机理寿命": 5,
+        "磨损量": 1
+      },
+      "per_tool": [
+        {
+          "code": "SIM-01",
+          "end_vb": 0.34,
+          "needs_change": true,
+          "alerted": true,
+          "timely": true,
+          "event_cum_min": 131.4,
+          "alert_cum_min": 120.8,
+          "lead_min": 10.6,
+          "alert_vb": 0.2728
+        },
+        {
+          "code": "SIM-02",
+          "end_vb": 0.38,
+          "needs_change": true,
+          "alerted": true,
+          "timely": true,
+          "event_cum_min": 121.3,
+          "alert_cum_min": 101.2,
+          "lead_min": 20.1,
+          "alert_vb": 0.2496
+        },
+        {
+          "code": "SIM-03",
+          "end_vb": 0.29,
+          "needs_change": false,
+          "alerted": false,
+          "timely": false,
+          "event_cum_min": null,
+          "alert_cum_min": null,
+          "lead_min": null,
+          "alert_vb": null
+        },
+        {
+          "code": "SIM-04",
+          "end_vb": 0.36,
+          "needs_change": true,
+          "alerted": true,
+          "timely": true,
+          "event_cum_min": 131.4,
+          "alert_cum_min": 82.1,
+          "lead_min": 49.3,
+          "alert_vb": 0.1729
+        },
+        {
+          "code": "SIM-05",
+          "end_vb": 0.27,
+          "needs_change": false,
+          "alerted": false,
+          "timely": false,
+          "event_cum_min": null,
+          "alert_cum_min": null,
+          "lead_min": null,
+          "alert_vb": null
+        },
+        {
+          "code": "SIM-06",
+          "end_vb": 0.4,
+          "needs_change": true,
+          "alerted": true,
+          "timely": true,
+          "event_cum_min": 118.7,
+          "alert_cum_min": 118.7,
+          "lead_min": 0.0,
+          "alert_vb": 0.3163
+        },
+        {
+          "code": "SIM-07",
+          "end_vb": 0.33,
+          "needs_change": true,
+          "alerted": true,
+          "timely": true,
+          "event_cum_min": 139.3,
+          "alert_cum_min": 122.5,
+          "lead_min": 16.8,
+          "alert_vb": 0.2706
+        },
+        {
+          "code": "SIM-08",
+          "end_vb": 0.31,
+          "needs_change": true,
+          "alerted": true,
+          "timely": true,
+          "event_cum_min": 148.6,
+          "alert_cum_min": 119.6,
+          "lead_min": 29.0,
+          "alert_vb": 0.2495
+        }
+      ]
+    },
+    {
+      "alert_ratio": 0.3,
+      "channels": "both",
+      "n_tools": 8,
+      "confusion": {
+        "TP": 6,
+        "FP": 0,
+        "FN": 0,
+        "TN": 2
+      },
+      "match_rate": 1.0,
+      "false_alarm_rate": 0.0,
+      "miss_rate": 0.0,
+      "precision": 1.0,
+      "lead_min_mean": 31.63,
+      "lead_min_min": 0.0,
+      "lead_min_max": 57.1,
+      "lead_steps_mean": 4.67,
+      "alert_vb_mean": 0.2283,
+      "early_warning_count": 0,
+      "early_warning_ratio": 0.0,
+      "channel_mix": {
+        "机理寿命": 6
+      },
+      "per_tool": [
+        {
+          "code": "SIM-01",
+          "end_vb": 0.34,
+          "needs_change": true,
+          "alerted": true,
+          "timely": true,
+          "event_cum_min": 131.4,
+          "alert_cum_min": 109.4,
+          "lead_min": 22.0,
+          "alert_vb": 0.2511
+        },
+        {
+          "code": "SIM-02",
+          "end_vb": 0.38,
+          "needs_change": true,
+          "alerted": true,
+          "timely": true,
+          "event_cum_min": 121.3,
+          "alert_cum_min": 86.6,
+          "lead_min": 34.7,
+          "alert_vb": 0.2078
+        },
+        {
+          "code": "SIM-03",
+          "end_vb": 0.29,
+          "needs_change": false,
+          "alerted": false,
+          "timely": false,
+          "event_cum_min": null,
+          "alert_cum_min": null,
+          "lead_min": null,
+          "alert_vb": null
+        },
+        {
+          "code": "SIM-04",
+          "end_vb": 0.36,
+          "needs_change": true,
+          "alerted": true,
+          "timely": true,
+          "event_cum_min": 131.4,
+          "alert_cum_min": 74.3,
+          "lead_min": 57.1,
+          "alert_vb": 0.1579
+        },
+        {
+          "code": "SIM-05",
+          "end_vb": 0.27,
+          "needs_change": false,
+          "alerted": false,
+          "timely": false,
+          "event_cum_min": null,
+          "alert_cum_min": null,
+          "lead_min": null,
+          "alert_vb": null
+        },
+        {
+          "code": "SIM-06",
+          "end_vb": 0.4,
+          "needs_change": true,
+          "alerted": true,
+          "timely": true,
+          "event_cum_min": 118.7,
+          "alert_cum_min": 118.7,
+          "lead_min": 0.0,
+          "alert_vb": 0.3163
+        },
+        {
+          "code": "SIM-07",
+          "end_vb": 0.33,
+          "needs_change": true,
+          "alerted": true,
+          "timely": true,
+          "event_cum_min": 139.3,
+          "alert_cum_min": 108.1,
+          "lead_min": 31.2,
+          "alert_vb": 0.2408
+        },
+        {
+          "code": "SIM-08",
+          "end_vb": 0.31,
+          "needs_change": true,
+          "alerted": true,
+          "timely": true,
+          "event_cum_min": 148.6,
+          "alert_cum_min": 103.8,
+          "lead_min": 44.8,
+          "alert_vb": 0.1959
+        }
+      ]
+    },
+    {
+      "alert_ratio": 0.4,
+      "channels": "both",
+      "n_tools": 8,
+      "confusion": {
+        "TP": 6,
+        "FP": 0,
+        "FN": 0,
+        "TN": 2
+      },
+      "match_rate": 1.0,
+      "false_alarm_rate": 0.0,
+      "miss_rate": 0.0,
+      "precision": 1.0,
+      "lead_min_mean": 44.9,
+      "lead_min_min": 21.7,
+      "lead_min_max": 68.5,
+      "lead_steps_mean": 6.5,
+      "alert_vb_mean": 0.1952,
+      "early_warning_count": 1,
+      "early_warning_ratio": 0.1667,
+      "channel_mix": {
+        "机理寿命": 6
+      },
+      "per_tool": [
+        {
+          "code": "SIM-01",
+          "end_vb": 0.34,
+          "needs_change": true,
+          "alerted": true,
+          "timely": true,
+          "event_cum_min": 131.4,
+          "alert_cum_min": 92.4,
+          "lead_min": 39.0,
+          "alert_vb": 0.2177
+        },
+        {
+          "code": "SIM-02",
+          "end_vb": 0.38,
+          "needs_change": true,
+          "alerted": true,
+          "timely": true,
+          "event_cum_min": 121.3,
+          "alert_cum_min": 80.7,
+          "lead_min": 40.6,
+          "alert_vb": 0.1923
+        },
+        {
+          "code": "SIM-03",
+          "end_vb": 0.29,
+          "needs_change": false,
+          "alerted": false,
+          "timely": false,
+          "event_cum_min": null,
+          "alert_cum_min": null,
+          "lead_min": null,
+          "alert_vb": null
+        },
+        {
+          "code": "SIM-04",
+          "end_vb": 0.36,
+          "needs_change": true,
+          "alerted": true,
+          "timely": true,
+          "event_cum_min": 131.4,
+          "alert_cum_min": 62.9,
+          "lead_min": 68.5,
+          "alert_vb": 0.1218
+        },
+        {
+          "code": "SIM-05",
+          "end_vb": 0.27,
+          "needs_change": false,
+          "alerted": false,
+          "timely": false,
+          "event_cum_min": null,
+          "alert_cum_min": null,
+          "lead_min": null,
+          "alert_vb": null
+        },
+        {
+          "code": "SIM-06",
+          "end_vb": 0.4,
+          "needs_change": true,
+          "alerted": true,
+          "timely": true,
+          "event_cum_min": 118.7,
+          "alert_cum_min": 97.0,
+          "lead_min": 21.7,
+          "alert_vb": 0.2461
+        },
+        {
+          "code": "SIM-07",
+          "end_vb": 0.33,
+          "needs_change": true,
+          "alerted": true,
+          "timely": true,
+          "event_cum_min": 139.3,
+          "alert_cum_min": 91.0,
+          "lead_min": 48.3,
+          "alert_vb": 0.2076
+        },
+        {
+          "code": "SIM-08",
+          "end_vb": 0.31,
+          "needs_change": true,
+          "alerted": true,
+          "timely": true,
+          "event_cum_min": 148.6,
+          "alert_cum_min": 97.3,
+          "lead_min": 51.3,
+          "alert_vb": 0.1858
+        }
+      ]
+    }
+  ],
+  "channel_comparison": [
+    {
+      "alert_ratio": 0.2,
+      "channels": "life",
+      "n_tools": 8,
+      "confusion": {
+        "TP": 5,
+        "FP": 0,
+        "FN": 1,
+        "TN": 2
+      },
+      "match_rate": 0.875,
+      "false_alarm_rate": 0.0,
+      "miss_rate": 0.1667,
+      "precision": 1.0,
+      "lead_min_mean": 25.16,
+      "lead_min_min": 10.6,
+      "lead_min_max": 49.3,
+      "lead_steps_mean": 3.6,
+      "alert_vb_mean": 0.2431,
+      "early_warning_count": 0,
+      "early_warning_ratio": 0.0,
+      "channel_mix": {
+        "机理寿命": 5
+      },
+      "per_tool": [
+        {
+          "code": "SIM-01",
+          "end_vb": 0.34,
+          "needs_change": true,
+          "alerted": true,
+          "timely": true,
+          "event_cum_min": 131.4,
+          "alert_cum_min": 120.8,
+          "lead_min": 10.6,
+          "alert_vb": 0.2728
+        },
+        {
+          "code": "SIM-02",
+          "end_vb": 0.38,
+          "needs_change": true,
+          "alerted": true,
+          "timely": true,
+          "event_cum_min": 121.3,
+          "alert_cum_min": 101.2,
+          "lead_min": 20.1,
+          "alert_vb": 0.2496
+        },
+        {
+          "code": "SIM-03",
+          "end_vb": 0.29,
+          "needs_change": false,
+          "alerted": false,
+          "timely": false,
+          "event_cum_min": null,
+          "alert_cum_min": null,
+          "lead_min": null,
+          "alert_vb": null
+        },
+        {
+          "code": "SIM-04",
+          "end_vb": 0.36,
+          "needs_change": true,
+          "alerted": true,
+          "timely": true,
+          "event_cum_min": 131.4,
+          "alert_cum_min": 82.1,
+          "lead_min": 49.3,
+          "alert_vb": 0.1729
+        },
+        {
+          "code": "SIM-05",
+          "end_vb": 0.27,
+          "needs_change": false,
+          "alerted": false,
+          "timely": false,
+          "event_cum_min": null,
+          "alert_cum_min": null,
+          "lead_min": null,
+          "alert_vb": null
+        },
+        {
+          "code": "SIM-06",
+          "end_vb": 0.4,
+          "needs_change": true,
+          "alerted": true,
+          "timely": false,
+          "event_cum_min": 118.7,
+          "alert_cum_min": 133.4,
+          "lead_min": null,
+          "alert_vb": 0.3562
+        },
+        {
+          "code": "SIM-07",
+          "end_vb": 0.33,
+          "needs_change": true,
+          "alerted": true,
+          "timely": true,
+          "event_cum_min": 139.3,
+          "alert_cum_min": 122.5,
+          "lead_min": 16.8,
+          "alert_vb": 0.2706
+        },
+        {
+          "code": "SIM-08",
+          "end_vb": 0.31,
+          "needs_change": true,
+          "alerted": true,
+          "timely": true,
+          "event_cum_min": 148.6,
+          "alert_cum_min": 119.6,
+          "lead_min": 29.0,
+          "alert_vb": 0.2495
+        }
+      ]
+    },
+    {
+      "alert_ratio": 0.2,
+      "channels": "vb",
+      "n_tools": 8,
+      "confusion": {
+        "TP": 6,
+        "FP": 0,
+        "FN": 0,
+        "TN": 2
+      },
+      "match_rate": 1.0,
+      "false_alarm_rate": 0.0,
+      "miss_rate": 0.0,
+      "precision": 1.0,
+      "lead_min_mean": 0.0,
+      "lead_min_min": 0.0,
+      "lead_min_max": 0.0,
+      "lead_steps_mean": 0.0,
+      "alert_vb_mean": 0.3112,
+      "early_warning_count": 0,
+      "early_warning_ratio": 0.0,
+      "channel_mix": {
+        "机理寿命": 5,
+        "磨损量": 1
+      },
+      "per_tool": [
+        {
+          "code": "SIM-01",
+          "end_vb": 0.34,
+          "needs_change": true,
+          "alerted": true,
+          "timely": true,
+          "event_cum_min": 131.4,
+          "alert_cum_min": 131.4,
+          "lead_min": 0.0,
+          "alert_vb": 0.3127
+        },
+        {
+          "code": "SIM-02",
+          "end_vb": 0.38,
+          "needs_change": true,
+          "alerted": true,
+          "timely": true,
+          "event_cum_min": 121.3,
+          "alert_cum_min": 121.3,
+          "lead_min": 0.0,
+          "alert_vb": 0.3033
+        },
+        {
+          "code": "SIM-03",
+          "end_vb": 0.29,
+          "needs_change": false,
+          "alerted": false,
+          "timely": false,
+          "event_cum_min": null,
+          "alert_cum_min": null,
+          "lead_min": null,
+          "alert_vb": null
+        },
+        {
+          "code": "SIM-04",
+          "end_vb": 0.36,
+          "needs_change": true,
+          "alerted": true,
+          "timely": true,
+          "event_cum_min": 131.4,
+          "alert_cum_min": 131.4,
+          "lead_min": 0.0,
+          "alert_vb": 0.3202
+        },
+        {
+          "code": "SIM-05",
+          "end_vb": 0.27,
+          "needs_change": false,
+          "alerted": false,
+          "timely": false,
+          "event_cum_min": null,
+          "alert_cum_min": null,
+          "lead_min": null,
+          "alert_vb": null
+        },
+        {
+          "code": "SIM-06",
+          "end_vb": 0.4,
+          "needs_change": true,
+          "alerted": true,
+          "timely": true,
+          "event_cum_min": 118.7,
+          "alert_cum_min": 118.7,
+          "lead_min": 0.0,
+          "alert_vb": 0.3163
+        },
+        {
+          "code": "SIM-07",
+          "end_vb": 0.33,
+          "needs_change": true,
+          "alerted": true,
+          "timely": true,
+          "event_cum_min": 139.3,
+          "alert_cum_min": 139.3,
+          "lead_min": 0.0,
+          "alert_vb": 0.3004
+        },
+        {
+          "code": "SIM-08",
+          "end_vb": 0.31,
+          "needs_change": true,
+          "alerted": true,
+          "timely": true,
+          "event_cum_min": 148.6,
+          "alert_cum_min": 148.6,
+          "lead_min": 0.0,
+          "alert_vb": 0.3146
+        }
+      ]
+    },
+    {
+      "alert_ratio": 0.2,
+      "channels": "both",
+      "n_tools": 8,
+      "confusion": {
+        "TP": 6,
+        "FP": 0,
+        "FN": 0,
+        "TN": 2
+      },
+      "match_rate": 1.0,
+      "false_alarm_rate": 0.0,
+      "miss_rate": 0.0,
+      "precision": 1.0,
+      "lead_min_mean": 20.97,
+      "lead_min_min": 0.0,
+      "lead_min_max": 49.3,
+      "lead_steps_mean": 3.0,
+      "alert_vb_mean": 0.2553,
+      "early_warning_count": 0,
+      "early_warning_ratio": 0.0,
+      "channel_mix": {
+        "机理寿命": 5,
+        "磨损量": 1
+      },
+      "per_tool": [
+        {
+          "code": "SIM-01",
+          "end_vb": 0.34,
+          "needs_change": true,
+          "alerted": true,
+          "timely": true,
+          "event_cum_min": 131.4,
+          "alert_cum_min": 120.8,
+          "lead_min": 10.6,
+          "alert_vb": 0.2728
+        },
+        {
+          "code": "SIM-02",
+          "end_vb": 0.38,
+          "needs_change": true,
+          "alerted": true,
+          "timely": true,
+          "event_cum_min": 121.3,
+          "alert_cum_min": 101.2,
+          "lead_min": 20.1,
+          "alert_vb": 0.2496
+        },
+        {
+          "code": "SIM-03",
+          "end_vb": 0.29,
+          "needs_change": false,
+          "alerted": false,
+          "timely": false,
+          "event_cum_min": null,
+          "alert_cum_min": null,
+          "lead_min": null,
+          "alert_vb": null
+        },
+        {
+          "code": "SIM-04",
+          "end_vb": 0.36,
+          "needs_change": true,
+          "alerted": true,
+          "timely": true,
+          "event_cum_min": 131.4,
+          "alert_cum_min": 82.1,
+          "lead_min": 49.3,
+          "alert_vb": 0.1729
+        },
+        {
+          "code": "SIM-05",
+          "end_vb": 0.27,
+          "needs_change": false,
+          "alerted": false,
+          "timely": false,
+          "event_cum_min": null,
+          "alert_cum_min": null,
+          "lead_min": null,
+          "alert_vb": null
+        },
+        {
+          "code": "SIM-06",
+          "end_vb": 0.4,
+          "needs_change": true,
+          "alerted": true,
+          "timely": true,
+          "event_cum_min": 118.7,
+          "alert_cum_min": 118.7,
+          "lead_min": 0.0,
+          "alert_vb": 0.3163
+        },
+        {
+          "code": "SIM-07",
+          "end_vb": 0.33,
+          "needs_change": true,
+          "alerted": true,
+          "timely": true,
+          "event_cum_min": 139.3,
+          "alert_cum_min": 122.5,
+          "lead_min": 16.8,
+          "alert_vb": 0.2706
+        },
+        {
+          "code": "SIM-08",
+          "end_vb": 0.31,
+          "needs_change": true,
+          "alerted": true,
+          "timely": true,
+          "event_cum_min": 148.6,
+          "alert_cum_min": 119.6,
+          "lead_min": 29.0,
+          "alert_vb": 0.2495
+        }
+      ]
+    }
+  ],
+  "default_setting": {
+    "alert_ratio": 0.2,
+    "channels": "both",
+    "n_tools": 8,
+    "confusion": {
+      "TP": 6,
+      "FP": 0,
+      "FN": 0,
+      "TN": 2
+    },
+    "match_rate": 1.0,
+    "false_alarm_rate": 0.0,
+    "miss_rate": 0.0,
+    "precision": 1.0,
+    "lead_min_mean": 20.97,
+    "lead_min_min": 0.0,
+    "lead_min_max": 49.3,
+    "lead_steps_mean": 3.0,
+    "alert_vb_mean": 0.2553,
+    "early_warning_count": 0,
+    "early_warning_ratio": 0.0,
+    "channel_mix": {
+      "机理寿命": 5,
+      "磨损量": 1
+    },
+    "per_tool": [
+      {
+        "code": "SIM-01",
+        "end_vb": 0.34,
+        "needs_change": true,
+        "alerted": true,
+        "timely": true,
+        "event_cum_min": 131.4,
+        "alert_cum_min": 120.8,
+        "lead_min": 10.6,
+        "alert_vb": 0.2728
+      },
+      {
+        "code": "SIM-02",
+        "end_vb": 0.38,
+        "needs_change": true,
+        "alerted": true,
+        "timely": true,
+        "event_cum_min": 121.3,
+        "alert_cum_min": 101.2,
+        "lead_min": 20.1,
+        "alert_vb": 0.2496
+      },
+      {
+        "code": "SIM-03",
+        "end_vb": 0.29,
+        "needs_change": false,
+        "alerted": false,
+        "timely": false,
+        "event_cum_min": null,
+        "alert_cum_min": null,
+        "lead_min": null,
+        "alert_vb": null
+      },
+      {
+        "code": "SIM-04",
+        "end_vb": 0.36,
+        "needs_change": true,
+        "alerted": true,
+        "timely": true,
+        "event_cum_min": 131.4,
+        "alert_cum_min": 82.1,
+        "lead_min": 49.3,
+        "alert_vb": 0.1729
+      },
+      {
+        "code": "SIM-05",
+        "end_vb": 0.27,
+        "needs_change": false,
+        "alerted": false,
+        "timely": false,
+        "event_cum_min": null,
+        "alert_cum_min": null,
+        "lead_min": null,
+        "alert_vb": null
+      },
+      {
+        "code": "SIM-06",
+        "end_vb": 0.4,
+        "needs_change": true,
+        "alerted": true,
+        "timely": true,
+        "event_cum_min": 118.7,
+        "alert_cum_min": 118.7,
+        "lead_min": 0.0,
+        "alert_vb": 0.3163
+      },
+      {
+        "code": "SIM-07",
+        "end_vb": 0.33,
+        "needs_change": true,
+        "alerted": true,
+        "timely": true,
+        "event_cum_min": 139.3,
+        "alert_cum_min": 122.5,
+        "lead_min": 16.8,
+        "alert_vb": 0.2706
+      },
+      {
+        "code": "SIM-08",
+        "end_vb": 0.31,
+        "needs_change": true,
+        "alerted": true,
+        "timely": true,
+        "event_cum_min": 148.6,
+        "alert_cum_min": 119.6,
+        "lead_min": 29.0,
+        "alert_vb": 0.2495
+      }
+    ]
+  }
+}

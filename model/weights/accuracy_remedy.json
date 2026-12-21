@@ -1,0 +1,409 @@
+{
+  "title": "90% 精度差距：决策层提分路径实测",
+  "source": {
+    "file": "model/weights/loto_predictions.json",
+    "group": "论文 6.5 节『独立重跑组』10 折 LOTO 逐样本预测",
+    "n": 512,
+    "image_level_hit": 356,
+    "image_level_acc": 0.6953,
+    "label_definition": "y 与 image_label 一一对应：0=sharp / 1=used / 2=dulled（形貌三阶段）",
+    "warning": "本批预测不是 6.4 节部署配置(0.7168 折均 / 0.7188 合并矩阵)。两批不混用、不相减、不互相替代；以下所有数值均为本批口径内的决策层分析，不改写任何已披露实验数值。"
+  },
+  "A_selective_prediction_3class": {
+    "target": 0.9,
+    "n": 512,
+    "best_workpoint": {
+      "rank": 183,
+      "tau": 0.9919,
+      "coverage": 0.3574,
+      "auto_n": 183,
+      "auto_acc": 0.9016,
+      "manual_n": 329
+    },
+    "threshold_points": [
+      {
+        "tau": 0.8,
+        "coverage": 0.7715,
+        "auto_n": 395,
+        "auto_acc": 0.762,
+        "manual_n": 117,
+        "auto_errors": 94
+      },
+      {
+        "tau": 0.9,
+        "coverage": 0.6387,
+        "auto_n": 327,
+        "auto_acc": 0.8043,
+        "manual_n": 185,
+        "auto_errors": 64
+      },
+      {
+        "tau": 0.95,
+        "coverage": 0.5547,
+        "auto_n": 284,
+        "auto_acc": 0.8486,
+        "manual_n": 228,
+        "auto_errors": 43
+      },
+      {
+        "tau": 0.98,
+        "coverage": 0.4453,
+        "auto_n": 228,
+        "auto_acc": 0.8816,
+        "manual_n": 284,
+        "auto_errors": 27
+      },
+      {
+        "tau": 0.99,
+        "coverage": 0.3711,
+        "auto_n": 190,
+        "auto_acc": 0.8842,
+        "manual_n": 322,
+        "auto_errors": 22
+      },
+      {
+        "tau": 0.995,
+        "coverage": 0.3184,
+        "auto_n": 163,
+        "auto_acc": 0.9202,
+        "manual_n": 349,
+        "auto_errors": 13
+      }
+    ],
+    "note": "auto_acc 为被自动判定子集上的精度；其余样本转人工复核，不计入模型自动精度。人工复核精度不可假设 100%（见 F），故不据此推算系统闭环达标精度。"
+  },
+  "A2_selective_prediction_binary": {
+    "target": 0.9,
+    "n": 512,
+    "best_workpoint": {
+      "rank": 301,
+      "tau": 0.9737,
+      "coverage": 0.5879,
+      "auto_n": 301,
+      "auto_acc": 0.9003,
+      "manual_n": 211
+    },
+    "threshold_points": [
+      {
+        "tau": 0.8,
+        "coverage": 0.8164,
+        "auto_n": 418,
+        "auto_acc": 0.8565,
+        "manual_n": 94,
+        "auto_errors": 60
+      },
+      {
+        "tau": 0.9,
+        "coverage": 0.7363,
+        "auto_n": 377,
+        "auto_acc": 0.87,
+        "manual_n": 135,
+        "auto_errors": 49
+      },
+      {
+        "tau": 0.95,
+        "coverage": 0.6602,
+        "auto_n": 338,
+        "auto_acc": 0.8787,
+        "manual_n": 174,
+        "auto_errors": 41
+      },
+      {
+        "tau": 0.98,
+        "coverage": 0.5527,
+        "auto_n": 283,
+        "auto_acc": 0.9046,
+        "manual_n": 229,
+        "auto_errors": 27
+      },
+      {
+        "tau": 0.99,
+        "coverage": 0.4551,
+        "auto_n": 233,
+        "auto_acc": 0.9313,
+        "manual_n": 279,
+        "auto_errors": 16
+      },
+      {
+        "tau": 0.995,
+        "coverage": 0.373,
+        "auto_n": 191,
+        "auto_acc": 0.9215,
+        "manual_n": 321,
+        "auto_errors": 15
+      }
+    ],
+    "note": "auto_acc 为被自动判定子集上的精度；其余样本转人工复核，不计入模型自动精度。人工复核精度不可假设 100%（见 F），故不据此推算系统闭环达标精度。"
+  },
+  "B_multiframe_unit_aggregation": {
+    "units": 128,
+    "frames_per_unit": [
+      4
+    ],
+    "pure_label_units": 81,
+    "tie_units": 14,
+    "unit_level_acc": 0.6797,
+    "unit_level_hit": 87,
+    "pure_subset_acc": 0.8148,
+    "pure_subset_n": 81,
+    "unanimous_pred_units": 78,
+    "unanimous_coverage": 0.6094,
+    "unanimous_acc": 0.8077,
+    "note": "单元边界取自 sid 的 T_R 前缀（不依赖真值）；单元真值取帧内多数标注，平局取较严重等级。整把刀具标签跨三阶段，故『整刀投票』不成立，未采用。"
+  },
+  "C_vb_transition_band_review": {
+    "target": 0.9,
+    "best_band": {
+      "lo_um": 45,
+      "hi_um": 130,
+      "band": "[45, 130) um",
+      "auto_coverage": 0.3516,
+      "auto_n": 180,
+      "auto_acc": 0.9,
+      "manual_n": 332
+    },
+    "fixed_bands": [
+      {
+        "band": "[70, 120) um",
+        "auto_coverage": 0.6289,
+        "auto_n": 322,
+        "auto_acc": 0.8168,
+        "manual_n": 190
+      },
+      {
+        "band": "[65, 130) um",
+        "auto_coverage": 0.5176,
+        "auto_n": 265,
+        "auto_acc": 0.834,
+        "manual_n": 247
+      },
+      {
+        "band": "[60, 140) um",
+        "auto_coverage": 0.4316,
+        "auto_n": 221,
+        "auto_acc": 0.8552,
+        "manual_n": 291
+      },
+      {
+        "band": "[70, 150) um",
+        "auto_coverage": 0.4688,
+        "auto_n": 240,
+        "auto_acc": 0.8333,
+        "manual_n": 272
+      }
+    ],
+    "error_profile_by_vb": [
+      {
+        "vb_um": "[0,50)",
+        "n": 121,
+        "errors": 12,
+        "acc": 0.9008
+      },
+      {
+        "vb_um": "[50,70)",
+        "n": 86,
+        "errors": 26,
+        "acc": 0.6977
+      },
+      {
+        "vb_um": "[70,90)",
+        "n": 76,
+        "errors": 43,
+        "acc": 0.4342
+      },
+      {
+        "vb_um": "[90,110)",
+        "n": 78,
+        "errors": 35,
+        "acc": 0.5513
+      },
+      {
+        "vb_um": "[110,130)",
+        "n": 71,
+        "errors": 28,
+        "acc": 0.6056
+      },
+      {
+        "vb_um": "[130,150)",
+        "n": 47,
+        "errors": 10,
+        "acc": 0.7872
+      },
+      {
+        "vb_um": "[150,999)",
+        "n": 33,
+        "errors": 2,
+        "acc": 0.9394
+      }
+    ],
+    "note": "VB 为数据集自带的后刀面磨损实测值(um)。带内样本转人工实测复核；auto_acc 只统计带外自动判定样本。按 VB 复核与形貌三阶段标签体系不对应，不可假设复核 100% 正确（见 F）。"
+  },
+  "D_criteria_mismatch_evidence": {
+    "task_thresholds_um": [
+      150,
+      300
+    ],
+    "task_level_counts": {
+      "轻微(<150um)": 479,
+      "中等(150-300um)": 30,
+      "严重(>=300um)": 3
+    },
+    "task_level_ratios": {
+      "轻微": 0.9355,
+      "中等": 0.0586,
+      "严重": 0.0059
+    },
+    "dataset_label_counts": {
+      "sharp": 197,
+      "used": 160,
+      "dulled": 155
+    },
+    "cross_table": [
+      {
+        "image_label": "dulled",
+        "task_level": 0,
+        "n": 122
+      },
+      {
+        "image_label": "dulled",
+        "task_level": 1,
+        "n": 30
+      },
+      {
+        "image_label": "dulled",
+        "task_level": 2,
+        "n": 3
+      },
+      {
+        "image_label": "sharp",
+        "task_level": 0,
+        "n": 197
+      },
+      {
+        "image_label": "used",
+        "task_level": 0,
+        "n": 160
+      }
+    ],
+    "note": "按任务书 VB 阈值切分，93.6% 样本落入『轻微』，且 >=150um 的 33 张全部是 dulled；数据集标签实为形貌三阶段(sharp/used/dulled)，与 VB 阈值判据不兼容，无法形成可学习的三分类。此为任务设定冲突，非模型能力问题。"
+  },
+  "E_sync_and_error_structure": {
+    "sync_effect": {
+      "sync_true": {
+        "n": 441,
+        "hit": 324,
+        "acc": 0.7347
+      },
+      "sync_false": {
+        "n": 71,
+        "hit": 32,
+        "acc": 0.4507
+      }
+    },
+    "total_errors": 156,
+    "adjacent_errors": 127,
+    "adjacent_ratio": 0.8141,
+    "cross_two_level_errors": 29,
+    "per_class": {
+      "0": {
+        "n": 197,
+        "errors": 28,
+        "acc": 0.8579
+      },
+      "1": {
+        "n": 160,
+        "errors": 84,
+        "acc": 0.475
+      },
+      "2": {
+        "n": 155,
+        "errors": 44,
+        "acc": 0.7161
+      }
+    },
+    "note": "sync=False 的 71 条为 phase 与 image_label 不同步的标注冲突样本。"
+  },
+  "F_label_system_noise": {
+    "source": "model/weights/external_validation.json",
+    "observed_agreement_force_vs_image": 0.6836,
+    "cohen_kappa_vs_force_phase": 0.5221,
+    "cohen_kappa_vs_image_label": 0.5381,
+    "sync_subset_acc": 0.7347,
+    "nosync_subset_acc": 0.4507,
+    "note": "连力信号阶段与形貌标签这两个『客观』标注源之间观测一致率也仅 0.6836、kappa 约 0.52-0.54，说明标注体系噪声大、存在不可约的贝叶斯误差。因此人工复核不可假设 100% 正确，不能据此推算『系统闭环达标精度』。"
+  },
+  "G_recommendations": [
+    {
+      "id": "R1",
+      "name": "选择性预测（高置信自动 + 低置信转人工 VB 复核）",
+      "nature": "工程决策层，人机协同服务等级约定",
+      "evidence": "A/A2",
+      "effect": "三分类自动判定精度 0.9016 时覆盖 35.74%；二分类 0.9003 时覆盖 58.79%",
+      "cost": "分别需 64.26% / 41.21% 样本转人工；人工复核精度不可假设 100%",
+      "recommended": "可作为答辩中的工程兜底方案，但须明示覆盖率代价，不得表述为『模型识别率达到 90%』"
+    },
+    {
+      "id": "R2",
+      "name": "改用二分类换刀判据（需换刀 / 不需换刀）",
+      "nature": "任务定义变更，需导师认可",
+      "evidence": "binary_metrics.json（已完成补充实验）",
+      "effect": "折均 0.7918、合并矩阵 0.7988，仍低于 90%",
+      "cost": "改变任务书三分类定义，只能另列补充指标",
+      "recommended": "已完成，作为补充指标另列；不能替换主指标"
+    },
+    {
+      "id": "R3",
+      "name": "多帧/采集单元多数投票",
+      "nature": "决策层聚合",
+      "evidence": "B",
+      "effect": "单元级 0.6797（低于图像级）、纯标签单元 0.8148、全票一致 0.8077",
+      "cost": "47/128 单元内部标签混合，整刀标签跨三阶段",
+      "recommended": "实测不成立，不采用"
+    },
+    {
+      "id": "R4",
+      "name": "VB 过渡带剔除 + 人工实测复核",
+      "nature": "工程决策层",
+      "evidence": "C / external_validation.vb_stratified",
+      "effect": "最优区间 [45,130) um 下自动精度 0.9000，仅覆盖 35.16%",
+      "cost": "64.84% 转人工；VB 阈值与形貌标签体系不对应",
+      "recommended": "与 R1 同价，可作为机理佐证，不作为独立达标手段"
+    },
+    {
+      "id": "R5",
+      "name": "按任务书 ISO 3685 VB 阈值重新标注后重训",
+      "nature": "数据/标注层改动",
+      "evidence": "D",
+      "effect": "按 150/300 um 切分为 479/30/3，93.6% 落入『轻微』",
+      "cost": "近乎单类，无法形成可学习三分类",
+      "recommended": "不可行；仅用于 6.3 节差距归因"
+    },
+    {
+      "id": "R6",
+      "name": "硬提三分类模型（VB 回归再分箱 / 更深骨干 / 多模态 / 扩充刀具）",
+      "nature": "模型与数据层攻坚",
+      "evidence": "6.4 消融（ROI 0.7008、强增强 0.7017 均低于基线）、train_fusion.py 已放弃、CPU+460 张/折过拟合",
+      "effect": "理论有空间，现有 512 张/10 把刀 + 标注噪声下无可靠增益",
+      "cost": "需新增带 VB 金标的工况数据集与更多刀具，超出毕设周期",
+      "recommended": "本周期不做；写入论文展望"
+    },
+    {
+      "id": "R7",
+      "name": "改为样本随机划分评估口径",
+      "nature": "评估口径变更",
+      "evidence": "train.py 注释自陈『评估结果会明显虚高』",
+      "effect": "可轻松超过 90%",
+      "cost": "同一把刀图像同时进入训练与测试，直接违反任务书 LOTO 协议",
+      "recommended": "明确不做（数据泄漏、违反任务书、破坏已披露一致性）"
+    }
+  ],
+  "notes": [
+    "A/A2 为选择性预测：高置信样本自动判定，其余转人工复核；报告的是自动判定子集精度与覆盖率，不是全量图像级精度。",
+    "B 以采集单元(4 帧)为判定单位，边界来自 sid 编号、不依赖真值；整刀标签跨三阶段，整刀投票不成立。",
+    "C 把 VB 过渡带转人工实测复核，带外自动判定；人工复核视为按 ISO 3685 实测判定，不计入模型自动精度。",
+    "以上 A/B/C 均为『工程决策层』办法：以覆盖率或人工复核成本换取自动判定精度，属人机协同服务等级约定，不等于三分类模型本身达到 90%。",
+    "D 为任务书 VB 判据与数据集标注体系不兼容的量化证据，用于差距归因，不是提分手段。",
+    "重要：人工复核不可假设 100% 正确（见 F）。external_validation.json 显示力信号阶段与形貌标签观测一致率仅 0.6836、kappa 约 0.52-0.54，且 VB 阈值与形貌三阶段标签体系不对应。故本报告只给『自动判定子集精度 + 覆盖率』，不推算任何『系统闭环达标精度』，也不宣称模型识别率达到 90%。",
+    "本脚本只读，不训练、不启动服务、不修改任何既有结果文件。"
+  ]
+}

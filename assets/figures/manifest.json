@@ -1,0 +1,46 @@
+{
+  "t10": {
+    "confusion_matrix": [
+      [
+        27,
+        1,
+        0
+      ],
+      [
+        3,
+        12,
+        0
+      ],
+      [
+        0,
+        8,
+        5
+      ]
+    ],
+    "samples": 56,
+    "accuracy": 0.7857
+  },
+  "loto_full": {
+    "confusion_matrix": [
+      [
+        168,
+        18,
+        11
+      ],
+      [
+        33,
+        86,
+        41
+      ],
+      [
+        7,
+        34,
+        114
+      ]
+    ],
+    "samples": 512,
+    "accuracy": 0.7188
+  },
+  "note": "插图均由 scripts/make_figures.py 依据项目结果 JSON 生成",
+  "accuracy_note": "loto_full.accuracy 0.7188 为 10 折预测合并后的混淆矩阵命中率（对角线 368 / 总样本 512），非折均准确率。README 与论文正文采用的 0.7168 出自 cv_metrics.json 的 resnet18.mean_acc，是 10 个折各自准确率的算术平均。两者均为真实结果，统计口径不同，不可互相替代或直接比较。"
+}

@@ -1,0 +1,3586 @@
+[
+  {
+    "sid": "T1R2B1",
+    "tool": "T01",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9918
+  },
+  {
+    "sid": "T1R2B2",
+    "tool": "T01",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9957
+  },
+  {
+    "sid": "T1R2B3",
+    "tool": "T01",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9983
+  },
+  {
+    "sid": "T1R2B4",
+    "tool": "T01",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9957
+  },
+  {
+    "sid": "T1R3B1",
+    "tool": "T01",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9918
+  },
+  {
+    "sid": "T1R3B2",
+    "tool": "T01",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9997
+  },
+  {
+    "sid": "T1R3B3",
+    "tool": "T01",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9982
+  },
+  {
+    "sid": "T1R3B4",
+    "tool": "T01",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9976
+  },
+  {
+    "sid": "T1R4B1",
+    "tool": "T01",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9997
+  },
+  {
+    "sid": "T1R4B2",
+    "tool": "T01",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9997
+  },
+  {
+    "sid": "T1R4B4",
+    "tool": "T01",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.947
+  },
+  {
+    "sid": "T1R5B1",
+    "tool": "T01",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9981
+  },
+  {
+    "sid": "T1R5B2",
+    "tool": "T01",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9997
+  },
+  {
+    "sid": "T1R6B2",
+    "tool": "T01",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.6414
+  },
+  {
+    "sid": "T1R4B3",
+    "tool": "T01",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9967
+  },
+  {
+    "sid": "T1R5B3",
+    "tool": "T01",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9895
+  },
+  {
+    "sid": "T1R5B4",
+    "tool": "T01",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9792
+  },
+  {
+    "sid": "T1R6B1",
+    "tool": "T01",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.743
+  },
+  {
+    "sid": "T1R6B3",
+    "tool": "T01",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.9773
+  },
+  {
+    "sid": "T1R6B4",
+    "tool": "T01",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.7798
+  },
+  {
+    "sid": "T1R7B1",
+    "tool": "T01",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.8133
+  },
+  {
+    "sid": "T1R7B2",
+    "tool": "T01",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.6799
+  },
+  {
+    "sid": "T1R7B3",
+    "tool": "T01",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.9529
+  },
+  {
+    "sid": "T1R7B4",
+    "tool": "T01",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.9394
+  },
+  {
+    "sid": "T1R8B1",
+    "tool": "T01",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.6574
+  },
+  {
+    "sid": "T1R8B2",
+    "tool": "T01",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.5745
+  },
+  {
+    "sid": "T1R8B3",
+    "tool": "T01",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.5574
+  },
+  {
+    "sid": "T1R8B4",
+    "tool": "T01",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.5682
+  },
+  {
+    "sid": "T1R9B1",
+    "tool": "T01",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.7397
+  },
+  {
+    "sid": "T1R9B2",
+    "tool": "T01",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.5405
+  },
+  {
+    "sid": "T1R10B1",
+    "tool": "T01",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.6292
+  },
+  {
+    "sid": "T1R10B2",
+    "tool": "T01",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9954
+  },
+  {
+    "sid": "T1R10B3",
+    "tool": "T01",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9906
+  },
+  {
+    "sid": "T1R10B4",
+    "tool": "T01",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.6928
+  },
+  {
+    "sid": "T1R11B1",
+    "tool": "T01",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9473
+  },
+  {
+    "sid": "T1R11B2",
+    "tool": "T01",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.8055
+  },
+  {
+    "sid": "T1R11B3",
+    "tool": "T01",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9951
+  },
+  {
+    "sid": "T1R11B4",
+    "tool": "T01",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9577
+  },
+  {
+    "sid": "T1R9B3",
+    "tool": "T01",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9439
+  },
+  {
+    "sid": "T1R9B4",
+    "tool": "T01",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.6732
+  },
+  {
+    "sid": "T2R1B1",
+    "tool": "T02",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9993
+  },
+  {
+    "sid": "T2R1B2",
+    "tool": "T02",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9991
+  },
+  {
+    "sid": "T2R1B3",
+    "tool": "T02",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9996
+  },
+  {
+    "sid": "T2R1B4",
+    "tool": "T02",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9997
+  },
+  {
+    "sid": "T2R2B1",
+    "tool": "T02",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.7067
+  },
+  {
+    "sid": "T2R2B2",
+    "tool": "T02",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9052
+  },
+  {
+    "sid": "T2R2B3",
+    "tool": "T02",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9747
+  },
+  {
+    "sid": "T2R2B4",
+    "tool": "T02",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9348
+  },
+  {
+    "sid": "T2R3B1",
+    "tool": "T02",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.6062
+  },
+  {
+    "sid": "T2R3B2",
+    "tool": "T02",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.9669
+  },
+  {
+    "sid": "T2R3B3",
+    "tool": "T02",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.6376
+  },
+  {
+    "sid": "T2R3B4",
+    "tool": "T02",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.9831
+  },
+  {
+    "sid": "T2R4B1",
+    "tool": "T02",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9919
+  },
+  {
+    "sid": "T2R4B2",
+    "tool": "T02",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9605
+  },
+  {
+    "sid": "T2R4B3",
+    "tool": "T02",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9842
+  },
+  {
+    "sid": "T2R4B4",
+    "tool": "T02",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9133
+  },
+  {
+    "sid": "T2R5B1",
+    "tool": "T02",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9618
+  },
+  {
+    "sid": "T2R5B2",
+    "tool": "T02",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9857
+  },
+  {
+    "sid": "T2R5B4",
+    "tool": "T02",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.994
+  },
+  {
+    "sid": "T2R11B1",
+    "tool": "T02",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.8399
+  },
+  {
+    "sid": "T2R11B2",
+    "tool": "T02",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.613
+  },
+  {
+    "sid": "T2R11B3",
+    "tool": "T02",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.5337
+  },
+  {
+    "sid": "T2R12B3",
+    "tool": "T02",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.9395
+  },
+  {
+    "sid": "T2R5B3",
+    "tool": "T02",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.6976
+  },
+  {
+    "sid": "T2R6B1",
+    "tool": "T02",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.8595
+  },
+  {
+    "sid": "T2R6B2",
+    "tool": "T02",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9562
+  },
+  {
+    "sid": "T2R6B3",
+    "tool": "T02",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.501
+  },
+  {
+    "sid": "T2R6B4",
+    "tool": "T02",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9915
+  },
+  {
+    "sid": "T2R7B1",
+    "tool": "T02",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9235
+  },
+  {
+    "sid": "T2R7B2",
+    "tool": "T02",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9669
+  },
+  {
+    "sid": "T2R7B3",
+    "tool": "T02",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.8389
+  },
+  {
+    "sid": "T2R7B4",
+    "tool": "T02",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.6776
+  },
+  {
+    "sid": "T2R8B1",
+    "tool": "T02",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.6931
+  },
+  {
+    "sid": "T2R8B2",
+    "tool": "T02",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.6648
+  },
+  {
+    "sid": "T2R8B3",
+    "tool": "T02",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.5316
+  },
+  {
+    "sid": "T2R8B4",
+    "tool": "T02",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.5256
+  },
+  {
+    "sid": "T2R9B1",
+    "tool": "T02",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.8515
+  },
+  {
+    "sid": "T2R9B2",
+    "tool": "T02",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.697
+  },
+  {
+    "sid": "T2R9B3",
+    "tool": "T02",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.5647
+  },
+  {
+    "sid": "T2R9B4",
+    "tool": "T02",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.5028
+  },
+  {
+    "sid": "T2R11B4",
+    "tool": "T02",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9851
+  },
+  {
+    "sid": "T2R12B1",
+    "tool": "T02",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.9866
+  },
+  {
+    "sid": "T2R12B2",
+    "tool": "T02",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.7639
+  },
+  {
+    "sid": "T2R12B4",
+    "tool": "T02",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.9936
+  },
+  {
+    "sid": "T2R13B1",
+    "tool": "T02",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9989
+  },
+  {
+    "sid": "T2R13B2",
+    "tool": "T02",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9196
+  },
+  {
+    "sid": "T2R13B3",
+    "tool": "T02",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9651
+  },
+  {
+    "sid": "T2R13B4",
+    "tool": "T02",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9996
+  },
+  {
+    "sid": "T2R14B1",
+    "tool": "T02",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9668
+  },
+  {
+    "sid": "T2R14B2",
+    "tool": "T02",
+    "y": 1,
+    "pred": 1,
+    "conf": 1.0
+  },
+  {
+    "sid": "T2R14B3",
+    "tool": "T02",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9987
+  },
+  {
+    "sid": "T2R14B4",
+    "tool": "T02",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9999
+  },
+  {
+    "sid": "T2R15B1",
+    "tool": "T02",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9856
+  },
+  {
+    "sid": "T2R15B2",
+    "tool": "T02",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9956
+  },
+  {
+    "sid": "T2R15B3",
+    "tool": "T02",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9809
+  },
+  {
+    "sid": "T2R15B4",
+    "tool": "T02",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9937
+  },
+  {
+    "sid": "T3R1B1",
+    "tool": "T03",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9883
+  },
+  {
+    "sid": "T3R1B2",
+    "tool": "T03",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9962
+  },
+  {
+    "sid": "T3R1B3",
+    "tool": "T03",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9799
+  },
+  {
+    "sid": "T3R1B4",
+    "tool": "T03",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9839
+  },
+  {
+    "sid": "T3R2B1",
+    "tool": "T03",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9992
+  },
+  {
+    "sid": "T3R2B2",
+    "tool": "T03",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9912
+  },
+  {
+    "sid": "T3R2B3",
+    "tool": "T03",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9882
+  },
+  {
+    "sid": "T3R2B4",
+    "tool": "T03",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9986
+  },
+  {
+    "sid": "T3R3B1",
+    "tool": "T03",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9782
+  },
+  {
+    "sid": "T3R3B2",
+    "tool": "T03",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9998
+  },
+  {
+    "sid": "T3R3B3",
+    "tool": "T03",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9952
+  },
+  {
+    "sid": "T3R3B4",
+    "tool": "T03",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9935
+  },
+  {
+    "sid": "T3R4B1",
+    "tool": "T03",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9981
+  },
+  {
+    "sid": "T3R4B2",
+    "tool": "T03",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9999
+  },
+  {
+    "sid": "T3R4B3",
+    "tool": "T03",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.7425
+  },
+  {
+    "sid": "T3R4B4",
+    "tool": "T03",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.9035
+  },
+  {
+    "sid": "T3R10B2",
+    "tool": "T03",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.8068
+  },
+  {
+    "sid": "T3R5B1",
+    "tool": "T03",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9527
+  },
+  {
+    "sid": "T3R5B2",
+    "tool": "T03",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9981
+  },
+  {
+    "sid": "T3R5B3",
+    "tool": "T03",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9254
+  },
+  {
+    "sid": "T3R6B2",
+    "tool": "T03",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9988
+  },
+  {
+    "sid": "T3R6B3",
+    "tool": "T03",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.5069
+  },
+  {
+    "sid": "T3R7B2",
+    "tool": "T03",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9828
+  },
+  {
+    "sid": "T3R7B3",
+    "tool": "T03",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.6783
+  },
+  {
+    "sid": "T3R8B2",
+    "tool": "T03",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9716
+  },
+  {
+    "sid": "T3R8B3",
+    "tool": "T03",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.6861
+  },
+  {
+    "sid": "T3R9B2",
+    "tool": "T03",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.993
+  },
+  {
+    "sid": "T3R9B3",
+    "tool": "T03",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.99
+  },
+  {
+    "sid": "T3R10B1",
+    "tool": "T03",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.5567
+  },
+  {
+    "sid": "T3R10B3",
+    "tool": "T03",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.981
+  },
+  {
+    "sid": "T3R10B4",
+    "tool": "T03",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.7988
+  },
+  {
+    "sid": "T3R11B1",
+    "tool": "T03",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9964
+  },
+  {
+    "sid": "T3R11B2",
+    "tool": "T03",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.7039
+  },
+  {
+    "sid": "T3R11B3",
+    "tool": "T03",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9757
+  },
+  {
+    "sid": "T3R11B4",
+    "tool": "T03",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.5744
+  },
+  {
+    "sid": "T3R12B1",
+    "tool": "T03",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.8276
+  },
+  {
+    "sid": "T3R12B2",
+    "tool": "T03",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9993
+  },
+  {
+    "sid": "T3R12B3",
+    "tool": "T03",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.9144
+  },
+  {
+    "sid": "T3R12B4",
+    "tool": "T03",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.8988
+  },
+  {
+    "sid": "T3R13B1",
+    "tool": "T03",
+    "y": 1,
+    "pred": 1,
+    "conf": 1.0
+  },
+  {
+    "sid": "T3R13B2",
+    "tool": "T03",
+    "y": 1,
+    "pred": 1,
+    "conf": 1.0
+  },
+  {
+    "sid": "T3R13B3",
+    "tool": "T03",
+    "y": 1,
+    "pred": 1,
+    "conf": 1.0
+  },
+  {
+    "sid": "T3R13B4",
+    "tool": "T03",
+    "y": 1,
+    "pred": 1,
+    "conf": 1.0
+  },
+  {
+    "sid": "T3R5B4",
+    "tool": "T03",
+    "y": 1,
+    "pred": 1,
+    "conf": 1.0
+  },
+  {
+    "sid": "T3R6B1",
+    "tool": "T03",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9892
+  },
+  {
+    "sid": "T3R6B4",
+    "tool": "T03",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9987
+  },
+  {
+    "sid": "T3R7B1",
+    "tool": "T03",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9685
+  },
+  {
+    "sid": "T3R7B4",
+    "tool": "T03",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.8715
+  },
+  {
+    "sid": "T3R8B1",
+    "tool": "T03",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9689
+  },
+  {
+    "sid": "T3R8B4",
+    "tool": "T03",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.759
+  },
+  {
+    "sid": "T3R9B1",
+    "tool": "T03",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.6845
+  },
+  {
+    "sid": "T3R9B4",
+    "tool": "T03",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.7438
+  },
+  {
+    "sid": "T4R1B1",
+    "tool": "T04",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.8438
+  },
+  {
+    "sid": "T4R1B2",
+    "tool": "T04",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9316
+  },
+  {
+    "sid": "T4R1B3",
+    "tool": "T04",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9961
+  },
+  {
+    "sid": "T4R1B4",
+    "tool": "T04",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9896
+  },
+  {
+    "sid": "T4R2B1",
+    "tool": "T04",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9939
+  },
+  {
+    "sid": "T4R2B2",
+    "tool": "T04",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.99
+  },
+  {
+    "sid": "T4R2B3",
+    "tool": "T04",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9999
+  },
+  {
+    "sid": "T4R2B4",
+    "tool": "T04",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9981
+  },
+  {
+    "sid": "T4R3B1",
+    "tool": "T04",
+    "y": 0,
+    "pred": 0,
+    "conf": 1.0
+  },
+  {
+    "sid": "T4R3B2",
+    "tool": "T04",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9992
+  },
+  {
+    "sid": "T4R3B3",
+    "tool": "T04",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9996
+  },
+  {
+    "sid": "T4R3B4",
+    "tool": "T04",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9566
+  },
+  {
+    "sid": "T4R4B1",
+    "tool": "T04",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9982
+  },
+  {
+    "sid": "T4R4B2",
+    "tool": "T04",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9999
+  },
+  {
+    "sid": "T4R4B3",
+    "tool": "T04",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9954
+  },
+  {
+    "sid": "T4R5B1",
+    "tool": "T04",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9989
+  },
+  {
+    "sid": "T4R5B2",
+    "tool": "T04",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9991
+  },
+  {
+    "sid": "T4R10B1",
+    "tool": "T04",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9922
+  },
+  {
+    "sid": "T4R4B4",
+    "tool": "T04",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9992
+  },
+  {
+    "sid": "T4R5B3",
+    "tool": "T04",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9999
+  },
+  {
+    "sid": "T4R5B4",
+    "tool": "T04",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9996
+  },
+  {
+    "sid": "T4R10B2",
+    "tool": "T04",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.9828
+  },
+  {
+    "sid": "T4R10B3",
+    "tool": "T04",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.9994
+  },
+  {
+    "sid": "T4R10B4",
+    "tool": "T04",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.9977
+  },
+  {
+    "sid": "T4R11B1",
+    "tool": "T04",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.9997
+  },
+  {
+    "sid": "T4R11B2",
+    "tool": "T04",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.9842
+  },
+  {
+    "sid": "T4R11B3",
+    "tool": "T04",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.9988
+  },
+  {
+    "sid": "T4R11B4",
+    "tool": "T04",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.9987
+  },
+  {
+    "sid": "T4R12B1",
+    "tool": "T04",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.9997
+  },
+  {
+    "sid": "T4R12B2",
+    "tool": "T04",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.9983
+  },
+  {
+    "sid": "T4R12B3",
+    "tool": "T04",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.9998
+  },
+  {
+    "sid": "T4R12B4",
+    "tool": "T04",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.9955
+  },
+  {
+    "sid": "T4R13B1",
+    "tool": "T04",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.9852
+  },
+  {
+    "sid": "T4R13B2",
+    "tool": "T04",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.9976
+  },
+  {
+    "sid": "T4R13B3",
+    "tool": "T04",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.9899
+  },
+  {
+    "sid": "T4R13B4",
+    "tool": "T04",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.9572
+  },
+  {
+    "sid": "T4R14B1",
+    "tool": "T04",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.5026
+  },
+  {
+    "sid": "T4R14B2",
+    "tool": "T04",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.5849
+  },
+  {
+    "sid": "T4R14B3",
+    "tool": "T04",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9922
+  },
+  {
+    "sid": "T4R14B4",
+    "tool": "T04",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9889
+  },
+  {
+    "sid": "T5R1B1",
+    "tool": "T05",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.994
+  },
+  {
+    "sid": "T5R1B2",
+    "tool": "T05",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9959
+  },
+  {
+    "sid": "T5R1B3",
+    "tool": "T05",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9954
+  },
+  {
+    "sid": "T5R1B4",
+    "tool": "T05",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.996
+  },
+  {
+    "sid": "T5R2B1",
+    "tool": "T05",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9726
+  },
+  {
+    "sid": "T5R2B2",
+    "tool": "T05",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9836
+  },
+  {
+    "sid": "T5R2B3",
+    "tool": "T05",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.6179
+  },
+  {
+    "sid": "T5R2B4",
+    "tool": "T05",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9043
+  },
+  {
+    "sid": "T5R3B2",
+    "tool": "T05",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9992
+  },
+  {
+    "sid": "T5R4B2",
+    "tool": "T05",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.991
+  },
+  {
+    "sid": "T5R3B1",
+    "tool": "T05",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9965
+  },
+  {
+    "sid": "T5R3B3",
+    "tool": "T05",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9992
+  },
+  {
+    "sid": "T5R3B4",
+    "tool": "T05",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9986
+  },
+  {
+    "sid": "T5R4B1",
+    "tool": "T05",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9993
+  },
+  {
+    "sid": "T5R4B3",
+    "tool": "T05",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9942
+  },
+  {
+    "sid": "T5R5B1",
+    "tool": "T05",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.7819
+  },
+  {
+    "sid": "T5R5B2",
+    "tool": "T05",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9979
+  },
+  {
+    "sid": "T5R6B2",
+    "tool": "T05",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.995
+  },
+  {
+    "sid": "T5R7B2",
+    "tool": "T05",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9874
+  },
+  {
+    "sid": "T5R8B2",
+    "tool": "T05",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.917
+  },
+  {
+    "sid": "T5R10B1",
+    "tool": "T05",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9988
+  },
+  {
+    "sid": "T5R10B2",
+    "tool": "T05",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9411
+  },
+  {
+    "sid": "T5R10B3",
+    "tool": "T05",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.836
+  },
+  {
+    "sid": "T5R10B4",
+    "tool": "T05",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9997
+  },
+  {
+    "sid": "T5R11B1",
+    "tool": "T05",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9954
+  },
+  {
+    "sid": "T5R11B2",
+    "tool": "T05",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9465
+  },
+  {
+    "sid": "T5R11B3",
+    "tool": "T05",
+    "y": 1,
+    "pred": 1,
+    "conf": 1.0
+  },
+  {
+    "sid": "T5R11B4",
+    "tool": "T05",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9976
+  },
+  {
+    "sid": "T5R12B1",
+    "tool": "T05",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.8544
+  },
+  {
+    "sid": "T5R12B2",
+    "tool": "T05",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9982
+  },
+  {
+    "sid": "T5R12B3",
+    "tool": "T05",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.7543
+  },
+  {
+    "sid": "T5R12B4",
+    "tool": "T05",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9951
+  },
+  {
+    "sid": "T5R4B4",
+    "tool": "T05",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.7913
+  },
+  {
+    "sid": "T5R5B3",
+    "tool": "T05",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.9126
+  },
+  {
+    "sid": "T5R5B4",
+    "tool": "T05",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9737
+  },
+  {
+    "sid": "T5R6B1",
+    "tool": "T05",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.9345
+  },
+  {
+    "sid": "T5R6B3",
+    "tool": "T05",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.8375
+  },
+  {
+    "sid": "T5R6B4",
+    "tool": "T05",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9882
+  },
+  {
+    "sid": "T5R7B1",
+    "tool": "T05",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.9549
+  },
+  {
+    "sid": "T5R7B3",
+    "tool": "T05",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.9807
+  },
+  {
+    "sid": "T5R7B4",
+    "tool": "T05",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9846
+  },
+  {
+    "sid": "T5R8B1",
+    "tool": "T05",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9981
+  },
+  {
+    "sid": "T5R8B3",
+    "tool": "T05",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.8824
+  },
+  {
+    "sid": "T5R8B4",
+    "tool": "T05",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9999
+  },
+  {
+    "sid": "T5R9B1",
+    "tool": "T05",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.6096
+  },
+  {
+    "sid": "T5R9B2",
+    "tool": "T05",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9946
+  },
+  {
+    "sid": "T5R9B3",
+    "tool": "T05",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9799
+  },
+  {
+    "sid": "T5R9B4",
+    "tool": "T05",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9524
+  },
+  {
+    "sid": "T6R1B1",
+    "tool": "T06",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9997
+  },
+  {
+    "sid": "T6R1B2",
+    "tool": "T06",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9998
+  },
+  {
+    "sid": "T6R1B3",
+    "tool": "T06",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9718
+  },
+  {
+    "sid": "T6R1B4",
+    "tool": "T06",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9517
+  },
+  {
+    "sid": "T6R2B1",
+    "tool": "T06",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9973
+  },
+  {
+    "sid": "T6R2B2",
+    "tool": "T06",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9961
+  },
+  {
+    "sid": "T6R2B3",
+    "tool": "T06",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9798
+  },
+  {
+    "sid": "T6R2B4",
+    "tool": "T06",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.994
+  },
+  {
+    "sid": "T6R3B1",
+    "tool": "T06",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9978
+  },
+  {
+    "sid": "T6R3B2",
+    "tool": "T06",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9978
+  },
+  {
+    "sid": "T6R3B3",
+    "tool": "T06",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9939
+  },
+  {
+    "sid": "T6R3B4",
+    "tool": "T06",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.994
+  },
+  {
+    "sid": "T6R4B1",
+    "tool": "T06",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9993
+  },
+  {
+    "sid": "T6R4B2",
+    "tool": "T06",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9961
+  },
+  {
+    "sid": "T6R4B3",
+    "tool": "T06",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9907
+  },
+  {
+    "sid": "T6R4B4",
+    "tool": "T06",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9957
+  },
+  {
+    "sid": "T6R8B1",
+    "tool": "T06",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9473
+  },
+  {
+    "sid": "T6R9B1",
+    "tool": "T06",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.965
+  },
+  {
+    "sid": "T6R10B1",
+    "tool": "T06",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.6839
+  },
+  {
+    "sid": "T6R10B2",
+    "tool": "T06",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.6679
+  },
+  {
+    "sid": "T6R10B3",
+    "tool": "T06",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.713
+  },
+  {
+    "sid": "T6R11B1",
+    "tool": "T06",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.5397
+  },
+  {
+    "sid": "T6R11B2",
+    "tool": "T06",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.8796
+  },
+  {
+    "sid": "T6R11B3",
+    "tool": "T06",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.9593
+  },
+  {
+    "sid": "T6R12B1",
+    "tool": "T06",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.9786
+  },
+  {
+    "sid": "T6R12B2",
+    "tool": "T06",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.9662
+  },
+  {
+    "sid": "T6R13B1",
+    "tool": "T06",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.6648
+  },
+  {
+    "sid": "T6R14B1",
+    "tool": "T06",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.9962
+  },
+  {
+    "sid": "T6R5B1",
+    "tool": "T06",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9834
+  },
+  {
+    "sid": "T6R5B2",
+    "tool": "T06",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.5999
+  },
+  {
+    "sid": "T6R5B3",
+    "tool": "T06",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.8561
+  },
+  {
+    "sid": "T6R5B4",
+    "tool": "T06",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9933
+  },
+  {
+    "sid": "T6R6B1",
+    "tool": "T06",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.5738
+  },
+  {
+    "sid": "T6R6B2",
+    "tool": "T06",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.6394
+  },
+  {
+    "sid": "T6R6B3",
+    "tool": "T06",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.5766
+  },
+  {
+    "sid": "T6R7B1",
+    "tool": "T06",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.6115
+  },
+  {
+    "sid": "T6R7B3",
+    "tool": "T06",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.7038
+  },
+  {
+    "sid": "T6R8B2",
+    "tool": "T06",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.5207
+  },
+  {
+    "sid": "T6R8B3",
+    "tool": "T06",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.5011
+  },
+  {
+    "sid": "T6R8B4",
+    "tool": "T06",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.6964
+  },
+  {
+    "sid": "T6R9B2",
+    "tool": "T06",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.6864
+  },
+  {
+    "sid": "T6R9B3",
+    "tool": "T06",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.8779
+  },
+  {
+    "sid": "T6R9B4",
+    "tool": "T06",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.8157
+  },
+  {
+    "sid": "T6R10B4",
+    "tool": "T06",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.6187
+  },
+  {
+    "sid": "T6R11B4",
+    "tool": "T06",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9698
+  },
+  {
+    "sid": "T6R12B3",
+    "tool": "T06",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.6862
+  },
+  {
+    "sid": "T6R12B4",
+    "tool": "T06",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.7721
+  },
+  {
+    "sid": "T6R13B2",
+    "tool": "T06",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.996
+  },
+  {
+    "sid": "T6R13B3",
+    "tool": "T06",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9895
+  },
+  {
+    "sid": "T6R13B4",
+    "tool": "T06",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9264
+  },
+  {
+    "sid": "T6R14B2",
+    "tool": "T06",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9883
+  },
+  {
+    "sid": "T6R14B3",
+    "tool": "T06",
+    "y": 1,
+    "pred": 1,
+    "conf": 1.0
+  },
+  {
+    "sid": "T6R14B4",
+    "tool": "T06",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9987
+  },
+  {
+    "sid": "T6R15B1",
+    "tool": "T06",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.991
+  },
+  {
+    "sid": "T6R15B2",
+    "tool": "T06",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.999
+  },
+  {
+    "sid": "T6R15B3",
+    "tool": "T06",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9807
+  },
+  {
+    "sid": "T6R15B4",
+    "tool": "T06",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9391
+  },
+  {
+    "sid": "T6R6B4",
+    "tool": "T06",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.5382
+  },
+  {
+    "sid": "T6R7B2",
+    "tool": "T06",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.9543
+  },
+  {
+    "sid": "T6R7B4",
+    "tool": "T06",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.6261
+  },
+  {
+    "sid": "T7R1B1",
+    "tool": "T07",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9983
+  },
+  {
+    "sid": "T7R1B2",
+    "tool": "T07",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9889
+  },
+  {
+    "sid": "T7R1B3",
+    "tool": "T07",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9949
+  },
+  {
+    "sid": "T7R1B4",
+    "tool": "T07",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9937
+  },
+  {
+    "sid": "T7R2B1",
+    "tool": "T07",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9958
+  },
+  {
+    "sid": "T7R2B2",
+    "tool": "T07",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9999
+  },
+  {
+    "sid": "T7R2B3",
+    "tool": "T07",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9994
+  },
+  {
+    "sid": "T7R2B4",
+    "tool": "T07",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9999
+  },
+  {
+    "sid": "T7R3B1",
+    "tool": "T07",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9961
+  },
+  {
+    "sid": "T7R3B2",
+    "tool": "T07",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9977
+  },
+  {
+    "sid": "T7R3B3",
+    "tool": "T07",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9948
+  },
+  {
+    "sid": "T7R3B4",
+    "tool": "T07",
+    "y": 0,
+    "pred": 0,
+    "conf": 1.0
+  },
+  {
+    "sid": "T7R4B1",
+    "tool": "T07",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9921
+  },
+  {
+    "sid": "T7R4B2",
+    "tool": "T07",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9986
+  },
+  {
+    "sid": "T7R4B3",
+    "tool": "T07",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9973
+  },
+  {
+    "sid": "T7R4B4",
+    "tool": "T07",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9809
+  },
+  {
+    "sid": "T7R5B1",
+    "tool": "T07",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9788
+  },
+  {
+    "sid": "T7R5B2",
+    "tool": "T07",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9953
+  },
+  {
+    "sid": "T7R5B3",
+    "tool": "T07",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9572
+  },
+  {
+    "sid": "T7R5B4",
+    "tool": "T07",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.8108
+  },
+  {
+    "sid": "T7R6B1",
+    "tool": "T07",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9414
+  },
+  {
+    "sid": "T7R6B2",
+    "tool": "T07",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9364
+  },
+  {
+    "sid": "T7R6B3",
+    "tool": "T07",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9854
+  },
+  {
+    "sid": "T7R6B4",
+    "tool": "T07",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.5088
+  },
+  {
+    "sid": "T7R7B1",
+    "tool": "T07",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9711
+  },
+  {
+    "sid": "T7R7B3",
+    "tool": "T07",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9747
+  },
+  {
+    "sid": "T7R7B4",
+    "tool": "T07",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.8498
+  },
+  {
+    "sid": "T7R8B1",
+    "tool": "T07",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.6184
+  },
+  {
+    "sid": "T7R8B4",
+    "tool": "T07",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.7076
+  },
+  {
+    "sid": "T7R10B1",
+    "tool": "T07",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9235
+  },
+  {
+    "sid": "T7R10B2",
+    "tool": "T07",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.5722
+  },
+  {
+    "sid": "T7R10B3",
+    "tool": "T07",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9146
+  },
+  {
+    "sid": "T7R10B4",
+    "tool": "T07",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.8981
+  },
+  {
+    "sid": "T7R11B1",
+    "tool": "T07",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.8288
+  },
+  {
+    "sid": "T7R11B2",
+    "tool": "T07",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9346
+  },
+  {
+    "sid": "T7R11B3",
+    "tool": "T07",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.5173
+  },
+  {
+    "sid": "T7R11B4",
+    "tool": "T07",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.6059
+  },
+  {
+    "sid": "T7R12B1",
+    "tool": "T07",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.9819
+  },
+  {
+    "sid": "T7R12B2",
+    "tool": "T07",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.5242
+  },
+  {
+    "sid": "T7R12B4",
+    "tool": "T07",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.9546
+  },
+  {
+    "sid": "T7R7B2",
+    "tool": "T07",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9683
+  },
+  {
+    "sid": "T7R8B2",
+    "tool": "T07",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.83
+  },
+  {
+    "sid": "T7R8B3",
+    "tool": "T07",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.5953
+  },
+  {
+    "sid": "T7R9B1",
+    "tool": "T07",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.7769
+  },
+  {
+    "sid": "T7R9B2",
+    "tool": "T07",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.7434
+  },
+  {
+    "sid": "T7R9B3",
+    "tool": "T07",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.7796
+  },
+  {
+    "sid": "T7R9B4",
+    "tool": "T07",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.6543
+  },
+  {
+    "sid": "T7R12B3",
+    "tool": "T07",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.7201
+  },
+  {
+    "sid": "T7R13B1",
+    "tool": "T07",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9977
+  },
+  {
+    "sid": "T7R13B2",
+    "tool": "T07",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9987
+  },
+  {
+    "sid": "T7R13B3",
+    "tool": "T07",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9919
+  },
+  {
+    "sid": "T7R13B4",
+    "tool": "T07",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9672
+  },
+  {
+    "sid": "T7R14B1",
+    "tool": "T07",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9821
+  },
+  {
+    "sid": "T7R14B2",
+    "tool": "T07",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9989
+  },
+  {
+    "sid": "T7R14B3",
+    "tool": "T07",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9875
+  },
+  {
+    "sid": "T7R14B4",
+    "tool": "T07",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9923
+  },
+  {
+    "sid": "T8R1B1",
+    "tool": "T08",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9974
+  },
+  {
+    "sid": "T8R1B2",
+    "tool": "T08",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9808
+  },
+  {
+    "sid": "T8R1B3",
+    "tool": "T08",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9954
+  },
+  {
+    "sid": "T8R1B4",
+    "tool": "T08",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9862
+  },
+  {
+    "sid": "T8R2B1",
+    "tool": "T08",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9642
+  },
+  {
+    "sid": "T8R2B2",
+    "tool": "T08",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9372
+  },
+  {
+    "sid": "T8R2B3",
+    "tool": "T08",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9995
+  },
+  {
+    "sid": "T8R2B4",
+    "tool": "T08",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9961
+  },
+  {
+    "sid": "T8R3B1",
+    "tool": "T08",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9978
+  },
+  {
+    "sid": "T8R3B2",
+    "tool": "T08",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.997
+  },
+  {
+    "sid": "T8R3B3",
+    "tool": "T08",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9999
+  },
+  {
+    "sid": "T8R3B4",
+    "tool": "T08",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9998
+  },
+  {
+    "sid": "T8R4B1",
+    "tool": "T08",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9998
+  },
+  {
+    "sid": "T8R4B2",
+    "tool": "T08",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9973
+  },
+  {
+    "sid": "T8R4B3",
+    "tool": "T08",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9992
+  },
+  {
+    "sid": "T8R4B4",
+    "tool": "T08",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9981
+  },
+  {
+    "sid": "T8R5B1",
+    "tool": "T08",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9953
+  },
+  {
+    "sid": "T8R5B2",
+    "tool": "T08",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9796
+  },
+  {
+    "sid": "T8R5B3",
+    "tool": "T08",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9846
+  },
+  {
+    "sid": "T8R5B4",
+    "tool": "T08",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9996
+  },
+  {
+    "sid": "T8R6B1",
+    "tool": "T08",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9971
+  },
+  {
+    "sid": "T8R6B2",
+    "tool": "T08",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9997
+  },
+  {
+    "sid": "T8R6B3",
+    "tool": "T08",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.999
+  },
+  {
+    "sid": "T8R6B4",
+    "tool": "T08",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9939
+  },
+  {
+    "sid": "T8R10B1",
+    "tool": "T08",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.6159
+  },
+  {
+    "sid": "T8R10B2",
+    "tool": "T08",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.8194
+  },
+  {
+    "sid": "T8R10B4",
+    "tool": "T08",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9156
+  },
+  {
+    "sid": "T8R11B1",
+    "tool": "T08",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9504
+  },
+  {
+    "sid": "T8R11B2",
+    "tool": "T08",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9099
+  },
+  {
+    "sid": "T8R11B4",
+    "tool": "T08",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9933
+  },
+  {
+    "sid": "T8R12B1",
+    "tool": "T08",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.9729
+  },
+  {
+    "sid": "T8R13B1",
+    "tool": "T08",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.9995
+  },
+  {
+    "sid": "T8R7B1",
+    "tool": "T08",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.787
+  },
+  {
+    "sid": "T8R7B2",
+    "tool": "T08",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9992
+  },
+  {
+    "sid": "T8R8B1",
+    "tool": "T08",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.6526
+  },
+  {
+    "sid": "T8R8B2",
+    "tool": "T08",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9921
+  },
+  {
+    "sid": "T8R8B3",
+    "tool": "T08",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.891
+  },
+  {
+    "sid": "T8R8B4",
+    "tool": "T08",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9831
+  },
+  {
+    "sid": "T8R9B1",
+    "tool": "T08",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.8434
+  },
+  {
+    "sid": "T8R9B2",
+    "tool": "T08",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9501
+  },
+  {
+    "sid": "T8R9B3",
+    "tool": "T08",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9933
+  },
+  {
+    "sid": "T8R9B4",
+    "tool": "T08",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.6291
+  },
+  {
+    "sid": "T8R10B3",
+    "tool": "T08",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.6688
+  },
+  {
+    "sid": "T8R11B3",
+    "tool": "T08",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.9703
+  },
+  {
+    "sid": "T8R12B2",
+    "tool": "T08",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9982
+  },
+  {
+    "sid": "T8R12B3",
+    "tool": "T08",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9848
+  },
+  {
+    "sid": "T8R12B4",
+    "tool": "T08",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9742
+  },
+  {
+    "sid": "T8R13B2",
+    "tool": "T08",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9998
+  },
+  {
+    "sid": "T8R13B3",
+    "tool": "T08",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9976
+  },
+  {
+    "sid": "T8R13B4",
+    "tool": "T08",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9843
+  },
+  {
+    "sid": "T8R7B3",
+    "tool": "T08",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.9957
+  },
+  {
+    "sid": "T8R7B4",
+    "tool": "T08",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.9836
+  },
+  {
+    "sid": "T9R1B1",
+    "tool": "T09",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9999
+  },
+  {
+    "sid": "T9R1B2",
+    "tool": "T09",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9998
+  },
+  {
+    "sid": "T9R1B3",
+    "tool": "T09",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9988
+  },
+  {
+    "sid": "T9R1B4",
+    "tool": "T09",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9994
+  },
+  {
+    "sid": "T9R2B1",
+    "tool": "T09",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9996
+  },
+  {
+    "sid": "T9R2B2",
+    "tool": "T09",
+    "y": 0,
+    "pred": 0,
+    "conf": 1.0
+  },
+  {
+    "sid": "T9R2B3",
+    "tool": "T09",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9997
+  },
+  {
+    "sid": "T9R2B4",
+    "tool": "T09",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9997
+  },
+  {
+    "sid": "T9R3B1",
+    "tool": "T09",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9999
+  },
+  {
+    "sid": "T9R3B2",
+    "tool": "T09",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9999
+  },
+  {
+    "sid": "T9R3B3",
+    "tool": "T09",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9999
+  },
+  {
+    "sid": "T9R3B4",
+    "tool": "T09",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9995
+  },
+  {
+    "sid": "T9R4B1",
+    "tool": "T09",
+    "y": 0,
+    "pred": 0,
+    "conf": 1.0
+  },
+  {
+    "sid": "T9R4B2",
+    "tool": "T09",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9997
+  },
+  {
+    "sid": "T9R4B3",
+    "tool": "T09",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9996
+  },
+  {
+    "sid": "T9R4B4",
+    "tool": "T09",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9995
+  },
+  {
+    "sid": "T9R5B1",
+    "tool": "T09",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9979
+  },
+  {
+    "sid": "T9R5B2",
+    "tool": "T09",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9924
+  },
+  {
+    "sid": "T9R5B3",
+    "tool": "T09",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9978
+  },
+  {
+    "sid": "T9R6B1",
+    "tool": "T09",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.867
+  },
+  {
+    "sid": "T9R6B2",
+    "tool": "T09",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.875
+  },
+  {
+    "sid": "T9R7B1",
+    "tool": "T09",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.899
+  },
+  {
+    "sid": "T9R10B1",
+    "tool": "T09",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9062
+  },
+  {
+    "sid": "T9R10B2",
+    "tool": "T09",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9357
+  },
+  {
+    "sid": "T9R10B3",
+    "tool": "T09",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.8647
+  },
+  {
+    "sid": "T9R10B4",
+    "tool": "T09",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.8064
+  },
+  {
+    "sid": "T9R11B1",
+    "tool": "T09",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.6234
+  },
+  {
+    "sid": "T9R11B2",
+    "tool": "T09",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.9991
+  },
+  {
+    "sid": "T9R11B3",
+    "tool": "T09",
+    "y": 0,
+    "pred": 1,
+    "conf": 0.7526
+  },
+  {
+    "sid": "T9R5B4",
+    "tool": "T09",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9983
+  },
+  {
+    "sid": "T9R6B3",
+    "tool": "T09",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.8449
+  },
+  {
+    "sid": "T9R6B4",
+    "tool": "T09",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.8429
+  },
+  {
+    "sid": "T9R7B2",
+    "tool": "T09",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9786
+  },
+  {
+    "sid": "T9R7B3",
+    "tool": "T09",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9983
+  },
+  {
+    "sid": "T9R7B4",
+    "tool": "T09",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9839
+  },
+  {
+    "sid": "T9R8B1",
+    "tool": "T09",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9966
+  },
+  {
+    "sid": "T9R8B2",
+    "tool": "T09",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.8925
+  },
+  {
+    "sid": "T9R8B3",
+    "tool": "T09",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9416
+  },
+  {
+    "sid": "T9R8B4",
+    "tool": "T09",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9263
+  },
+  {
+    "sid": "T9R9B1",
+    "tool": "T09",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9684
+  },
+  {
+    "sid": "T9R9B2",
+    "tool": "T09",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9803
+  },
+  {
+    "sid": "T9R9B3",
+    "tool": "T09",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.8695
+  },
+  {
+    "sid": "T9R9B4",
+    "tool": "T09",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.8505
+  },
+  {
+    "sid": "T9R11B4",
+    "tool": "T09",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.7841
+  },
+  {
+    "sid": "T9R12B1",
+    "tool": "T09",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.8473
+  },
+  {
+    "sid": "T9R12B2",
+    "tool": "T09",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.7971
+  },
+  {
+    "sid": "T9R12B3",
+    "tool": "T09",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.8629
+  },
+  {
+    "sid": "T9R12B4",
+    "tool": "T09",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9913
+  },
+  {
+    "sid": "T9R13B1",
+    "tool": "T09",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9951
+  },
+  {
+    "sid": "T9R13B2",
+    "tool": "T09",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9988
+  },
+  {
+    "sid": "T9R13B3",
+    "tool": "T09",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9968
+  },
+  {
+    "sid": "T9R13B4",
+    "tool": "T09",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9995
+  },
+  {
+    "sid": "T10R1B1",
+    "tool": "T10",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.7432
+  },
+  {
+    "sid": "T10R1B2",
+    "tool": "T10",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9374
+  },
+  {
+    "sid": "T10R1B3",
+    "tool": "T10",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9836
+  },
+  {
+    "sid": "T10R1B4",
+    "tool": "T10",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.8423
+  },
+  {
+    "sid": "T10R2B1",
+    "tool": "T10",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9998
+  },
+  {
+    "sid": "T10R2B2",
+    "tool": "T10",
+    "y": 0,
+    "pred": 0,
+    "conf": 1.0
+  },
+  {
+    "sid": "T10R2B3",
+    "tool": "T10",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9998
+  },
+  {
+    "sid": "T10R2B4",
+    "tool": "T10",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9998
+  },
+  {
+    "sid": "T10R3B1",
+    "tool": "T10",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9996
+  },
+  {
+    "sid": "T10R3B2",
+    "tool": "T10",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9992
+  },
+  {
+    "sid": "T10R3B3",
+    "tool": "T10",
+    "y": 0,
+    "pred": 0,
+    "conf": 1.0
+  },
+  {
+    "sid": "T10R3B4",
+    "tool": "T10",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9999
+  },
+  {
+    "sid": "T10R4B1",
+    "tool": "T10",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9999
+  },
+  {
+    "sid": "T10R4B2",
+    "tool": "T10",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9999
+  },
+  {
+    "sid": "T10R4B3",
+    "tool": "T10",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9995
+  },
+  {
+    "sid": "T10R4B4",
+    "tool": "T10",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9968
+  },
+  {
+    "sid": "T10R5B1",
+    "tool": "T10",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9995
+  },
+  {
+    "sid": "T10R5B2",
+    "tool": "T10",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9891
+  },
+  {
+    "sid": "T10R5B3",
+    "tool": "T10",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9922
+  },
+  {
+    "sid": "T10R5B4",
+    "tool": "T10",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9993
+  },
+  {
+    "sid": "T10R6B1",
+    "tool": "T10",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9999
+  },
+  {
+    "sid": "T10R6B2",
+    "tool": "T10",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9996
+  },
+  {
+    "sid": "T10R6B3",
+    "tool": "T10",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9986
+  },
+  {
+    "sid": "T10R6B4",
+    "tool": "T10",
+    "y": 0,
+    "pred": 0,
+    "conf": 1.0
+  },
+  {
+    "sid": "T10R7B1",
+    "tool": "T10",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9133
+  },
+  {
+    "sid": "T10R7B3",
+    "tool": "T10",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9954
+  },
+  {
+    "sid": "T10R7B4",
+    "tool": "T10",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9998
+  },
+  {
+    "sid": "T10R8B3",
+    "tool": "T10",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9983
+  },
+  {
+    "sid": "T10R10B1",
+    "tool": "T10",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9906
+  },
+  {
+    "sid": "T10R10B2",
+    "tool": "T10",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9998
+  },
+  {
+    "sid": "T10R10B3",
+    "tool": "T10",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.997
+  },
+  {
+    "sid": "T10R10B4",
+    "tool": "T10",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9917
+  },
+  {
+    "sid": "T10R11B1",
+    "tool": "T10",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9996
+  },
+  {
+    "sid": "T10R11B3",
+    "tool": "T10",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9829
+  },
+  {
+    "sid": "T10R12B1",
+    "tool": "T10",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9749
+  },
+  {
+    "sid": "T10R7B2",
+    "tool": "T10",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9877
+  },
+  {
+    "sid": "T10R8B1",
+    "tool": "T10",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9983
+  },
+  {
+    "sid": "T10R8B2",
+    "tool": "T10",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9973
+  },
+  {
+    "sid": "T10R8B4",
+    "tool": "T10",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9966
+  },
+  {
+    "sid": "T10R9B1",
+    "tool": "T10",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9839
+  },
+  {
+    "sid": "T10R9B2",
+    "tool": "T10",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9995
+  },
+  {
+    "sid": "T10R9B3",
+    "tool": "T10",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9909
+  },
+  {
+    "sid": "T10R9B4",
+    "tool": "T10",
+    "y": 0,
+    "pred": 0,
+    "conf": 0.9973
+  },
+  {
+    "sid": "T10R11B2",
+    "tool": "T10",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.9749
+  },
+  {
+    "sid": "T10R11B4",
+    "tool": "T10",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.996
+  },
+  {
+    "sid": "T10R12B2",
+    "tool": "T10",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.9092
+  },
+  {
+    "sid": "T10R12B3",
+    "tool": "T10",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.9844
+  },
+  {
+    "sid": "T10R12B4",
+    "tool": "T10",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.9542
+  },
+  {
+    "sid": "T10R13B1",
+    "tool": "T10",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.6162
+  },
+  {
+    "sid": "T10R13B2",
+    "tool": "T10",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.7214
+  },
+  {
+    "sid": "T10R13B3",
+    "tool": "T10",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9789
+  },
+  {
+    "sid": "T10R13B4",
+    "tool": "T10",
+    "y": 1,
+    "pred": 0,
+    "conf": 0.5732
+  },
+  {
+    "sid": "T10R14B1",
+    "tool": "T10",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.8711
+  },
+  {
+    "sid": "T10R14B2",
+    "tool": "T10",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9978
+  },
+  {
+    "sid": "T10R14B3",
+    "tool": "T10",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.6001
+  },
+  {
+    "sid": "T10R14B4",
+    "tool": "T10",
+    "y": 1,
+    "pred": 1,
+    "conf": 0.9019
+  }
+]

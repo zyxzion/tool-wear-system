@@ -1,0 +1,207 @@
+{
+  "generated_at": "2026-11-22 01:11:29",
+  "method": "Chrome DevTools Protocol 控制 headless 浏览器；先同源导航，再注入 localStorage 令牌并 reload 建立登录态，点击菜单切换页面，Emulation.setDeviceMetricsOverride 设定分辨率，Page.captureScreenshot 生成真实 PNG 截图。",
+  "environment": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.13.2",
+    "base_url": "http://127.0.0.1:8000",
+    "browsers": {
+      "Edge": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+      "Chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+    },
+    "viewports": [
+      "1366x768",
+      "1920x1080"
+    ],
+    "pages": [
+      "数据看板",
+      "刀具管理"
+    ],
+    "frontend_deps": "Vue3 + ECharts 由 unpkg CDN 加载，测试依赖外网可达"
+  },
+  "total": 8,
+  "passed": 8,
+  "cases": [
+    {
+      "id": "CC-ED-1366-dashboard",
+      "browser": "Edge",
+      "browser_version": "Edg/146.0.3856.109",
+      "viewport": "1366x768",
+      "page": "数据看板",
+      "expected": "登录态生效、菜单>=6、canvas>=1 且 stat 卡片>=4、无横向溢出、无 JS 异常、截图非空",
+      "actual": {
+        "menus": 7,
+        "tables": 0,
+        "canvas": 3,
+        "stats": 4,
+        "text_len": 167,
+        "keyword_found": true,
+        "body_scroll_width": 1351,
+        "window_width": 1366,
+        "screenshot_bytes": 31879,
+        "console_errors": []
+      },
+      "screenshot": "assets/screenshots/compat_edge_1366x768_dashboard.png",
+      "result": "通过"
+    },
+    {
+      "id": "CC-ED-1366-tools",
+      "browser": "Edge",
+      "browser_version": "Edg/146.0.3856.109",
+      "viewport": "1366x768",
+      "page": "刀具管理",
+      "expected": "登录态生效、菜单>=6、table>=1、无横向溢出、无 JS 异常、截图非空",
+      "actual": {
+        "menus": 7,
+        "tables": 1,
+        "canvas": 0,
+        "stats": 0,
+        "text_len": 297,
+        "keyword_found": true,
+        "body_scroll_width": 1366,
+        "window_width": 1366,
+        "screenshot_bytes": 18089,
+        "console_errors": []
+      },
+      "screenshot": "assets/screenshots/compat_edge_1366x768_tools.png",
+      "result": "通过"
+    },
+    {
+      "id": "CC-ED-1920-dashboard",
+      "browser": "Edge",
+      "browser_version": "Edg/146.0.3856.109",
+      "viewport": "1920x1080",
+      "page": "数据看板",
+      "expected": "登录态生效、菜单>=6、canvas>=1 且 stat 卡片>=4、无横向溢出、无 JS 异常、截图非空",
+      "actual": {
+        "menus": 7,
+        "tables": 0,
+        "canvas": 3,
+        "stats": 4,
+        "text_len": 167,
+        "keyword_found": true,
+        "body_scroll_width": 1920,
+        "window_width": 1920,
+        "screenshot_bytes": 44967,
+        "console_errors": []
+      },
+      "screenshot": "assets/screenshots/compat_edge_1920x1080_dashboard.png",
+      "result": "通过"
+    },
+    {
+      "id": "CC-ED-1920-tools",
+      "browser": "Edge",
+      "browser_version": "Edg/146.0.3856.109",
+      "viewport": "1920x1080",
+      "page": "刀具管理",
+      "expected": "登录态生效、菜单>=6、table>=1、无横向溢出、无 JS 异常、截图非空",
+      "actual": {
+        "menus": 7,
+        "tables": 1,
+        "canvas": 0,
+        "stats": 0,
+        "text_len": 297,
+        "keyword_found": true,
+        "body_scroll_width": 1920,
+        "window_width": 1920,
+        "screenshot_bytes": 21770,
+        "console_errors": []
+      },
+      "screenshot": "assets/screenshots/compat_edge_1920x1080_tools.png",
+      "result": "通过"
+    },
+    {
+      "id": "CC-CH-1366-dashboard",
+      "browser": "Chrome",
+      "browser_version": "Chrome/157.0.8103.79",
+      "viewport": "1366x768",
+      "page": "数据看板",
+      "expected": "登录态生效、菜单>=6、canvas>=1 且 stat 卡片>=4、无横向溢出、无 JS 异常、截图非空",
+      "actual": {
+        "menus": 7,
+        "tables": 0,
+        "canvas": 3,
+        "stats": 4,
+        "text_len": 167,
+        "keyword_found": true,
+        "body_scroll_width": 1351,
+        "window_width": 1366,
+        "screenshot_bytes": 31886,
+        "console_errors": []
+      },
+      "screenshot": "assets/screenshots/compat_chrome_1366x768_dashboard.png",
+      "result": "通过"
+    },
+    {
+      "id": "CC-CH-1366-tools",
+      "browser": "Chrome",
+      "browser_version": "Chrome/157.0.8103.79",
+      "viewport": "1366x768",
+      "page": "刀具管理",
+      "expected": "登录态生效、菜单>=6、table>=1、无横向溢出、无 JS 异常、截图非空",
+      "actual": {
+        "menus": 7,
+        "tables": 1,
+        "canvas": 0,
+        "stats": 0,
+        "text_len": 297,
+        "keyword_found": true,
+        "body_scroll_width": 1366,
+        "window_width": 1366,
+        "screenshot_bytes": 18094,
+        "console_errors": []
+      },
+      "screenshot": "assets/screenshots/compat_chrome_1366x768_tools.png",
+      "result": "通过"
+    },
+    {
+      "id": "CC-CH-1920-dashboard",
+      "browser": "Chrome",
+      "browser_version": "Chrome/157.0.8103.79",
+      "viewport": "1920x1080",
+      "page": "数据看板",
+      "expected": "登录态生效、菜单>=6、canvas>=1 且 stat 卡片>=4、无横向溢出、无 JS 异常、截图非空",
+      "actual": {
+        "menus": 7,
+        "tables": 0,
+        "canvas": 3,
+        "stats": 4,
+        "text_len": 167,
+        "keyword_found": true,
+        "body_scroll_width": 1920,
+        "window_width": 1920,
+        "screenshot_bytes": 44965,
+        "console_errors": []
+      },
+      "screenshot": "assets/screenshots/compat_chrome_1920x1080_dashboard.png",
+      "result": "通过"
+    },
+    {
+      "id": "CC-CH-1920-tools",
+      "browser": "Chrome",
+      "browser_version": "Chrome/157.0.8103.79",
+      "viewport": "1920x1080",
+      "page": "刀具管理",
+      "expected": "登录态生效、菜单>=6、table>=1、无横向溢出、无 JS 异常、截图非空",
+      "actual": {
+        "menus": 7,
+        "tables": 1,
+        "canvas": 0,
+        "stats": 0,
+        "text_len": 297,
+        "keyword_found": true,
+        "body_scroll_width": 1920,
+        "window_width": 1920,
+        "screenshot_bytes": 21780,
+        "console_errors": []
+      },
+      "screenshot": "assets/screenshots/compat_chrome_1920x1080_tools.png",
+      "result": "通过"
+    }
+  ],
+  "limitations": [
+    "仅覆盖本机可用的 Edge / Chrome（均为 Chromium 内核），未测 Firefox / Safari / 移动端浏览器。",
+    "headless 模式验证渲染、DOM 与控制台异常，不等价于人工交互与视觉主观验收。",
+    "前端 Vue3 / ECharts 依赖 unpkg CDN，离线环境下页面无法完整渲染，属真实部署约束。"
+  ]
+}

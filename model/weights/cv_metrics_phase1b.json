@@ -1,0 +1,567 @@
+{
+  "DINOv2s_probe_single_tiles3_mlp": {
+    "mean_acc": 0.6407,
+    "merged_acc": 0.6406,
+    "precision_macro": 0.6252,
+    "recall_macro": 0.6265,
+    "f1_macro": 0.6197,
+    "confusion_matrix": [
+      [
+        163,
+        14,
+        20
+      ],
+      [
+        24,
+        61,
+        75
+      ],
+      [
+        6,
+        45,
+        104
+      ]
+    ],
+    "selective": {
+      "tau_0.95": {
+        "auto_n": 158,
+        "total_n": 512,
+        "coverage": 0.3086,
+        "auto_acc": 0.8354
+      },
+      "tau_0.90": {
+        "auto_n": 252,
+        "total_n": 512,
+        "coverage": 0.4922,
+        "auto_acc": 0.7817
+      }
+    },
+    "fold_detail": [
+      {
+        "held": "T01",
+        "acc": 0.575
+      },
+      {
+        "held": "T02",
+        "acc": 0.4286
+      },
+      {
+        "held": "T03",
+        "acc": 0.6154
+      },
+      {
+        "held": "T04",
+        "acc": 0.6
+      },
+      {
+        "held": "T05",
+        "acc": 0.7292
+      },
+      {
+        "held": "T06",
+        "acc": 0.5
+      },
+      {
+        "held": "T07",
+        "acc": 0.7857
+      },
+      {
+        "held": "T08",
+        "acc": 0.7885
+      },
+      {
+        "held": "T09",
+        "acc": 0.6346
+      },
+      {
+        "held": "T10",
+        "acc": 0.75
+      }
+    ],
+    "config": {
+      "mode": "dinov2_probe",
+      "view": "none",
+      "roi": "tiles3",
+      "head": "mlp",
+      "seeds": 2,
+      "epochs": 40,
+      "batch": 8,
+      "grad_accum": 2,
+      "vb_aux": 0.3,
+      "drop_unsynced": true,
+      "peak_vram_mb": null,
+      "elapsed_sec": 62.2,
+      "protocol": "LOTO 与 train.py 同口径；仅训练折 drop_unsynced 且仅训练折拟合缩放/vb_stats"
+    },
+    "refs": {
+      "resnet18_base": 0.7168,
+      "e3_single": 0.7562,
+      "mm_work_r18": 0.8629
+    }
+  },
+  "DINOv2s_probe_single_band_tiles3_mlp": {
+    "mean_acc": 0.6484,
+    "merged_acc": 0.6484,
+    "precision_macro": 0.6328,
+    "recall_macro": 0.6373,
+    "f1_macro": 0.6329,
+    "confusion_matrix": [
+      [
+        157,
+        26,
+        14
+      ],
+      [
+        30,
+        70,
+        60
+      ],
+      [
+        10,
+        40,
+        105
+      ]
+    ],
+    "selective": {
+      "tau_0.95": {
+        "auto_n": 151,
+        "total_n": 512,
+        "coverage": 0.2949,
+        "auto_acc": 0.8543
+      },
+      "tau_0.90": {
+        "auto_n": 236,
+        "total_n": 512,
+        "coverage": 0.4609,
+        "auto_acc": 0.839
+      }
+    },
+    "fold_detail": [
+      {
+        "held": "T01",
+        "acc": 0.6
+      },
+      {
+        "held": "T02",
+        "acc": 0.5
+      },
+      {
+        "held": "T03",
+        "acc": 0.6154
+      },
+      {
+        "held": "T04",
+        "acc": 0.575
+      },
+      {
+        "held": "T05",
+        "acc": 0.75
+      },
+      {
+        "held": "T06",
+        "acc": 0.4667
+      },
+      {
+        "held": "T07",
+        "acc": 0.8036
+      },
+      {
+        "held": "T08",
+        "acc": 0.7692
+      },
+      {
+        "held": "T09",
+        "acc": 0.6538
+      },
+      {
+        "held": "T10",
+        "acc": 0.75
+      }
+    ],
+    "config": {
+      "mode": "dinov2_probe",
+      "view": "none",
+      "roi": "band_tiles3",
+      "head": "mlp",
+      "seeds": 2,
+      "epochs": 40,
+      "batch": 8,
+      "grad_accum": 2,
+      "vb_aux": 0.3,
+      "drop_unsynced": true,
+      "peak_vram_mb": null,
+      "elapsed_sec": 57.0,
+      "protocol": "LOTO 与 train.py 同口径；仅训练折 drop_unsynced 且仅训练折拟合缩放/vb_stats"
+    },
+    "refs": {
+      "resnet18_base": 0.7168,
+      "e3_single": 0.7562,
+      "mm_work_r18": 0.8629
+    }
+  },
+  "DINOv2s_probe_work_tiles3_mlp": {
+    "mean_acc": 0.8629,
+    "merged_acc": 0.8613,
+    "precision_macro": 0.8584,
+    "recall_macro": 0.8576,
+    "f1_macro": 0.8578,
+    "confusion_matrix": [
+      [
+        179,
+        18,
+        0
+      ],
+      [
+        12,
+        129,
+        19
+      ],
+      [
+        1,
+        21,
+        133
+      ]
+    ],
+    "selective": {
+      "tau_0.95": {
+        "auto_n": 487,
+        "total_n": 512,
+        "coverage": 0.9512,
+        "auto_acc": 0.8583
+      },
+      "tau_0.90": {
+        "auto_n": 511,
+        "total_n": 512,
+        "coverage": 0.998,
+        "auto_acc": 0.8611
+      }
+    },
+    "fold_detail": [
+      {
+        "held": "T01",
+        "acc": 0.85
+      },
+      {
+        "held": "T02",
+        "acc": 0.9464
+      },
+      {
+        "held": "T03",
+        "acc": 0.8077
+      },
+      {
+        "held": "T04",
+        "acc": 0.9
+      },
+      {
+        "held": "T05",
+        "acc": 0.8333
+      },
+      {
+        "held": "T06",
+        "acc": 0.7
+      },
+      {
+        "held": "T07",
+        "acc": 0.9286
+      },
+      {
+        "held": "T08",
+        "acc": 0.8846
+      },
+      {
+        "held": "T09",
+        "acc": 0.9038
+      },
+      {
+        "held": "T10",
+        "acc": 0.875
+      }
+    ],
+    "config": {
+      "mode": "dinov2_probe",
+      "view": "work",
+      "roi": "tiles3",
+      "head": "mlp",
+      "seeds": 2,
+      "epochs": 40,
+      "batch": 8,
+      "grad_accum": 2,
+      "vb_aux": 0.3,
+      "drop_unsynced": true,
+      "peak_vram_mb": null,
+      "elapsed_sec": 54.8,
+      "protocol": "LOTO 与 train.py 同口径；仅训练折 drop_unsynced 且仅训练折拟合缩放/vb_stats"
+    },
+    "refs": {
+      "resnet18_base": 0.7168,
+      "e3_single": 0.7562,
+      "mm_work_r18": 0.8629
+    }
+  },
+  "DINOv2s_probe_work_tiles3_logregC0.5": {
+    "mean_acc": 0.8629,
+    "merged_acc": 0.8613,
+    "precision_macro": 0.8584,
+    "recall_macro": 0.8576,
+    "f1_macro": 0.8578,
+    "confusion_matrix": [
+      [
+        179,
+        18,
+        0
+      ],
+      [
+        12,
+        129,
+        19
+      ],
+      [
+        1,
+        21,
+        133
+      ]
+    ],
+    "selective": {
+      "tau_0.95": {
+        "auto_n": 512,
+        "total_n": 512,
+        "coverage": 1.0,
+        "auto_acc": 0.8613
+      },
+      "tau_0.90": {
+        "auto_n": 512,
+        "total_n": 512,
+        "coverage": 1.0,
+        "auto_acc": 0.8613
+      }
+    },
+    "fold_detail": [
+      {
+        "held": "T01",
+        "acc": 0.85
+      },
+      {
+        "held": "T02",
+        "acc": 0.9464
+      },
+      {
+        "held": "T03",
+        "acc": 0.8077
+      },
+      {
+        "held": "T04",
+        "acc": 0.9
+      },
+      {
+        "held": "T05",
+        "acc": 0.8333
+      },
+      {
+        "held": "T06",
+        "acc": 0.7
+      },
+      {
+        "held": "T07",
+        "acc": 0.9286
+      },
+      {
+        "held": "T08",
+        "acc": 0.8846
+      },
+      {
+        "held": "T09",
+        "acc": 0.9038
+      },
+      {
+        "held": "T10",
+        "acc": 0.875
+      }
+    ],
+    "config": {
+      "mode": "dinov2_probe",
+      "view": "work",
+      "roi": "tiles3",
+      "head": "logreg",
+      "seeds": 1,
+      "epochs": 0,
+      "batch": 8,
+      "grad_accum": 2,
+      "vb_aux": 0.3,
+      "drop_unsynced": true,
+      "peak_vram_mb": null,
+      "elapsed_sec": 2.5,
+      "protocol": "LOTO 与 train.py 同口径；仅训练折 drop_unsynced 且仅训练折拟合缩放/vb_stats"
+    },
+    "refs": {
+      "resnet18_base": 0.7168,
+      "e3_single": 0.7562,
+      "mm_work_r18": 0.8629
+    }
+  },
+  "ENS_DINOv2s_probe_work+MM_work_s2_pc": {
+    "mean_acc": 0.8629,
+    "merged_acc": 0.8613,
+    "precision_macro": 0.8584,
+    "recall_macro": 0.8576,
+    "f1_macro": 0.8578,
+    "confusion_matrix": [
+      [
+        179,
+        18,
+        0
+      ],
+      [
+        12,
+        129,
+        19
+      ],
+      [
+        1,
+        21,
+        133
+      ]
+    ],
+    "selective": {
+      "tau_0.95": {
+        "auto_n": 467,
+        "total_n": 512,
+        "coverage": 0.9121,
+        "auto_acc": 0.8544
+      },
+      "tau_0.90": {
+        "auto_n": 511,
+        "total_n": 512,
+        "coverage": 0.998,
+        "auto_acc": 0.8611
+      }
+    },
+    "fold_detail": [
+      {
+        "held": "T01",
+        "acc": 0.85
+      },
+      {
+        "held": "T02",
+        "acc": 0.9464
+      },
+      {
+        "held": "T03",
+        "acc": 0.8077
+      },
+      {
+        "held": "T04",
+        "acc": 0.9
+      },
+      {
+        "held": "T05",
+        "acc": 0.8333
+      },
+      {
+        "held": "T06",
+        "acc": 0.7
+      },
+      {
+        "held": "T07",
+        "acc": 0.9286
+      },
+      {
+        "held": "T08",
+        "acc": 0.8846
+      },
+      {
+        "held": "T09",
+        "acc": 0.9038
+      },
+      {
+        "held": "T10",
+        "acc": 0.875
+      }
+    ],
+    "config": {
+      "mode": "ensemble_eval",
+      "members": [
+        "DINOv2s_probe_work_tiles3_mlp",
+        "MM_work_s2_pc"
+      ],
+      "sources": {
+        "DINOv2s_probe_work_tiles3_mlp": "phase1b_predictions.json",
+        "MM_work_s2_pc": "multimodal_predictions.json"
+      },
+      "protocol": "LOTO 逐样本 (sid, tool, y) 精确对齐概率等权平均"
+    },
+    "refs": {
+      "resnet18_base": 0.7168,
+      "e3_single": 0.7562,
+      "mm_work_r18": 0.8629
+    }
+  },
+  "ConvNeXtT_single_wide_quick2fold": {
+    "mean_acc": 0.6125,
+    "merged_acc": 0.6354,
+    "precision_macro": 0.7066,
+    "recall_macro": 0.6482,
+    "f1_macro": 0.6267,
+    "confusion_matrix": [
+      [
+        31,
+        1,
+        1
+      ],
+      [
+        20,
+        13,
+        4
+      ],
+      [
+        7,
+        2,
+        17
+      ]
+    ],
+    "selective": {
+      "tau_0.95": {
+        "auto_n": 22,
+        "total_n": 96,
+        "coverage": 0.2292,
+        "auto_acc": 1.0
+      },
+      "tau_0.90": {
+        "auto_n": 36,
+        "total_n": 96,
+        "coverage": 0.375,
+        "auto_acc": 0.9167
+      }
+    },
+    "fold_detail": [
+      {
+        "held": "T01",
+        "acc": 0.475
+      },
+      {
+        "held": "T02",
+        "acc": 0.75
+      }
+    ],
+    "config": {
+      "mode": "convnext_ft",
+      "view": "none",
+      "roi": "wide",
+      "head": "linear+vb",
+      "seeds": 1,
+      "epochs": 6,
+      "batch": 8,
+      "grad_accum": 2,
+      "vb_aux": 0.3,
+      "drop_unsynced": true,
+      "protocol": "LOTO 与 train.py 同口径；仅训练折 drop_unsynced 且仅训练折拟合缩放/vb_stats",
+      "peak_vram_mb": 1456.5,
+      "elapsed_sec": 453.5
+    },
+    "refs": {
+      "resnet18_base": 0.7168,
+      "e3_single": 0.7562,
+      "mm_work_r18": 0.8629
+    }
+  }
+}

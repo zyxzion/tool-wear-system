@@ -1,0 +1,172 @@
+{
+  "task": "二分类换刀判据补充实验（补充指标，不替换三分类主指标）",
+  "label_mapping": {
+    "0": "不需换刀 = 轻微(sharp,y=0) + 中等(used,y=1)",
+    "1": "需换刀 = 严重(dulled,y=2)",
+    "basis": "任务书：CNN 判定磨损等级为『严重』时自动提醒更换刀具；在既有形貌三分类标签上做决策级合并，非按 ISO 3685 VB 阈值重新标注"
+  },
+  "protocol": "按刀具编号留一刀 10 折；与正式训练同配置；mean_acc 为折均准确率，pooled_acc 为合并混淆矩阵命中率，两者不可混用",
+  "source_check": {
+    "deploy_pooled_hit": 368,
+    "deploy_n": 512,
+    "deploy_pooled_acc": 0.7188,
+    "independent_pooled_hit": 356,
+    "independent_n": 512,
+    "independent_pooled_acc": 0.6953,
+    "same_prediction_batch": false,
+    "note": "loto_predictions.json 对应论文 6.5 节独立重跑组(0.6953)，cv_metrics.json 为 6.4 节部署配置(0.7168)；A 线采用后者，独立重跑组仅作 A_independent_recheck 附加记录，不进入论文补充表",
+    "independent_confusion_matrix": [
+      [
+        169,
+        13,
+        15
+      ],
+      [
+        38,
+        76,
+        46
+      ],
+      [
+        14,
+        30,
+        111
+      ]
+    ]
+  },
+  "A_decision_coarsening": {
+    "desc": "由 6.4 节部署配置(0.7168)的 3x3 合并混淆矩阵按类别合并推导，对应真实部署链路，零训练成本；只有合并矩阵口径，不报折均",
+    "mean_acc": null,
+    "folds": 10,
+    "fold_accs": null,
+    "pooled_acc": 0.8184,
+    "n_test": 512,
+    "precision_macro": 0.7841,
+    "recall_macro": 0.7949,
+    "f1_macro": 0.789,
+    "positive_class": {
+      "name": "需换刀(严重)",
+      "precision": 0.6867,
+      "recall": 0.7355,
+      "f1": 0.7103,
+      "tp": 114,
+      "fp": 52,
+      "fn": 41,
+      "tn": 305
+    },
+    "confusion_matrix": [
+      [
+        305,
+        52
+      ],
+      [
+        41,
+        114
+      ]
+    ],
+    "acc_basis": "由 3x3 合并混淆矩阵按类别合并推导，无逐样本记录，不报折均准确率"
+  },
+  "A_independent_recheck": {
+    "desc": "附加记录：基于 loto_predictions.json（论文 6.5 节独立重跑组，0.6953）的逐样本粗化，仅用于核对量级，不进入论文补充表",
+    "mean_acc": 0.7939,
+    "folds": 10,
+    "fold_accs": [
+      0.75,
+      0.875,
+      0.8269,
+      0.7,
+      0.9167,
+      0.7333,
+      0.5893,
+      0.8269,
+      0.8462,
+      0.875
+    ],
+    "pooled_acc": 0.7949,
+    "n_test": 512,
+    "precision_macro": 0.758,
+    "recall_macro": 0.7726,
+    "f1_macro": 0.7641,
+    "positive_class": {
+      "name": "需换刀(严重)",
+      "precision": 0.6453,
+      "recall": 0.7161,
+      "f1": 0.6789,
+      "tp": 111,
+      "fp": 61,
+      "fn": 44,
+      "tn": 296
+    },
+    "confusion_matrix": [
+      [
+        296,
+        61
+      ],
+      [
+        44,
+        111
+      ]
+    ]
+  },
+  "environment": {
+    "torch": "2.11.0+cu128",
+    "device": "cuda",
+    "epochs": 12,
+    "batch": 32,
+    "size": [
+      224,
+      224
+    ],
+    "class_weight": true,
+    "tta": false,
+    "seed": 42,
+    "note": "交接说明记录为 CPU / PyTorch 2.9.1；本次实测环境已有 CUDA，重训结果与该记录不同，仅作为补充对照，不改写任何既有实验数值"
+  },
+  "notes": [
+    "本结果为补充指标，不替换 6.4 节主指标 0.7168（10 折折均）与 0.7188（合并矩阵命中率）。",
+    "二分类把『轻微/中等』合并为同一类，消除了两类之间的混淆，因此准确率高于三分类属口径变化，非模型能力提升。",
+    "正类为『需换刀』，其召回率对应换刀提醒的漏报风险，工程意义优先于总体准确率。",
+    "loto_predictions.json 属论文 6.5 节独立重跑组(0.6953)，与 6.4 节部署配置(0.7168)不是同一批预测；A 线由部署配置的合并混淆矩阵推导，独立重跑组仅作附加核对，两者不混用、不相减。"
+  ],
+  "B_retrained_binary": {
+    "desc": "以 2 类输出重训 ResNet18，LOTO 10 折，配置与正式训练一致",
+    "mean_acc": 0.7918,
+    "folds": 10,
+    "fold_accs": [
+      0.675,
+      0.8036,
+      0.7692,
+      0.6,
+      0.8333,
+      0.7167,
+      0.8571,
+      0.8654,
+      0.9231,
+      0.875
+    ],
+    "pooled_acc": 0.7988,
+    "n_test": 512,
+    "precision_macro": 0.7617,
+    "recall_macro": 0.77,
+    "f1_macro": 0.7655,
+    "positive_class": {
+      "name": "需换刀(严重)",
+      "precision": 0.6585,
+      "recall": 0.6968,
+      "f1": 0.6771,
+      "tp": 108,
+      "fp": 56,
+      "fn": 47,
+      "tn": 301
+    },
+    "confusion_matrix": [
+      [
+        301,
+        56
+      ],
+      [
+        47,
+        108
+      ]
+    ]
+  }
+}

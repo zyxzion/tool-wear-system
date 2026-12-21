@@ -1,0 +1,27 @@
+{
+  "tier1_runs": [
+    "E3_s2_tta_drop_vb",
+    "E5a_coral"
+  ],
+  "tier2_run": "MM_work_s2_pc",
+  "target": 0.9,
+  "hierarchical_global_tau": {
+    "n": 512,
+    "coverage": 1.0,
+    "acc": 0.916,
+    "tier1_n": 213,
+    "tier2_n": 299,
+    "tier1_acc": 0.9014,
+    "tier2_acc": 0.9264,
+    "tau1": 0.9385,
+    "tau2": 0.9149
+  },
+  "hierarchical_loto_tau": {
+    "n": 511,
+    "coverage": 0.998,
+    "acc": 0.91,
+    "tier1_n": 185,
+    "tier2_n": 326
+  },
+  "note": "tier1 三分类（E3+E5a 集成）；tier2 二分类轻微 vs 非轻微（MM_work）；与 r1_strengthen 同协议"
+}

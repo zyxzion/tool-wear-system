@@ -1,0 +1,2236 @@
+{
+  "baseline_check": {
+    "mean_acc": 0.6788,
+    "folds": 10,
+    "fold_accs": [
+      0.575,
+      0.6964,
+      0.7308,
+      0.55,
+      0.8333,
+      0.6833,
+      0.7321,
+      0.8077,
+      0.5192,
+      0.6607
+    ],
+    "fold_detail": [
+      {
+        "held": "T01",
+        "acc_tta_ens": 0.575,
+        "acc_plain_ens": 0.575
+      },
+      {
+        "held": "T02",
+        "acc_tta_ens": 0.6964,
+        "acc_plain_ens": 0.6964
+      },
+      {
+        "held": "T03",
+        "acc_tta_ens": 0.7308,
+        "acc_plain_ens": 0.7308
+      },
+      {
+        "held": "T04",
+        "acc_tta_ens": 0.55,
+        "acc_plain_ens": 0.55
+      },
+      {
+        "held": "T05",
+        "acc_tta_ens": 0.8333,
+        "acc_plain_ens": 0.8333
+      },
+      {
+        "held": "T06",
+        "acc_tta_ens": 0.6833,
+        "acc_plain_ens": 0.6833
+      },
+      {
+        "held": "T07",
+        "acc_tta_ens": 0.7321,
+        "acc_plain_ens": 0.7321
+      },
+      {
+        "held": "T08",
+        "acc_tta_ens": 0.8077,
+        "acc_plain_ens": 0.8077
+      },
+      {
+        "held": "T09",
+        "acc_tta_ens": 0.5192,
+        "acc_plain_ens": 0.5192
+      },
+      {
+        "held": "T10",
+        "acc_tta_ens": 0.6607,
+        "acc_plain_ens": 0.6607
+      }
+    ],
+    "precision_macro": 0.6762,
+    "recall_macro": 0.6736,
+    "f1_macro": 0.67,
+    "confusion_matrix": [
+      [
+        161,
+        12,
+        24
+      ],
+      [
+        23,
+        78,
+        59
+      ],
+      [
+        5,
+        39,
+        111
+      ]
+    ],
+    "merged_acc": 0.6836,
+    "plain_view": {
+      "mean_acc": 0.6788,
+      "merged_acc": 0.6836,
+      "precision_macro": 0.6762,
+      "recall_macro": 0.6736,
+      "f1_macro": 0.67,
+      "confusion_matrix": [
+        [
+          161,
+          12,
+          24
+        ],
+        [
+          23,
+          78,
+          59
+        ],
+        [
+          5,
+          39,
+          111
+        ]
+      ]
+    },
+    "_config": {
+      "recipe": "baseline",
+      "arch": "resnet18",
+      "seeds": 1,
+      "epochs": 12,
+      "batch": 32,
+      "vb_aux": 0.0,
+      "drop_unsynced": false,
+      "tta": "none",
+      "protocol": "LOTO 与 train.py 同口径；cv_metrics.json 未改动"
+    },
+    "_baseline_ref": 0.7168
+  },
+  "A_strong_mix04": {
+    "mean_acc": 0.5785,
+    "folds": 10,
+    "fold_accs": [
+      0.5,
+      0.4107,
+      0.5769,
+      0.45,
+      0.5208,
+      0.4333,
+      0.8214,
+      0.7692,
+      0.7308,
+      0.5714
+    ],
+    "fold_detail": [
+      {
+        "held": "T01",
+        "acc_tta_ens": 0.5,
+        "acc_plain_ens": 0.45
+      },
+      {
+        "held": "T02",
+        "acc_tta_ens": 0.4107,
+        "acc_plain_ens": 0.4464
+      },
+      {
+        "held": "T03",
+        "acc_tta_ens": 0.5769,
+        "acc_plain_ens": 0.5192
+      },
+      {
+        "held": "T04",
+        "acc_tta_ens": 0.45,
+        "acc_plain_ens": 0.45
+      },
+      {
+        "held": "T05",
+        "acc_tta_ens": 0.5208,
+        "acc_plain_ens": 0.4167
+      },
+      {
+        "held": "T06",
+        "acc_tta_ens": 0.4333,
+        "acc_plain_ens": 0.45
+      },
+      {
+        "held": "T07",
+        "acc_tta_ens": 0.8214,
+        "acc_plain_ens": 0.875
+      },
+      {
+        "held": "T08",
+        "acc_tta_ens": 0.7692,
+        "acc_plain_ens": 0.7308
+      },
+      {
+        "held": "T09",
+        "acc_tta_ens": 0.7308,
+        "acc_plain_ens": 0.7692
+      },
+      {
+        "held": "T10",
+        "acc_tta_ens": 0.5714,
+        "acc_plain_ens": 0.5357
+      }
+    ],
+    "precision_macro": 0.6369,
+    "recall_macro": 0.5492,
+    "f1_macro": 0.5145,
+    "confusion_matrix": [
+      [
+        188,
+        9,
+        0
+      ],
+      [
+        73,
+        81,
+        6
+      ],
+      [
+        33,
+        93,
+        29
+      ]
+    ],
+    "merged_acc": 0.582,
+    "plain_view": {
+      "mean_acc": 0.5643,
+      "merged_acc": 0.5703,
+      "precision_macro": 0.6431,
+      "recall_macro": 0.5352,
+      "f1_macro": 0.4988,
+      "confusion_matrix": [
+        [
+          192,
+          5,
+          0
+        ],
+        [
+          85,
+          71,
+          4
+        ],
+        [
+          47,
+          79,
+          29
+        ]
+      ]
+    },
+    "_config": {
+      "recipe": "boost",
+      "arch": "resnet18",
+      "seeds": 2,
+      "epochs": 50,
+      "batch": 32,
+      "vb_aux": 0.0,
+      "aug": "strong",
+      "mix_alpha": 0.4,
+      "drop_unsynced": false,
+      "tta": "flip+5crop(288)",
+      "protocol": "LOTO 与 train.py 同口径；cv_metrics.json 未改动"
+    },
+    "_baseline_ref": 0.7168
+  },
+  "B_base_nomix": {
+    "mean_acc": 0.5551,
+    "folds": 10,
+    "fold_accs": [
+      0.55,
+      0.3571,
+      0.4808,
+      0.45,
+      0.3333,
+      0.4333,
+      0.7857,
+      0.7692,
+      0.7308,
+      0.6607
+    ],
+    "fold_detail": [
+      {
+        "held": "T01",
+        "acc_tta_ens": 0.55,
+        "acc_plain_ens": 0.5
+      },
+      {
+        "held": "T02",
+        "acc_tta_ens": 0.3571,
+        "acc_plain_ens": 0.3571
+      },
+      {
+        "held": "T03",
+        "acc_tta_ens": 0.4808,
+        "acc_plain_ens": 0.5192
+      },
+      {
+        "held": "T04",
+        "acc_tta_ens": 0.45,
+        "acc_plain_ens": 0.45
+      },
+      {
+        "held": "T05",
+        "acc_tta_ens": 0.3333,
+        "acc_plain_ens": 0.3958
+      },
+      {
+        "held": "T06",
+        "acc_tta_ens": 0.4333,
+        "acc_plain_ens": 0.4333
+      },
+      {
+        "held": "T07",
+        "acc_tta_ens": 0.7857,
+        "acc_plain_ens": 0.7857
+      },
+      {
+        "held": "T08",
+        "acc_tta_ens": 0.7692,
+        "acc_plain_ens": 0.7115
+      },
+      {
+        "held": "T09",
+        "acc_tta_ens": 0.7308,
+        "acc_plain_ens": 0.75
+      },
+      {
+        "held": "T10",
+        "acc_tta_ens": 0.6607,
+        "acc_plain_ens": 0.6607
+      }
+    ],
+    "precision_macro": 0.607,
+    "recall_macro": 0.5265,
+    "f1_macro": 0.4644,
+    "confusion_matrix": [
+      [
+        179,
+        18,
+        0
+      ],
+      [
+        60,
+        96,
+        4
+      ],
+      [
+        28,
+        116,
+        11
+      ]
+    ],
+    "merged_acc": 0.5586,
+    "plain_view": {
+      "mean_acc": 0.5563,
+      "merged_acc": 0.5605,
+      "precision_macro": 0.6634,
+      "recall_macro": 0.5252,
+      "f1_macro": 0.4635,
+      "confusion_matrix": [
+        [
+          188,
+          9,
+          0
+        ],
+        [
+          73,
+          86,
+          1
+        ],
+        [
+          42,
+          100,
+          13
+        ]
+      ]
+    },
+    "_config": {
+      "recipe": "boost",
+      "arch": "resnet18",
+      "seeds": 2,
+      "epochs": 50,
+      "batch": 32,
+      "vb_aux": 0.0,
+      "aug": "base",
+      "mix_alpha": 0.0,
+      "drop_unsynced": false,
+      "tta": "flip+5crop(288)",
+      "protocol": "LOTO 与 train.py 同口径；cv_metrics.json 未改动"
+    },
+    "_baseline_ref": 0.7168
+  },
+  "C_base_mix02": {
+    "mean_acc": 0.5933,
+    "folds": 10,
+    "fold_accs": [
+      0.575,
+      0.4464,
+      0.4808,
+      0.45,
+      0.5,
+      0.35,
+      0.8393,
+      0.7692,
+      0.8077,
+      0.7143
+    ],
+    "fold_detail": [
+      {
+        "held": "T01",
+        "acc_tta_ens": 0.575,
+        "acc_plain_ens": 0.425
+      },
+      {
+        "held": "T02",
+        "acc_tta_ens": 0.4464,
+        "acc_plain_ens": 0.5179
+      },
+      {
+        "held": "T03",
+        "acc_tta_ens": 0.4808,
+        "acc_plain_ens": 0.5577
+      },
+      {
+        "held": "T04",
+        "acc_tta_ens": 0.45,
+        "acc_plain_ens": 0.425
+      },
+      {
+        "held": "T05",
+        "acc_tta_ens": 0.5,
+        "acc_plain_ens": 0.5208
+      },
+      {
+        "held": "T06",
+        "acc_tta_ens": 0.35,
+        "acc_plain_ens": 0.4
+      },
+      {
+        "held": "T07",
+        "acc_tta_ens": 0.8393,
+        "acc_plain_ens": 0.8393
+      },
+      {
+        "held": "T08",
+        "acc_tta_ens": 0.7692,
+        "acc_plain_ens": 0.7115
+      },
+      {
+        "held": "T09",
+        "acc_tta_ens": 0.8077,
+        "acc_plain_ens": 0.8269
+      },
+      {
+        "held": "T10",
+        "acc_tta_ens": 0.7143,
+        "acc_plain_ens": 0.6964
+      }
+    ],
+    "precision_macro": 0.6587,
+    "recall_macro": 0.5692,
+    "f1_macro": 0.5496,
+    "confusion_matrix": [
+      [
+        176,
+        21,
+        0
+      ],
+      [
+        64,
+        90,
+        6
+      ],
+      [
+        26,
+        90,
+        39
+      ]
+    ],
+    "merged_acc": 0.5957,
+    "plain_view": {
+      "mean_acc": 0.5921,
+      "merged_acc": 0.5996,
+      "precision_macro": 0.6769,
+      "recall_macro": 0.5694,
+      "f1_macro": 0.5459,
+      "confusion_matrix": [
+        [
+          186,
+          11,
+          0
+        ],
+        [
+          74,
+          83,
+          3
+        ],
+        [
+          38,
+          79,
+          38
+        ]
+      ]
+    },
+    "_config": {
+      "recipe": "boost",
+      "arch": "resnet18",
+      "seeds": 2,
+      "epochs": 50,
+      "batch": 32,
+      "vb_aux": 0.0,
+      "aug": "base",
+      "mix_alpha": 0.2,
+      "drop_unsynced": false,
+      "tta": "flip+5crop(288)",
+      "protocol": "LOTO 与 train.py 同口径；cv_metrics.json 未改动"
+    },
+    "_baseline_ref": 0.7168
+  },
+  "recipe_ens_A_strong_mix04+B_base_nomix+C_base_mix02": {
+    "mean_acc": 0.5854,
+    "folds": 10,
+    "fold_accs": [
+      0.6,
+      0.4286,
+      0.5192,
+      0.45,
+      0.4583,
+      0.4333,
+      0.7857,
+      0.75,
+      0.75,
+      0.6786
+    ],
+    "precision_macro": 0.6363,
+    "recall_macro": 0.5573,
+    "f1_macro": 0.5212,
+    "confusion_matrix": [
+      [
+        183,
+        14,
+        0
+      ],
+      [
+        62,
+        91,
+        7
+      ],
+      [
+        26,
+        102,
+        27
+      ]
+    ],
+    "merged_acc": 0.5879,
+    "_config": {
+      "recipe_ensemble": [
+        "A_strong_mix04",
+        "B_base_nomix",
+        "C_base_mix02"
+      ],
+      "protocol": "LOTO 同口径；跨 run_key 概率平均后 argmax"
+    },
+    "_baseline_ref": 0.7168
+  },
+  "E1_base_s2_tta": {
+    "mean_acc": 0.6972,
+    "folds": 10,
+    "fold_accs": [
+      0.475,
+      0.6607,
+      0.7115,
+      0.625,
+      0.7917,
+      0.7,
+      0.8393,
+      0.75,
+      0.6154,
+      0.8036
+    ],
+    "fold_detail": [
+      {
+        "held": "T01",
+        "acc_tta_ens": 0.475,
+        "acc_plain_ens": 0.575
+      },
+      {
+        "held": "T02",
+        "acc_tta_ens": 0.6607,
+        "acc_plain_ens": 0.6607
+      },
+      {
+        "held": "T03",
+        "acc_tta_ens": 0.7115,
+        "acc_plain_ens": 0.7115
+      },
+      {
+        "held": "T04",
+        "acc_tta_ens": 0.625,
+        "acc_plain_ens": 0.55
+      },
+      {
+        "held": "T05",
+        "acc_tta_ens": 0.7917,
+        "acc_plain_ens": 0.8542
+      },
+      {
+        "held": "T06",
+        "acc_tta_ens": 0.7,
+        "acc_plain_ens": 0.6667
+      },
+      {
+        "held": "T07",
+        "acc_tta_ens": 0.8393,
+        "acc_plain_ens": 0.8571
+      },
+      {
+        "held": "T08",
+        "acc_tta_ens": 0.75,
+        "acc_plain_ens": 0.7692
+      },
+      {
+        "held": "T09",
+        "acc_tta_ens": 0.6154,
+        "acc_plain_ens": 0.5577
+      },
+      {
+        "held": "T10",
+        "acc_tta_ens": 0.8036,
+        "acc_plain_ens": 0.7679
+      }
+    ],
+    "precision_macro": 0.6976,
+    "recall_macro": 0.6967,
+    "f1_macro": 0.6971,
+    "confusion_matrix": [
+      [
+        160,
+        31,
+        6
+      ],
+      [
+        26,
+        93,
+        41
+      ],
+      [
+        7,
+        40,
+        108
+      ]
+    ],
+    "merged_acc": 0.7051,
+    "plain_view": {
+      "mean_acc": 0.697,
+      "merged_acc": 0.7031,
+      "precision_macro": 0.6863,
+      "recall_macro": 0.6881,
+      "f1_macro": 0.6839,
+      "confusion_matrix": [
+        [
+          176,
+          9,
+          12
+        ],
+        [
+          31,
+          80,
+          49
+        ],
+        [
+          12,
+          39,
+          104
+        ]
+      ]
+    },
+    "_config": {
+      "recipe": "baseline",
+      "arch": "resnet18",
+      "seeds": 2,
+      "epochs": 12,
+      "batch": 32,
+      "vb_aux": 0.0,
+      "aug": "base(disk)",
+      "mix_alpha": 0.0,
+      "drop_unsynced": false,
+      "resolution": 224,
+      "tta": "flip+5crop",
+      "protocol": "LOTO 与 train.py 同口径；cv_metrics.json 未改动"
+    },
+    "_baseline_ref": 0.7168
+  },
+  "E2_s2_tta_drop": {
+    "mean_acc": 0.702,
+    "folds": 10,
+    "fold_accs": [
+      0.525,
+      0.5357,
+      0.6346,
+      0.65,
+      0.8542,
+      0.5833,
+      0.8036,
+      0.8654,
+      0.7115,
+      0.8571
+    ],
+    "fold_detail": [
+      {
+        "held": "T01",
+        "acc_tta_ens": 0.525,
+        "acc_plain_ens": 0.55
+      },
+      {
+        "held": "T02",
+        "acc_tta_ens": 0.5357,
+        "acc_plain_ens": 0.5536
+      },
+      {
+        "held": "T03",
+        "acc_tta_ens": 0.6346,
+        "acc_plain_ens": 0.6731
+      },
+      {
+        "held": "T04",
+        "acc_tta_ens": 0.65,
+        "acc_plain_ens": 0.6
+      },
+      {
+        "held": "T05",
+        "acc_tta_ens": 0.8542,
+        "acc_plain_ens": 0.8333
+      },
+      {
+        "held": "T06",
+        "acc_tta_ens": 0.5833,
+        "acc_plain_ens": 0.6333
+      },
+      {
+        "held": "T07",
+        "acc_tta_ens": 0.8036,
+        "acc_plain_ens": 0.8214
+      },
+      {
+        "held": "T08",
+        "acc_tta_ens": 0.8654,
+        "acc_plain_ens": 0.8269
+      },
+      {
+        "held": "T09",
+        "acc_tta_ens": 0.7115,
+        "acc_plain_ens": 0.7115
+      },
+      {
+        "held": "T10",
+        "acc_tta_ens": 0.8571,
+        "acc_plain_ens": 0.875
+      }
+    ],
+    "precision_macro": 0.6922,
+    "recall_macro": 0.6933,
+    "f1_macro": 0.6923,
+    "confusion_matrix": [
+      [
+        168,
+        21,
+        8
+      ],
+      [
+        29,
+        89,
+        42
+      ],
+      [
+        12,
+        39,
+        104
+      ]
+    ],
+    "merged_acc": 0.7051,
+    "plain_view": {
+      "mean_acc": 0.7078,
+      "merged_acc": 0.7129,
+      "precision_macro": 0.6991,
+      "recall_macro": 0.7,
+      "f1_macro": 0.6988,
+      "confusion_matrix": [
+        [
+          172,
+          16,
+          9
+        ],
+        [
+          28,
+          91,
+          41
+        ],
+        [
+          12,
+          41,
+          102
+        ]
+      ]
+    },
+    "_config": {
+      "recipe": "baseline",
+      "arch": "resnet18",
+      "seeds": 2,
+      "epochs": 12,
+      "batch": 32,
+      "vb_aux": 0.0,
+      "aug": "base(disk)",
+      "mix_alpha": 0.0,
+      "drop_unsynced": true,
+      "resolution": 224,
+      "tta": "flip+5crop",
+      "protocol": "LOTO 与 train.py 同口径；cv_metrics.json 未改动"
+    },
+    "_baseline_ref": 0.7168
+  },
+  "E3_s2_tta_drop_vb": {
+    "mean_acc": 0.72,
+    "folds": 10,
+    "fold_accs": [
+      0.475,
+      0.625,
+      0.7885,
+      0.625,
+      0.8333,
+      0.4833,
+      0.8393,
+      0.8462,
+      0.8269,
+      0.8571
+    ],
+    "fold_detail": [
+      {
+        "held": "T01",
+        "acc_tta_ens": 0.475,
+        "acc_plain_ens": 0.475
+      },
+      {
+        "held": "T02",
+        "acc_tta_ens": 0.625,
+        "acc_plain_ens": 0.6786
+      },
+      {
+        "held": "T03",
+        "acc_tta_ens": 0.7885,
+        "acc_plain_ens": 0.8269
+      },
+      {
+        "held": "T04",
+        "acc_tta_ens": 0.625,
+        "acc_plain_ens": 0.675
+      },
+      {
+        "held": "T05",
+        "acc_tta_ens": 0.8333,
+        "acc_plain_ens": 0.8333
+      },
+      {
+        "held": "T06",
+        "acc_tta_ens": 0.4833,
+        "acc_plain_ens": 0.65
+      },
+      {
+        "held": "T07",
+        "acc_tta_ens": 0.8393,
+        "acc_plain_ens": 0.875
+      },
+      {
+        "held": "T08",
+        "acc_tta_ens": 0.8462,
+        "acc_plain_ens": 0.8654
+      },
+      {
+        "held": "T09",
+        "acc_tta_ens": 0.8269,
+        "acc_plain_ens": 0.8077
+      },
+      {
+        "held": "T10",
+        "acc_tta_ens": 0.8571,
+        "acc_plain_ens": 0.875
+      }
+    ],
+    "precision_macro": 0.7199,
+    "recall_macro": 0.718,
+    "f1_macro": 0.7187,
+    "confusion_matrix": [
+      [
+        159,
+        28,
+        10
+      ],
+      [
+        26,
+        104,
+        30
+      ],
+      [
+        12,
+        35,
+        108
+      ]
+    ],
+    "merged_acc": 0.7246,
+    "plain_view": {
+      "mean_acc": 0.7562,
+      "merged_acc": 0.7637,
+      "precision_macro": 0.7591,
+      "recall_macro": 0.756,
+      "f1_macro": 0.7565,
+      "confusion_matrix": [
+        [
+          168,
+          19,
+          10
+        ],
+        [
+          17,
+          117,
+          26
+        ],
+        [
+          9,
+          40,
+          106
+        ]
+      ]
+    },
+    "_config": {
+      "recipe": "baseline",
+      "arch": "resnet18",
+      "seeds": 2,
+      "epochs": 12,
+      "batch": 32,
+      "vb_aux": 0.3,
+      "aug": "base(disk)",
+      "mix_alpha": 0.0,
+      "drop_unsynced": true,
+      "resolution": 224,
+      "tta": "flip+5crop",
+      "protocol": "LOTO 与 train.py 同口径；cv_metrics.json 未改动"
+    },
+    "_baseline_ref": 0.7168
+  },
+  "E4_s2_tta_drop_vb_r320ep30": {
+    "mean_acc": 0.72,
+    "folds": 10,
+    "fold_accs": [
+      0.575,
+      0.4643,
+      0.7885,
+      0.6,
+      0.8542,
+      0.5667,
+      0.8393,
+      0.8654,
+      0.8077,
+      0.8393
+    ],
+    "fold_detail": [
+      {
+        "held": "T01",
+        "acc_tta_ens": 0.575,
+        "acc_plain_ens": 0.55
+      },
+      {
+        "held": "T02",
+        "acc_tta_ens": 0.4643,
+        "acc_plain_ens": 0.5536
+      },
+      {
+        "held": "T03",
+        "acc_tta_ens": 0.7885,
+        "acc_plain_ens": 0.7692
+      },
+      {
+        "held": "T04",
+        "acc_tta_ens": 0.6,
+        "acc_plain_ens": 0.575
+      },
+      {
+        "held": "T05",
+        "acc_tta_ens": 0.8542,
+        "acc_plain_ens": 0.8125
+      },
+      {
+        "held": "T06",
+        "acc_tta_ens": 0.5667,
+        "acc_plain_ens": 0.6
+      },
+      {
+        "held": "T07",
+        "acc_tta_ens": 0.8393,
+        "acc_plain_ens": 0.8571
+      },
+      {
+        "held": "T08",
+        "acc_tta_ens": 0.8654,
+        "acc_plain_ens": 0.8654
+      },
+      {
+        "held": "T09",
+        "acc_tta_ens": 0.8077,
+        "acc_plain_ens": 0.8269
+      },
+      {
+        "held": "T10",
+        "acc_tta_ens": 0.8393,
+        "acc_plain_ens": 0.8571
+      }
+    ],
+    "precision_macro": 0.7125,
+    "recall_macro": 0.7137,
+    "f1_macro": 0.7129,
+    "confusion_matrix": [
+      [
+        165,
+        22,
+        10
+      ],
+      [
+        25,
+        95,
+        40
+      ],
+      [
+        9,
+        36,
+        110
+      ]
+    ],
+    "merged_acc": 0.7227,
+    "plain_view": {
+      "mean_acc": 0.7267,
+      "merged_acc": 0.7324,
+      "precision_macro": 0.7211,
+      "recall_macro": 0.7203,
+      "f1_macro": 0.7199,
+      "confusion_matrix": [
+        [
+          174,
+          15,
+          8
+        ],
+        [
+          32,
+          95,
+          33
+        ],
+        [
+          8,
+          41,
+          106
+        ]
+      ]
+    },
+    "_config": {
+      "recipe": "baseline",
+      "arch": "resnet18",
+      "seeds": 2,
+      "epochs": 30,
+      "batch": 16,
+      "vb_aux": 0.3,
+      "aug": "base(disk)",
+      "mix_alpha": 0.0,
+      "drop_unsynced": true,
+      "resolution": 320,
+      "tta": "flip+5crop",
+      "protocol": "LOTO 与 train.py 同口径；cv_metrics.json 未改动"
+    },
+    "_baseline_ref": 0.7168
+  },
+  "recipe_ens_E3_s2_tta_drop_vb+E4_s2_tta_drop_vb_r320ep30": {
+    "mean_acc": 0.7235,
+    "folds": 10,
+    "fold_accs": [
+      0.5,
+      0.5357,
+      0.8077,
+      0.6,
+      0.8542,
+      0.55,
+      0.8571,
+      0.8462,
+      0.8269,
+      0.8571
+    ],
+    "precision_macro": 0.7208,
+    "recall_macro": 0.7208,
+    "f1_macro": 0.7207,
+    "confusion_matrix": [
+      [
+        163,
+        25,
+        9
+      ],
+      [
+        29,
+        98,
+        33
+      ],
+      [
+        10,
+        33,
+        112
+      ]
+    ],
+    "merged_acc": 0.7285,
+    "_config": {
+      "recipe_ensemble": [
+        "E3_s2_tta_drop_vb",
+        "E4_s2_tta_drop_vb_r320ep30"
+      ],
+      "protocol": "LOTO 同口径；跨 run_key 概率平均后 argmax"
+    },
+    "_baseline_ref": 0.7168
+  },
+  "recipe_ens_E2_s2_tta_drop+E3_s2_tta_drop_vb+E4_s2_tta_drop_vb_r320ep30": {
+    "mean_acc": 0.7211,
+    "folds": 10,
+    "fold_accs": [
+      0.525,
+      0.5357,
+      0.7692,
+      0.625,
+      0.8542,
+      0.55,
+      0.8214,
+      0.8654,
+      0.8077,
+      0.8571
+    ],
+    "precision_macro": 0.715,
+    "recall_macro": 0.7154,
+    "f1_macro": 0.7149,
+    "confusion_matrix": [
+      [
+        166,
+        22,
+        9
+      ],
+      [
+        30,
+        95,
+        35
+      ],
+      [
+        10,
+        35,
+        110
+      ]
+    ],
+    "merged_acc": 0.7246,
+    "_config": {
+      "recipe_ensemble": [
+        "E2_s2_tta_drop",
+        "E3_s2_tta_drop_vb",
+        "E4_s2_tta_drop_vb_r320ep30"
+      ],
+      "protocol": "LOTO 同口径；跨 run_key 概率平均后 argmax"
+    },
+    "_baseline_ref": 0.7168
+  },
+  "recipe_ens_E1_base_s2_tta+E2_s2_tta_drop+E3_s2_tta_drop_vb+E4_s2_tta_drop_vb_r320ep30": {
+    "mean_acc": 0.7236,
+    "folds": 10,
+    "fold_accs": [
+      0.525,
+      0.5179,
+      0.75,
+      0.6,
+      0.875,
+      0.6167,
+      0.8214,
+      0.8654,
+      0.8077,
+      0.8571
+    ],
+    "precision_macro": 0.7216,
+    "recall_macro": 0.7203,
+    "f1_macro": 0.7207,
+    "confusion_matrix": [
+      [
+        164,
+        25,
+        8
+      ],
+      [
+        30,
+        99,
+        31
+      ],
+      [
+        11,
+        34,
+        110
+      ]
+    ],
+    "merged_acc": 0.7285,
+    "_config": {
+      "recipe_ensemble": [
+        "E1_base_s2_tta",
+        "E2_s2_tta_drop",
+        "E3_s2_tta_drop_vb",
+        "E4_s2_tta_drop_vb_r320ep30"
+      ],
+      "protocol": "LOTO 同口径；跨 run_key 概率平均后 argmax"
+    },
+    "_baseline_ref": 0.7168
+  },
+  "E5a_coral": {
+    "mean_acc": 0.7248,
+    "folds": 10,
+    "fold_accs": [
+      0.525,
+      0.7321,
+      0.8077,
+      0.625,
+      0.8125,
+      0.6,
+      0.7857,
+      0.8462,
+      0.6923,
+      0.8214
+    ],
+    "fold_detail": [
+      {
+        "held": "T01",
+        "acc_tta_ens": 0.525,
+        "acc_plain_ens": 0.5
+      },
+      {
+        "held": "T02",
+        "acc_tta_ens": 0.7321,
+        "acc_plain_ens": 0.6786
+      },
+      {
+        "held": "T03",
+        "acc_tta_ens": 0.8077,
+        "acc_plain_ens": 0.8462
+      },
+      {
+        "held": "T04",
+        "acc_tta_ens": 0.625,
+        "acc_plain_ens": 0.625
+      },
+      {
+        "held": "T05",
+        "acc_tta_ens": 0.8125,
+        "acc_plain_ens": 0.8542
+      },
+      {
+        "held": "T06",
+        "acc_tta_ens": 0.6,
+        "acc_plain_ens": 0.6833
+      },
+      {
+        "held": "T07",
+        "acc_tta_ens": 0.7857,
+        "acc_plain_ens": 0.7857
+      },
+      {
+        "held": "T08",
+        "acc_tta_ens": 0.8462,
+        "acc_plain_ens": 0.8462
+      },
+      {
+        "held": "T09",
+        "acc_tta_ens": 0.6923,
+        "acc_plain_ens": 0.75
+      },
+      {
+        "held": "T10",
+        "acc_tta_ens": 0.8214,
+        "acc_plain_ens": 0.8571
+      }
+    ],
+    "precision_macro": 0.7299,
+    "recall_macro": 0.7217,
+    "f1_macro": 0.7234,
+    "confusion_matrix": [
+      [
+        164,
+        28,
+        5
+      ],
+      [
+        24,
+        110,
+        26
+      ],
+      [
+        14,
+        41,
+        100
+      ]
+    ],
+    "merged_acc": 0.7305,
+    "plain_view": {
+      "mean_acc": 0.7426,
+      "merged_acc": 0.75,
+      "precision_macro": 0.7508,
+      "recall_macro": 0.742,
+      "f1_macro": 0.7437,
+      "confusion_matrix": [
+        [
+          166,
+          25,
+          6
+        ],
+        [
+          23,
+          115,
+          22
+        ],
+        [
+          10,
+          42,
+          103
+        ]
+      ]
+    },
+    "_config": {
+      "recipe": "baseline",
+      "arch": "resnet18",
+      "seeds": 2,
+      "epochs": 12,
+      "batch": 32,
+      "vb_aux": 0.3,
+      "aug": "base(disk)",
+      "mix_alpha": 0.0,
+      "drop_unsynced": true,
+      "loss": "coral",
+      "resolution": 224,
+      "tta": "flip+5crop",
+      "protocol": "LOTO 与 train.py 同口径；cv_metrics.json 未改动"
+    },
+    "_baseline_ref": 0.7168
+  },
+  "E5b_gce": {
+    "mean_acc": 0.6927,
+    "folds": 10,
+    "fold_accs": [
+      0.475,
+      0.4821,
+      0.6923,
+      0.625,
+      0.8958,
+      0.4667,
+      0.875,
+      0.8654,
+      0.6923,
+      0.8571
+    ],
+    "fold_detail": [
+      {
+        "held": "T01",
+        "acc_tta_ens": 0.475,
+        "acc_plain_ens": 0.475
+      },
+      {
+        "held": "T02",
+        "acc_tta_ens": 0.4821,
+        "acc_plain_ens": 0.5714
+      },
+      {
+        "held": "T03",
+        "acc_tta_ens": 0.6923,
+        "acc_plain_ens": 0.7308
+      },
+      {
+        "held": "T04",
+        "acc_tta_ens": 0.625,
+        "acc_plain_ens": 0.575
+      },
+      {
+        "held": "T05",
+        "acc_tta_ens": 0.8958,
+        "acc_plain_ens": 0.8333
+      },
+      {
+        "held": "T06",
+        "acc_tta_ens": 0.4667,
+        "acc_plain_ens": 0.4833
+      },
+      {
+        "held": "T07",
+        "acc_tta_ens": 0.875,
+        "acc_plain_ens": 0.875
+      },
+      {
+        "held": "T08",
+        "acc_tta_ens": 0.8654,
+        "acc_plain_ens": 0.8462
+      },
+      {
+        "held": "T09",
+        "acc_tta_ens": 0.6923,
+        "acc_plain_ens": 0.6731
+      },
+      {
+        "held": "T10",
+        "acc_tta_ens": 0.8571,
+        "acc_plain_ens": 0.8571
+      }
+    ],
+    "precision_macro": 0.6826,
+    "recall_macro": 0.6853,
+    "f1_macro": 0.6819,
+    "confusion_matrix": [
+      [
+        163,
+        21,
+        13
+      ],
+      [
+        30,
+        82,
+        48
+      ],
+      [
+        12,
+        32,
+        111
+      ]
+    ],
+    "merged_acc": 0.6953,
+    "plain_view": {
+      "mean_acc": 0.692,
+      "merged_acc": 0.6973,
+      "precision_macro": 0.6821,
+      "recall_macro": 0.6842,
+      "f1_macro": 0.6819,
+      "confusion_matrix": [
+        [
+          170,
+          17,
+          10
+        ],
+        [
+          32,
+          84,
+          44
+        ],
+        [
+          12,
+          40,
+          103
+        ]
+      ]
+    },
+    "_config": {
+      "recipe": "baseline",
+      "arch": "resnet18",
+      "seeds": 2,
+      "epochs": 12,
+      "batch": 32,
+      "vb_aux": 0.3,
+      "aug": "base(disk)",
+      "mix_alpha": 0.0,
+      "drop_unsynced": true,
+      "loss": "gce",
+      "resolution": 224,
+      "tta": "flip+5crop",
+      "protocol": "LOTO 与 train.py 同口径；cv_metrics.json 未改动"
+    },
+    "_baseline_ref": 0.7168
+  },
+  "E5c_focal": {
+    "mean_acc": 0.6968,
+    "folds": 10,
+    "fold_accs": [
+      0.5,
+      0.4643,
+      0.6923,
+      0.625,
+      0.7708,
+      0.6,
+      0.8036,
+      0.8462,
+      0.8269,
+      0.8393
+    ],
+    "fold_detail": [
+      {
+        "held": "T01",
+        "acc_tta_ens": 0.5,
+        "acc_plain_ens": 0.575
+      },
+      {
+        "held": "T02",
+        "acc_tta_ens": 0.4643,
+        "acc_plain_ens": 0.6071
+      },
+      {
+        "held": "T03",
+        "acc_tta_ens": 0.6923,
+        "acc_plain_ens": 0.75
+      },
+      {
+        "held": "T04",
+        "acc_tta_ens": 0.625,
+        "acc_plain_ens": 0.6
+      },
+      {
+        "held": "T05",
+        "acc_tta_ens": 0.7708,
+        "acc_plain_ens": 0.7708
+      },
+      {
+        "held": "T06",
+        "acc_tta_ens": 0.6,
+        "acc_plain_ens": 0.6
+      },
+      {
+        "held": "T07",
+        "acc_tta_ens": 0.8036,
+        "acc_plain_ens": 0.8393
+      },
+      {
+        "held": "T08",
+        "acc_tta_ens": 0.8462,
+        "acc_plain_ens": 0.8462
+      },
+      {
+        "held": "T09",
+        "acc_tta_ens": 0.8269,
+        "acc_plain_ens": 0.7885
+      },
+      {
+        "held": "T10",
+        "acc_tta_ens": 0.8393,
+        "acc_plain_ens": 0.875
+      }
+    ],
+    "precision_macro": 0.6969,
+    "recall_macro": 0.6931,
+    "f1_macro": 0.6942,
+    "confusion_matrix": [
+      [
+        157,
+        29,
+        11
+      ],
+      [
+        21,
+        103,
+        36
+      ],
+      [
+        11,
+        45,
+        99
+      ]
+    ],
+    "merged_acc": 0.7012,
+    "plain_view": {
+      "mean_acc": 0.7252,
+      "merged_acc": 0.7305,
+      "precision_macro": 0.7239,
+      "recall_macro": 0.7197,
+      "f1_macro": 0.7205,
+      "confusion_matrix": [
+        [
+          169,
+          19,
+          9
+        ],
+        [
+          26,
+          106,
+          28
+        ],
+        [
+          12,
+          44,
+          99
+        ]
+      ]
+    },
+    "_config": {
+      "recipe": "baseline",
+      "arch": "resnet18",
+      "seeds": 2,
+      "epochs": 12,
+      "batch": 32,
+      "vb_aux": 0.3,
+      "aug": "base(disk)",
+      "mix_alpha": 0.0,
+      "drop_unsynced": true,
+      "loss": "focal",
+      "resolution": 224,
+      "tta": "flip+5crop",
+      "protocol": "LOTO 与 train.py 同口径；cv_metrics.json 未改动"
+    },
+    "_baseline_ref": 0.7168
+  },
+  "probe_r50_e3cfg": {
+    "mean_acc": 0.6884,
+    "folds": 10,
+    "fold_accs": [
+      0.55,
+      0.4286,
+      0.7308,
+      0.6,
+      0.75,
+      0.55,
+      0.8929,
+      0.8462,
+      0.75,
+      0.7857
+    ],
+    "fold_detail": [
+      {
+        "held": "T01",
+        "acc_tta_ens": 0.55,
+        "acc_plain_ens": 0.6
+      },
+      {
+        "held": "T02",
+        "acc_tta_ens": 0.4286,
+        "acc_plain_ens": 0.4464
+      },
+      {
+        "held": "T03",
+        "acc_tta_ens": 0.7308,
+        "acc_plain_ens": 0.5577
+      },
+      {
+        "held": "T04",
+        "acc_tta_ens": 0.6,
+        "acc_plain_ens": 0.6
+      },
+      {
+        "held": "T05",
+        "acc_tta_ens": 0.75,
+        "acc_plain_ens": 0.6667
+      },
+      {
+        "held": "T06",
+        "acc_tta_ens": 0.55,
+        "acc_plain_ens": 0.5333
+      },
+      {
+        "held": "T07",
+        "acc_tta_ens": 0.8929,
+        "acc_plain_ens": 0.9286
+      },
+      {
+        "held": "T08",
+        "acc_tta_ens": 0.8462,
+        "acc_plain_ens": 0.8654
+      },
+      {
+        "held": "T09",
+        "acc_tta_ens": 0.75,
+        "acc_plain_ens": 0.75
+      },
+      {
+        "held": "T10",
+        "acc_tta_ens": 0.7857,
+        "acc_plain_ens": 0.75
+      }
+    ],
+    "precision_macro": 0.681,
+    "recall_macro": 0.6829,
+    "f1_macro": 0.6795,
+    "confusion_matrix": [
+      [
+        159,
+        21,
+        17
+      ],
+      [
+        38,
+        82,
+        40
+      ],
+      [
+        13,
+        29,
+        113
+      ]
+    ],
+    "merged_acc": 0.6914,
+    "plain_view": {
+      "mean_acc": 0.6698,
+      "merged_acc": 0.6719,
+      "precision_macro": 0.6603,
+      "recall_macro": 0.66,
+      "f1_macro": 0.6587,
+      "confusion_matrix": [
+        [
+          162,
+          21,
+          14
+        ],
+        [
+          43,
+          82,
+          35
+        ],
+        [
+          15,
+          40,
+          100
+        ]
+      ]
+    },
+    "_config": {
+      "recipe": "baseline",
+      "arch": "resnet50",
+      "seeds": 1,
+      "epochs": 12,
+      "batch": 16,
+      "vb_aux": 0.3,
+      "aug": "base(disk)",
+      "mix_alpha": 0.0,
+      "drop_unsynced": true,
+      "loss": "ce",
+      "resolution": 224,
+      "tta": "flip+5crop",
+      "protocol": "LOTO 与 train.py 同口径；cv_metrics.json 未改动"
+    },
+    "_baseline_ref": 0.7168
+  },
+  "E6_extpre_vb": {
+    "mean_acc": 0.6949,
+    "folds": 10,
+    "fold_accs": [
+      0.525,
+      0.4286,
+      0.7308,
+      0.65,
+      0.7708,
+      0.5667,
+      0.8214,
+      0.8462,
+      0.7885,
+      0.8214
+    ],
+    "fold_detail": [
+      {
+        "held": "T01",
+        "acc_tta_ens": 0.525,
+        "acc_plain_ens": 0.525
+      },
+      {
+        "held": "T02",
+        "acc_tta_ens": 0.4286,
+        "acc_plain_ens": 0.4286
+      },
+      {
+        "held": "T03",
+        "acc_tta_ens": 0.7308,
+        "acc_plain_ens": 0.75
+      },
+      {
+        "held": "T04",
+        "acc_tta_ens": 0.65,
+        "acc_plain_ens": 0.65
+      },
+      {
+        "held": "T05",
+        "acc_tta_ens": 0.7708,
+        "acc_plain_ens": 0.8333
+      },
+      {
+        "held": "T06",
+        "acc_tta_ens": 0.5667,
+        "acc_plain_ens": 0.6167
+      },
+      {
+        "held": "T07",
+        "acc_tta_ens": 0.8214,
+        "acc_plain_ens": 0.875
+      },
+      {
+        "held": "T08",
+        "acc_tta_ens": 0.8462,
+        "acc_plain_ens": 0.8077
+      },
+      {
+        "held": "T09",
+        "acc_tta_ens": 0.7885,
+        "acc_plain_ens": 0.75
+      },
+      {
+        "held": "T10",
+        "acc_tta_ens": 0.8214,
+        "acc_plain_ens": 0.8214
+      }
+    ],
+    "precision_macro": 0.6966,
+    "recall_macro": 0.6905,
+    "f1_macro": 0.6917,
+    "confusion_matrix": [
+      [
+        153,
+        32,
+        12
+      ],
+      [
+        16,
+        106,
+        38
+      ],
+      [
+        10,
+        47,
+        98
+      ]
+    ],
+    "merged_acc": 0.6973,
+    "plain_view": {
+      "mean_acc": 0.7058,
+      "merged_acc": 0.709,
+      "precision_macro": 0.7017,
+      "recall_macro": 0.6996,
+      "f1_macro": 0.7003,
+      "confusion_matrix": [
+        [
+          162,
+          23,
+          12
+        ],
+        [
+          24,
+          101,
+          35
+        ],
+        [
+          9,
+          46,
+          100
+        ]
+      ]
+    },
+    "_config": {
+      "recipe": "baseline",
+      "arch": "resnet18",
+      "seeds": 2,
+      "epochs": 12,
+      "batch": 32,
+      "vb_aux": 0.3,
+      "aug": "base(disk)",
+      "mix_alpha": 0.0,
+      "drop_unsynced": true,
+      "loss": "ce",
+      "resolution": 224,
+      "tta": "flip+5crop",
+      "protocol": "LOTO 与 train.py 同口径；cv_metrics.json 未改动"
+    },
+    "_baseline_ref": 0.7168
+  },
+  "E3b_probcollect": {
+    "mean_acc": 0.72,
+    "folds": 10,
+    "fold_accs": [
+      0.475,
+      0.625,
+      0.7885,
+      0.625,
+      0.8333,
+      0.4833,
+      0.8393,
+      0.8462,
+      0.8269,
+      0.8571
+    ],
+    "fold_detail": [
+      {
+        "held": "T01",
+        "acc_tta_ens": 0.475,
+        "acc_plain_ens": 0.475
+      },
+      {
+        "held": "T02",
+        "acc_tta_ens": 0.625,
+        "acc_plain_ens": 0.6786
+      },
+      {
+        "held": "T03",
+        "acc_tta_ens": 0.7885,
+        "acc_plain_ens": 0.8269
+      },
+      {
+        "held": "T04",
+        "acc_tta_ens": 0.625,
+        "acc_plain_ens": 0.675
+      },
+      {
+        "held": "T05",
+        "acc_tta_ens": 0.8333,
+        "acc_plain_ens": 0.8333
+      },
+      {
+        "held": "T06",
+        "acc_tta_ens": 0.4833,
+        "acc_plain_ens": 0.65
+      },
+      {
+        "held": "T07",
+        "acc_tta_ens": 0.8393,
+        "acc_plain_ens": 0.875
+      },
+      {
+        "held": "T08",
+        "acc_tta_ens": 0.8462,
+        "acc_plain_ens": 0.8654
+      },
+      {
+        "held": "T09",
+        "acc_tta_ens": 0.8269,
+        "acc_plain_ens": 0.8077
+      },
+      {
+        "held": "T10",
+        "acc_tta_ens": 0.8571,
+        "acc_plain_ens": 0.875
+      }
+    ],
+    "precision_macro": 0.7199,
+    "recall_macro": 0.718,
+    "f1_macro": 0.7187,
+    "confusion_matrix": [
+      [
+        159,
+        28,
+        10
+      ],
+      [
+        26,
+        104,
+        30
+      ],
+      [
+        12,
+        35,
+        108
+      ]
+    ],
+    "merged_acc": 0.7246,
+    "plain_view": {
+      "mean_acc": 0.7562,
+      "merged_acc": 0.7637,
+      "precision_macro": 0.7591,
+      "recall_macro": 0.756,
+      "f1_macro": 0.7565,
+      "confusion_matrix": [
+        [
+          168,
+          19,
+          10
+        ],
+        [
+          17,
+          117,
+          26
+        ],
+        [
+          9,
+          40,
+          106
+        ]
+      ]
+    },
+    "_config": {
+      "recipe": "baseline",
+      "arch": "resnet18",
+      "seeds": 2,
+      "epochs": 12,
+      "batch": 32,
+      "vb_aux": 0.3,
+      "aug": "base(disk)",
+      "mix_alpha": 0.0,
+      "drop_unsynced": true,
+      "loss": "ce",
+      "resolution": 224,
+      "tta": "flip+5crop",
+      "protocol": "LOTO 与 train.py 同口径；cv_metrics.json 未改动"
+    },
+    "_baseline_ref": 0.7168
+  },
+  "E5ab_probcollect": {
+    "mean_acc": 0.7248,
+    "folds": 10,
+    "fold_accs": [
+      0.525,
+      0.7321,
+      0.8077,
+      0.625,
+      0.8125,
+      0.6,
+      0.7857,
+      0.8462,
+      0.6923,
+      0.8214
+    ],
+    "fold_detail": [
+      {
+        "held": "T01",
+        "acc_tta_ens": 0.525,
+        "acc_plain_ens": 0.5
+      },
+      {
+        "held": "T02",
+        "acc_tta_ens": 0.7321,
+        "acc_plain_ens": 0.6786
+      },
+      {
+        "held": "T03",
+        "acc_tta_ens": 0.8077,
+        "acc_plain_ens": 0.8462
+      },
+      {
+        "held": "T04",
+        "acc_tta_ens": 0.625,
+        "acc_plain_ens": 0.625
+      },
+      {
+        "held": "T05",
+        "acc_tta_ens": 0.8125,
+        "acc_plain_ens": 0.8542
+      },
+      {
+        "held": "T06",
+        "acc_tta_ens": 0.6,
+        "acc_plain_ens": 0.6833
+      },
+      {
+        "held": "T07",
+        "acc_tta_ens": 0.7857,
+        "acc_plain_ens": 0.7857
+      },
+      {
+        "held": "T08",
+        "acc_tta_ens": 0.8462,
+        "acc_plain_ens": 0.8462
+      },
+      {
+        "held": "T09",
+        "acc_tta_ens": 0.6923,
+        "acc_plain_ens": 0.75
+      },
+      {
+        "held": "T10",
+        "acc_tta_ens": 0.8214,
+        "acc_plain_ens": 0.8571
+      }
+    ],
+    "precision_macro": 0.7299,
+    "recall_macro": 0.7217,
+    "f1_macro": 0.7234,
+    "confusion_matrix": [
+      [
+        164,
+        28,
+        5
+      ],
+      [
+        24,
+        110,
+        26
+      ],
+      [
+        14,
+        41,
+        100
+      ]
+    ],
+    "merged_acc": 0.7305,
+    "plain_view": {
+      "mean_acc": 0.7426,
+      "merged_acc": 0.75,
+      "precision_macro": 0.7508,
+      "recall_macro": 0.742,
+      "f1_macro": 0.7437,
+      "confusion_matrix": [
+        [
+          166,
+          25,
+          6
+        ],
+        [
+          23,
+          115,
+          22
+        ],
+        [
+          10,
+          42,
+          103
+        ]
+      ]
+    },
+    "_config": {
+      "recipe": "baseline",
+      "arch": "resnet18",
+      "seeds": 2,
+      "epochs": 12,
+      "batch": 32,
+      "vb_aux": 0.3,
+      "aug": "base(disk)",
+      "mix_alpha": 0.0,
+      "drop_unsynced": true,
+      "loss": "coral",
+      "resolution": 224,
+      "tta": "flip+5crop",
+      "protocol": "LOTO 与 train.py 同口径；cv_metrics.json 未改动"
+    },
+    "_baseline_ref": 0.7168
+  },
+  "E7_swa": {
+    "mean_acc": 0.7154,
+    "folds": 10,
+    "fold_accs": [
+      0.475,
+      0.5357,
+      0.7692,
+      0.625,
+      0.8125,
+      0.5833,
+      0.8036,
+      0.8654,
+      0.8269,
+      0.8571
+    ],
+    "fold_detail": [
+      {
+        "held": "T01",
+        "acc_tta_ens": 0.475,
+        "acc_plain_ens": 0.5
+      },
+      {
+        "held": "T02",
+        "acc_tta_ens": 0.5357,
+        "acc_plain_ens": 0.5714
+      },
+      {
+        "held": "T03",
+        "acc_tta_ens": 0.7692,
+        "acc_plain_ens": 0.8077
+      },
+      {
+        "held": "T04",
+        "acc_tta_ens": 0.625,
+        "acc_plain_ens": 0.6
+      },
+      {
+        "held": "T05",
+        "acc_tta_ens": 0.8125,
+        "acc_plain_ens": 0.8333
+      },
+      {
+        "held": "T06",
+        "acc_tta_ens": 0.5833,
+        "acc_plain_ens": 0.5833
+      },
+      {
+        "held": "T07",
+        "acc_tta_ens": 0.8036,
+        "acc_plain_ens": 0.8393
+      },
+      {
+        "held": "T08",
+        "acc_tta_ens": 0.8654,
+        "acc_plain_ens": 0.8269
+      },
+      {
+        "held": "T09",
+        "acc_tta_ens": 0.8269,
+        "acc_plain_ens": 0.7692
+      },
+      {
+        "held": "T10",
+        "acc_tta_ens": 0.8571,
+        "acc_plain_ens": 0.875
+      }
+    ],
+    "precision_macro": 0.7149,
+    "recall_macro": 0.7133,
+    "f1_macro": 0.7139,
+    "confusion_matrix": [
+      [
+        160,
+        26,
+        11
+      ],
+      [
+        26,
+        103,
+        31
+      ],
+      [
+        12,
+        37,
+        106
+      ]
+    ],
+    "merged_acc": 0.7207,
+    "plain_view": {
+      "mean_acc": 0.7206,
+      "merged_acc": 0.7266,
+      "precision_macro": 0.72,
+      "recall_macro": 0.7173,
+      "f1_macro": 0.7181,
+      "confusion_matrix": [
+        [
+          165,
+          23,
+          9
+        ],
+        [
+          23,
+          105,
+          32
+        ],
+        [
+          11,
+          42,
+          102
+        ]
+      ]
+    },
+    "_config": {
+      "recipe": "baseline",
+      "arch": "resnet18",
+      "seeds": 2,
+      "epochs": 12,
+      "batch": 32,
+      "vb_aux": 0.3,
+      "aug": "base(disk)",
+      "mix_alpha": 0.0,
+      "drop_unsynced": true,
+      "loss": "ce",
+      "resolution": 224,
+      "tta": "flip+5crop",
+      "protocol": "LOTO 与 train.py 同口径；cv_metrics.json 未改动"
+    },
+    "_baseline_ref": 0.7168
+  }
+}

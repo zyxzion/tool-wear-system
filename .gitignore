@@ -1,0 +1,37 @@
+# 运行时数据：公开数据集原图、预处理缓存、数据库与备份
+data/
+uploads/
+
+# 模型权重体积较大，可由 model/train.py 重新训练产出；实验指标 JSON 保留入库
+*.pt
+*.pth
+*.onnx
+
+# 例外：部署权重随交付程序入库，保证克隆后 CNN 推理能加载真实 ResNet18，
+# 不会因缺权重静默降级为 heuristic-fallback（灰度梯度阈值）通道。
+# 其余训练中间权重仍排除，可按需由 model/train.py 复现。
+!model/weights/resnet18_wear.pt
+!model/weights/resnet18_wear_s2.pt
+
+# Python 运行产物
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# 本地环境变量与日志
+.env
+*.log
+*.tmp
+model/weights/phase1b_live.json
+
+# 本地部署配置（含数据库口令），只提交 deploy.local.bat.example 模板
+backend/deploy.local.bat
+
+# 编辑器与操作系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

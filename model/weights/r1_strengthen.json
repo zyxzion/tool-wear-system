@@ -1,0 +1,2119 @@
+{
+  "paper_reference": {
+    "tau": 0.94978,
+    "acc": 0.9022,
+    "coverage": 0.4395,
+    "source": "E2_s2_tta_drop TTA 集成概率（update_r2_metrics.py）"
+  },
+  "protocol": "τ 全量扫描（与补充表 6-2 同口径）；温度校准严格留一刀",
+  "tta_probs": {
+    "E2_paper": {
+      "runs": [
+        "E2_s2_tta_drop"
+      ],
+      "merged_acc_raw": 0.7051,
+      "best_workpoint_raw": {
+        "tau": 0.9498,
+        "n": 225,
+        "coverage": 0.4395,
+        "acc": 0.9022
+      },
+      "best_workpoint_calibrated": {
+        "tau": 0.7831,
+        "n": 202,
+        "coverage": 0.3945,
+        "acc": 0.901
+      },
+      "loto_tau_workpoint": {
+        "tau_policy": "per-fold LOTO",
+        "n": 216,
+        "coverage": 0.4219,
+        "acc": 0.8843,
+        "fold_taus": {
+          "T01": 0.9277,
+          "T02": 0.9683,
+          "T03": 0.9606,
+          "T04": 0.9307,
+          "T05": 0.9685,
+          "T06": 0.9309,
+          "T07": 0.9724,
+          "T08": 0.9606,
+          "T09": 0.9606,
+          "T10": 0.9683
+        }
+      },
+      "hierarchical": {
+        "tier1": {
+          "tau": 0.9498,
+          "n": 225,
+          "coverage": 0.4395,
+          "acc": 0.9022
+        },
+        "tier2_binary": {
+          "tau": 0.88471,
+          "n": 151,
+          "coverage": 0.2949,
+          "acc": 0.9007
+        },
+        "combined_n": 376,
+        "combined_coverage": 0.7344,
+        "combined_acc": 0.9016
+      },
+      "hierarchical_loto": {
+        "policy": "per-fold LOTO 两层阈值",
+        "n": 379,
+        "coverage": 0.7402,
+        "acc": 0.8892,
+        "tier1_n": 216,
+        "tier2_n": 163
+      },
+      "seven_raw": [
+        {
+          "tau": 0.9943,
+          "n": 102,
+          "coverage": 0.1992,
+          "acc": 0.9902
+        },
+        {
+          "tau": 0.9847,
+          "n": 154,
+          "coverage": 0.3008,
+          "acc": 0.9545
+        },
+        {
+          "tau": 0.9643,
+          "n": 205,
+          "coverage": 0.4004,
+          "acc": 0.9024
+        },
+        {
+          "tau": 0.917,
+          "n": 256,
+          "coverage": 0.5,
+          "acc": 0.8672
+        },
+        {
+          "tau": 0.8637,
+          "n": 307,
+          "coverage": 0.5996,
+          "acc": 0.8176
+        },
+        {
+          "tau": 0.7736,
+          "n": 358,
+          "coverage": 0.6992,
+          "acc": 0.7849
+        },
+        {
+          "tau": 0.6549,
+          "n": 410,
+          "coverage": 0.8008,
+          "acc": 0.7537
+        }
+      ],
+      "seven_calibrated": [
+        {
+          "tau": 0.8937,
+          "n": 102,
+          "coverage": 0.1992,
+          "acc": 0.9706
+        },
+        {
+          "tau": 0.8418,
+          "n": 154,
+          "coverage": 0.3008,
+          "acc": 0.9416
+        },
+        {
+          "tau": 0.7816,
+          "n": 205,
+          "coverage": 0.4004,
+          "acc": 0.8976
+        },
+        {
+          "tau": 0.7029,
+          "n": 256,
+          "coverage": 0.5,
+          "acc": 0.8711
+        },
+        {
+          "tau": 0.652,
+          "n": 307,
+          "coverage": 0.5996,
+          "acc": 0.8111
+        },
+        {
+          "tau": 0.5834,
+          "n": 358,
+          "coverage": 0.6992,
+          "acc": 0.7849
+        },
+        {
+          "tau": 0.5224,
+          "n": 410,
+          "coverage": 0.8008,
+          "acc": 0.7585
+        }
+      ],
+      "fold_Ts": [
+        2.0,
+        2.1,
+        2.15,
+        2.0,
+        2.25,
+        2.1,
+        2.2,
+        2.2,
+        2.1,
+        2.25
+      ]
+    },
+    "E3": {
+      "runs": [
+        "E3_s2_tta_drop_vb"
+      ],
+      "merged_acc_raw": 0.7246,
+      "best_workpoint_raw": {
+        "tau": 0.9976,
+        "n": 54,
+        "coverage": 0.1055,
+        "acc": 0.9074
+      },
+      "best_workpoint_calibrated": {
+        "tau": 0.9817,
+        "n": 1,
+        "coverage": 0.002,
+        "acc": 1.0
+      },
+      "loto_tau_workpoint": {
+        "tau_policy": "per-fold LOTO",
+        "n": 46,
+        "coverage": 0.0898,
+        "acc": 0.7391,
+        "fold_taus": {
+          "T01": 0.9976,
+          "T02": 0.9977,
+          "T03": 0.9976,
+          "T04": 0.9894,
+          "T05": 0.9997,
+          "T06": 0.9896,
+          "T07": 0.9997,
+          "T08": 0.9998,
+          "T09": 0.9997,
+          "T10": 0.9976
+        }
+      },
+      "hierarchical": {
+        "tier1": {
+          "tau": 0.9976,
+          "n": 54,
+          "coverage": 0.1055,
+          "acc": 0.9074
+        },
+        "tier2_binary": {
+          "tau": 0.81437,
+          "n": 362,
+          "coverage": 0.707,
+          "acc": 0.9006
+        },
+        "combined_n": 416,
+        "combined_coverage": 0.8125,
+        "combined_acc": 0.9014
+      },
+      "hierarchical_loto": {
+        "policy": "per-fold LOTO 两层阈值",
+        "n": 425,
+        "coverage": 0.8301,
+        "acc": 0.8941,
+        "tier1_n": 45,
+        "tier2_n": 380
+      },
+      "seven_raw": [
+        {
+          "tau": 0.9934,
+          "n": 102,
+          "coverage": 0.1992,
+          "acc": 0.8922
+        },
+        {
+          "tau": 0.9858,
+          "n": 154,
+          "coverage": 0.3008,
+          "acc": 0.8506
+        },
+        {
+          "tau": 0.9685,
+          "n": 205,
+          "coverage": 0.4004,
+          "acc": 0.8341
+        },
+        {
+          "tau": 0.9385,
+          "n": 256,
+          "coverage": 0.5,
+          "acc": 0.8359
+        },
+        {
+          "tau": 0.8753,
+          "n": 307,
+          "coverage": 0.5996,
+          "acc": 0.8208
+        },
+        {
+          "tau": 0.7801,
+          "n": 358,
+          "coverage": 0.6992,
+          "acc": 0.8128
+        },
+        {
+          "tau": 0.6671,
+          "n": 410,
+          "coverage": 0.8008,
+          "acc": 0.7878
+        }
+      ],
+      "seven_calibrated": [
+        {
+          "tau": 0.8775,
+          "n": 102,
+          "coverage": 0.1992,
+          "acc": 0.8529
+        },
+        {
+          "tau": 0.8284,
+          "n": 154,
+          "coverage": 0.3008,
+          "acc": 0.8052
+        },
+        {
+          "tau": 0.7826,
+          "n": 205,
+          "coverage": 0.4004,
+          "acc": 0.8195
+        },
+        {
+          "tau": 0.7118,
+          "n": 256,
+          "coverage": 0.5,
+          "acc": 0.8281
+        },
+        {
+          "tau": 0.6457,
+          "n": 307,
+          "coverage": 0.5996,
+          "acc": 0.8274
+        },
+        {
+          "tau": 0.5834,
+          "n": 358,
+          "coverage": 0.6992,
+          "acc": 0.8101
+        },
+        {
+          "tau": 0.5158,
+          "n": 410,
+          "coverage": 0.8008,
+          "acc": 0.7902
+        }
+      ],
+      "fold_Ts": [
+        2.05,
+        2.25,
+        2.35,
+        2.0,
+        2.35,
+        2.05,
+        2.4,
+        2.3,
+        2.25,
+        2.4
+      ]
+    },
+    "E3b_rep": {
+      "runs": [
+        "E3b_probcollect"
+      ],
+      "merged_acc_raw": 0.7246,
+      "best_workpoint_raw": {
+        "tau": 0.9976,
+        "n": 54,
+        "coverage": 0.1055,
+        "acc": 0.9074
+      },
+      "best_workpoint_calibrated": {
+        "tau": 0.9817,
+        "n": 1,
+        "coverage": 0.002,
+        "acc": 1.0
+      },
+      "loto_tau_workpoint": {
+        "tau_policy": "per-fold LOTO",
+        "n": 46,
+        "coverage": 0.0898,
+        "acc": 0.7391,
+        "fold_taus": {
+          "T01": 0.9976,
+          "T02": 0.9977,
+          "T03": 0.9976,
+          "T04": 0.9894,
+          "T05": 0.9997,
+          "T06": 0.9896,
+          "T07": 0.9997,
+          "T08": 0.9998,
+          "T09": 0.9997,
+          "T10": 0.9976
+        }
+      },
+      "hierarchical": {
+        "tier1": {
+          "tau": 0.9976,
+          "n": 54,
+          "coverage": 0.1055,
+          "acc": 0.9074
+        },
+        "tier2_binary": {
+          "tau": 0.81437,
+          "n": 362,
+          "coverage": 0.707,
+          "acc": 0.9006
+        },
+        "combined_n": 416,
+        "combined_coverage": 0.8125,
+        "combined_acc": 0.9014
+      },
+      "hierarchical_loto": {
+        "policy": "per-fold LOTO 两层阈值",
+        "n": 425,
+        "coverage": 0.8301,
+        "acc": 0.8941,
+        "tier1_n": 45,
+        "tier2_n": 380
+      },
+      "seven_raw": [
+        {
+          "tau": 0.9934,
+          "n": 102,
+          "coverage": 0.1992,
+          "acc": 0.8922
+        },
+        {
+          "tau": 0.9858,
+          "n": 154,
+          "coverage": 0.3008,
+          "acc": 0.8506
+        },
+        {
+          "tau": 0.9685,
+          "n": 205,
+          "coverage": 0.4004,
+          "acc": 0.8341
+        },
+        {
+          "tau": 0.9385,
+          "n": 256,
+          "coverage": 0.5,
+          "acc": 0.8359
+        },
+        {
+          "tau": 0.8753,
+          "n": 307,
+          "coverage": 0.5996,
+          "acc": 0.8208
+        },
+        {
+          "tau": 0.7801,
+          "n": 358,
+          "coverage": 0.6992,
+          "acc": 0.8128
+        },
+        {
+          "tau": 0.6671,
+          "n": 410,
+          "coverage": 0.8008,
+          "acc": 0.7878
+        }
+      ],
+      "seven_calibrated": [
+        {
+          "tau": 0.8775,
+          "n": 102,
+          "coverage": 0.1992,
+          "acc": 0.8529
+        },
+        {
+          "tau": 0.8284,
+          "n": 154,
+          "coverage": 0.3008,
+          "acc": 0.8052
+        },
+        {
+          "tau": 0.7826,
+          "n": 205,
+          "coverage": 0.4004,
+          "acc": 0.8195
+        },
+        {
+          "tau": 0.7118,
+          "n": 256,
+          "coverage": 0.5,
+          "acc": 0.8281
+        },
+        {
+          "tau": 0.6457,
+          "n": 307,
+          "coverage": 0.5996,
+          "acc": 0.8274
+        },
+        {
+          "tau": 0.5834,
+          "n": 358,
+          "coverage": 0.6992,
+          "acc": 0.8101
+        },
+        {
+          "tau": 0.5158,
+          "n": 410,
+          "coverage": 0.8008,
+          "acc": 0.7902
+        }
+      ],
+      "fold_Ts": [
+        2.05,
+        2.25,
+        2.35,
+        2.0,
+        2.35,
+        2.05,
+        2.4,
+        2.3,
+        2.25,
+        2.4
+      ]
+    },
+    "E5a": {
+      "runs": [
+        "E5a_coral"
+      ],
+      "merged_acc_raw": 0.7305,
+      "best_workpoint_raw": {
+        "tau": 0.9423,
+        "n": 224,
+        "coverage": 0.4375,
+        "acc": 0.9018
+      },
+      "best_workpoint_calibrated": {
+        "tau": 0.6336,
+        "n": 203,
+        "coverage": 0.3965,
+        "acc": 0.9015
+      },
+      "loto_tau_workpoint": {
+        "tau_policy": "per-fold LOTO",
+        "n": 233,
+        "coverage": 0.4551,
+        "acc": 0.8841,
+        "fold_taus": {
+          "T01": 0.9443,
+          "T02": 0.9423,
+          "T03": 0.9445,
+          "T04": 0.8726,
+          "T05": 0.9443,
+          "T06": 0.8963,
+          "T07": 0.9446,
+          "T08": 0.9443,
+          "T09": 0.9406,
+          "T10": 0.9443
+        }
+      },
+      "hierarchical": {
+        "tier1": {
+          "tau": 0.9423,
+          "n": 224,
+          "coverage": 0.4375,
+          "acc": 0.9018
+        },
+        "tier2_binary": {
+          "tau": 0.8484215157848422,
+          "n": 177,
+          "coverage": 0.3457,
+          "acc": 0.904
+        },
+        "combined_n": 401,
+        "combined_coverage": 0.7832,
+        "combined_acc": 0.9027
+      },
+      "hierarchical_loto": {
+        "policy": "per-fold LOTO 两层阈值",
+        "n": 404,
+        "coverage": 0.7891,
+        "acc": 0.8911,
+        "tier1_n": 233,
+        "tier2_n": 171
+      },
+      "seven_raw": [
+        {
+          "tau": 0.9917,
+          "n": 102,
+          "coverage": 0.1992,
+          "acc": 0.9804
+        },
+        {
+          "tau": 0.9792,
+          "n": 154,
+          "coverage": 0.3008,
+          "acc": 0.9675
+        },
+        {
+          "tau": 0.9589,
+          "n": 205,
+          "coverage": 0.4004,
+          "acc": 0.9268
+        },
+        {
+          "tau": 0.9103,
+          "n": 256,
+          "coverage": 0.5,
+          "acc": 0.8828
+        },
+        {
+          "tau": 0.8409,
+          "n": 307,
+          "coverage": 0.5996,
+          "acc": 0.8469
+        },
+        {
+          "tau": 0.7693,
+          "n": 358,
+          "coverage": 0.6992,
+          "acc": 0.8184
+        },
+        {
+          "tau": 0.6457,
+          "n": 410,
+          "coverage": 0.8008,
+          "acc": 0.8049
+        }
+      ],
+      "seven_calibrated": [
+        {
+          "tau": 0.7489,
+          "n": 102,
+          "coverage": 0.1992,
+          "acc": 0.9706
+        },
+        {
+          "tau": 0.6888,
+          "n": 154,
+          "coverage": 0.3008,
+          "acc": 0.9351
+        },
+        {
+          "tau": 0.6309,
+          "n": 205,
+          "coverage": 0.4004,
+          "acc": 0.8927
+        },
+        {
+          "tau": 0.5911,
+          "n": 256,
+          "coverage": 0.5,
+          "acc": 0.8633
+        },
+        {
+          "tau": 0.5483,
+          "n": 307,
+          "coverage": 0.5996,
+          "acc": 0.8469
+        },
+        {
+          "tau": 0.513,
+          "n": 358,
+          "coverage": 0.6992,
+          "acc": 0.7989
+        },
+        {
+          "tau": 0.4757,
+          "n": 410,
+          "coverage": 0.8008,
+          "acc": 0.7756
+        }
+      ],
+      "fold_Ts": [
+        2.0,
+        3.3,
+        3.4,
+        3.0,
+        3.35,
+        3.15,
+        3.45,
+        2.95,
+        3.25,
+        3.45
+      ]
+    },
+    "E5ab_rep": {
+      "runs": [
+        "E5ab_probcollect"
+      ],
+      "merged_acc_raw": 0.7305,
+      "best_workpoint_raw": {
+        "tau": 0.9423,
+        "n": 224,
+        "coverage": 0.4375,
+        "acc": 0.9018
+      },
+      "best_workpoint_calibrated": {
+        "tau": 0.6336,
+        "n": 203,
+        "coverage": 0.3965,
+        "acc": 0.9015
+      },
+      "loto_tau_workpoint": {
+        "tau_policy": "per-fold LOTO",
+        "n": 233,
+        "coverage": 0.4551,
+        "acc": 0.8841,
+        "fold_taus": {
+          "T01": 0.9443,
+          "T02": 0.9423,
+          "T03": 0.9445,
+          "T04": 0.8726,
+          "T05": 0.9443,
+          "T06": 0.8963,
+          "T07": 0.9446,
+          "T08": 0.9443,
+          "T09": 0.9406,
+          "T10": 0.9443
+        }
+      },
+      "hierarchical": {
+        "tier1": {
+          "tau": 0.9423,
+          "n": 224,
+          "coverage": 0.4375,
+          "acc": 0.9018
+        },
+        "tier2_binary": {
+          "tau": 0.8484215157848422,
+          "n": 177,
+          "coverage": 0.3457,
+          "acc": 0.904
+        },
+        "combined_n": 401,
+        "combined_coverage": 0.7832,
+        "combined_acc": 0.9027
+      },
+      "hierarchical_loto": {
+        "policy": "per-fold LOTO 两层阈值",
+        "n": 404,
+        "coverage": 0.7891,
+        "acc": 0.8911,
+        "tier1_n": 233,
+        "tier2_n": 171
+      },
+      "seven_raw": [
+        {
+          "tau": 0.9917,
+          "n": 102,
+          "coverage": 0.1992,
+          "acc": 0.9804
+        },
+        {
+          "tau": 0.9792,
+          "n": 154,
+          "coverage": 0.3008,
+          "acc": 0.9675
+        },
+        {
+          "tau": 0.9589,
+          "n": 205,
+          "coverage": 0.4004,
+          "acc": 0.9268
+        },
+        {
+          "tau": 0.9103,
+          "n": 256,
+          "coverage": 0.5,
+          "acc": 0.8828
+        },
+        {
+          "tau": 0.8409,
+          "n": 307,
+          "coverage": 0.5996,
+          "acc": 0.8469
+        },
+        {
+          "tau": 0.7693,
+          "n": 358,
+          "coverage": 0.6992,
+          "acc": 0.8184
+        },
+        {
+          "tau": 0.6457,
+          "n": 410,
+          "coverage": 0.8008,
+          "acc": 0.8049
+        }
+      ],
+      "seven_calibrated": [
+        {
+          "tau": 0.7489,
+          "n": 102,
+          "coverage": 0.1992,
+          "acc": 0.9706
+        },
+        {
+          "tau": 0.6888,
+          "n": 154,
+          "coverage": 0.3008,
+          "acc": 0.9351
+        },
+        {
+          "tau": 0.6309,
+          "n": 205,
+          "coverage": 0.4004,
+          "acc": 0.8927
+        },
+        {
+          "tau": 0.5911,
+          "n": 256,
+          "coverage": 0.5,
+          "acc": 0.8633
+        },
+        {
+          "tau": 0.5483,
+          "n": 307,
+          "coverage": 0.5996,
+          "acc": 0.8469
+        },
+        {
+          "tau": 0.513,
+          "n": 358,
+          "coverage": 0.6992,
+          "acc": 0.7989
+        },
+        {
+          "tau": 0.4757,
+          "n": 410,
+          "coverage": 0.8008,
+          "acc": 0.7756
+        }
+      ],
+      "fold_Ts": [
+        2.0,
+        3.3,
+        3.4,
+        3.0,
+        3.35,
+        3.15,
+        3.45,
+        2.95,
+        3.25,
+        3.45
+      ]
+    },
+    "E3+E5a": {
+      "runs": [
+        "E3_s2_tta_drop_vb",
+        "E5a_coral"
+      ],
+      "merged_acc_raw": 0.7363,
+      "best_workpoint_raw": {
+        "tau": 0.9385,
+        "n": 213,
+        "coverage": 0.416,
+        "acc": 0.9014
+      },
+      "best_workpoint_calibrated": {
+        "tau": 0.8102,
+        "n": 170,
+        "coverage": 0.332,
+        "acc": 0.9
+      },
+      "loto_tau_workpoint": {
+        "tau_policy": "per-fold LOTO",
+        "n": 185,
+        "coverage": 0.3613,
+        "acc": 0.8649,
+        "fold_taus": {
+          "T01": 0.9446,
+          "T02": 0.9385,
+          "T03": 0.967,
+          "T04": 0.8946,
+          "T05": 0.967,
+          "T06": 0.9031,
+          "T07": 0.9672,
+          "T08": 0.9589,
+          "T09": 0.9672,
+          "T10": 0.9681
+        }
+      },
+      "hierarchical": {
+        "tier1": {
+          "tau": 0.9385,
+          "n": 213,
+          "coverage": 0.416,
+          "acc": 0.9014
+        },
+        "tier2_binary": {
+          "tau": 0.7338986694933475,
+          "n": 218,
+          "coverage": 0.4258,
+          "acc": 0.9037
+        },
+        "combined_n": 431,
+        "combined_coverage": 0.8418,
+        "combined_acc": 0.9026
+      },
+      "hierarchical_loto": {
+        "policy": "per-fold LOTO 两层阈值",
+        "n": 433,
+        "coverage": 0.8457,
+        "acc": 0.8938,
+        "tier1_n": 185,
+        "tier2_n": 248
+      },
+      "seven_raw": [
+        {
+          "tau": 0.9887,
+          "n": 102,
+          "coverage": 0.1992,
+          "acc": 0.9608
+        },
+        {
+          "tau": 0.9717,
+          "n": 154,
+          "coverage": 0.3008,
+          "acc": 0.9286
+        },
+        {
+          "tau": 0.9455,
+          "n": 205,
+          "coverage": 0.4004,
+          "acc": 0.9024
+        },
+        {
+          "tau": 0.8934,
+          "n": 256,
+          "coverage": 0.5,
+          "acc": 0.8672
+        },
+        {
+          "tau": 0.8213,
+          "n": 307,
+          "coverage": 0.5996,
+          "acc": 0.8567
+        },
+        {
+          "tau": 0.7451,
+          "n": 358,
+          "coverage": 0.6992,
+          "acc": 0.8324
+        },
+        {
+          "tau": 0.6574,
+          "n": 410,
+          "coverage": 0.8008,
+          "acc": 0.8024
+        }
+      ],
+      "seven_calibrated": [
+        {
+          "tau": 0.8911,
+          "n": 102,
+          "coverage": 0.1992,
+          "acc": 0.9412
+        },
+        {
+          "tau": 0.8249,
+          "n": 154,
+          "coverage": 0.3008,
+          "acc": 0.9026
+        },
+        {
+          "tau": 0.7728,
+          "n": 205,
+          "coverage": 0.4004,
+          "acc": 0.8829
+        },
+        {
+          "tau": 0.7151,
+          "n": 256,
+          "coverage": 0.5,
+          "acc": 0.8711
+        },
+        {
+          "tau": 0.6397,
+          "n": 307,
+          "coverage": 0.5996,
+          "acc": 0.8469
+        },
+        {
+          "tau": 0.5927,
+          "n": 358,
+          "coverage": 0.6992,
+          "acc": 0.8268
+        },
+        {
+          "tau": 0.5418,
+          "n": 410,
+          "coverage": 0.8008,
+          "acc": 0.8049
+        }
+      ],
+      "fold_Ts": [
+        1.7,
+        1.95,
+        2.0,
+        1.7,
+        2.0,
+        1.8,
+        2.0,
+        1.95,
+        1.9,
+        2.0
+      ]
+    },
+    "E3b+E5ab": {
+      "runs": [
+        "E3b_probcollect",
+        "E5ab_probcollect"
+      ],
+      "merged_acc_raw": 0.7363,
+      "best_workpoint_raw": {
+        "tau": 0.9385,
+        "n": 213,
+        "coverage": 0.416,
+        "acc": 0.9014
+      },
+      "best_workpoint_calibrated": {
+        "tau": 0.8102,
+        "n": 170,
+        "coverage": 0.332,
+        "acc": 0.9
+      },
+      "loto_tau_workpoint": {
+        "tau_policy": "per-fold LOTO",
+        "n": 185,
+        "coverage": 0.3613,
+        "acc": 0.8649,
+        "fold_taus": {
+          "T01": 0.9446,
+          "T02": 0.9385,
+          "T03": 0.967,
+          "T04": 0.8946,
+          "T05": 0.967,
+          "T06": 0.9031,
+          "T07": 0.9672,
+          "T08": 0.9589,
+          "T09": 0.9672,
+          "T10": 0.9681
+        }
+      },
+      "hierarchical": {
+        "tier1": {
+          "tau": 0.9385,
+          "n": 213,
+          "coverage": 0.416,
+          "acc": 0.9014
+        },
+        "tier2_binary": {
+          "tau": 0.7338986694933475,
+          "n": 218,
+          "coverage": 0.4258,
+          "acc": 0.9037
+        },
+        "combined_n": 431,
+        "combined_coverage": 0.8418,
+        "combined_acc": 0.9026
+      },
+      "hierarchical_loto": {
+        "policy": "per-fold LOTO 两层阈值",
+        "n": 433,
+        "coverage": 0.8457,
+        "acc": 0.8938,
+        "tier1_n": 185,
+        "tier2_n": 248
+      },
+      "seven_raw": [
+        {
+          "tau": 0.9887,
+          "n": 102,
+          "coverage": 0.1992,
+          "acc": 0.9608
+        },
+        {
+          "tau": 0.9717,
+          "n": 154,
+          "coverage": 0.3008,
+          "acc": 0.9286
+        },
+        {
+          "tau": 0.9455,
+          "n": 205,
+          "coverage": 0.4004,
+          "acc": 0.9024
+        },
+        {
+          "tau": 0.8934,
+          "n": 256,
+          "coverage": 0.5,
+          "acc": 0.8672
+        },
+        {
+          "tau": 0.8213,
+          "n": 307,
+          "coverage": 0.5996,
+          "acc": 0.8567
+        },
+        {
+          "tau": 0.7451,
+          "n": 358,
+          "coverage": 0.6992,
+          "acc": 0.8324
+        },
+        {
+          "tau": 0.6574,
+          "n": 410,
+          "coverage": 0.8008,
+          "acc": 0.8024
+        }
+      ],
+      "seven_calibrated": [
+        {
+          "tau": 0.8911,
+          "n": 102,
+          "coverage": 0.1992,
+          "acc": 0.9412
+        },
+        {
+          "tau": 0.8249,
+          "n": 154,
+          "coverage": 0.3008,
+          "acc": 0.9026
+        },
+        {
+          "tau": 0.7728,
+          "n": 205,
+          "coverage": 0.4004,
+          "acc": 0.8829
+        },
+        {
+          "tau": 0.7151,
+          "n": 256,
+          "coverage": 0.5,
+          "acc": 0.8711
+        },
+        {
+          "tau": 0.6397,
+          "n": 307,
+          "coverage": 0.5996,
+          "acc": 0.8469
+        },
+        {
+          "tau": 0.5927,
+          "n": 358,
+          "coverage": 0.6992,
+          "acc": 0.8268
+        },
+        {
+          "tau": 0.5418,
+          "n": 410,
+          "coverage": 0.8008,
+          "acc": 0.8049
+        }
+      ],
+      "fold_Ts": [
+        1.7,
+        1.95,
+        2.0,
+        1.7,
+        2.0,
+        1.8,
+        2.0,
+        1.95,
+        1.9,
+        2.0
+      ]
+    },
+    "E3+E5a+E5c": {
+      "runs": [
+        "E3_s2_tta_drop_vb",
+        "E5a_coral",
+        "E5c_focal"
+      ],
+      "merged_acc_raw": 0.7305,
+      "best_workpoint_raw": {
+        "tau": 0.91,
+        "n": 195,
+        "coverage": 0.3809,
+        "acc": 0.9026
+      },
+      "best_workpoint_calibrated": {
+        "tau": 0.812,
+        "n": 184,
+        "coverage": 0.3594,
+        "acc": 0.9022
+      },
+      "loto_tau_workpoint": {
+        "tau_policy": "per-fold LOTO",
+        "n": 197,
+        "coverage": 0.3848,
+        "acc": 0.8782,
+        "fold_taus": {
+          "T01": 0.8993,
+          "T02": 0.91,
+          "T03": 0.9117,
+          "T04": 0.8785,
+          "T05": 0.9117,
+          "T06": 0.8845,
+          "T07": 0.927,
+          "T08": 0.9117,
+          "T09": 0.9177,
+          "T10": 0.9255
+        }
+      },
+      "hierarchical": {
+        "tier1": {
+          "tau": 0.91,
+          "n": 195,
+          "coverage": 0.3809,
+          "acc": 0.9026
+        },
+        "tier2_binary": {
+          "tau": 0.73779,
+          "n": 241,
+          "coverage": 0.4707,
+          "acc": 0.9004
+        },
+        "combined_n": 436,
+        "combined_coverage": 0.8516,
+        "combined_acc": 0.9014
+      },
+      "hierarchical_loto": {
+        "policy": "per-fold LOTO 两层阈值",
+        "n": 437,
+        "coverage": 0.8535,
+        "acc": 0.8902,
+        "tier1_n": 197,
+        "tier2_n": 240
+      },
+      "seven_raw": [
+        {
+          "tau": 0.9667,
+          "n": 102,
+          "coverage": 0.1992,
+          "acc": 0.9412
+        },
+        {
+          "tau": 0.941,
+          "n": 154,
+          "coverage": 0.3008,
+          "acc": 0.9221
+        },
+        {
+          "tau": 0.9004,
+          "n": 205,
+          "coverage": 0.4004,
+          "acc": 0.8976
+        },
+        {
+          "tau": 0.8614,
+          "n": 256,
+          "coverage": 0.5,
+          "acc": 0.8594
+        },
+        {
+          "tau": 0.7882,
+          "n": 307,
+          "coverage": 0.5996,
+          "acc": 0.8567
+        },
+        {
+          "tau": 0.7238,
+          "n": 358,
+          "coverage": 0.6992,
+          "acc": 0.824
+        },
+        {
+          "tau": 0.64,
+          "n": 410,
+          "coverage": 0.8008,
+          "acc": 0.8
+        }
+      ],
+      "seven_calibrated": [
+        {
+          "tau": 0.8873,
+          "n": 102,
+          "coverage": 0.1992,
+          "acc": 0.9216
+        },
+        {
+          "tau": 0.8346,
+          "n": 154,
+          "coverage": 0.3008,
+          "acc": 0.9091
+        },
+        {
+          "tau": 0.7877,
+          "n": 205,
+          "coverage": 0.4004,
+          "acc": 0.8829
+        },
+        {
+          "tau": 0.7379,
+          "n": 256,
+          "coverage": 0.5,
+          "acc": 0.8633
+        },
+        {
+          "tau": 0.6748,
+          "n": 307,
+          "coverage": 0.5996,
+          "acc": 0.8436
+        },
+        {
+          "tau": 0.6148,
+          "n": 358,
+          "coverage": 0.6992,
+          "acc": 0.8212
+        },
+        {
+          "tau": 0.5612,
+          "n": 410,
+          "coverage": 0.8008,
+          "acc": 0.8024
+        }
+      ],
+      "fold_Ts": [
+        1.4,
+        1.55,
+        1.6,
+        1.35,
+        1.6,
+        1.45,
+        1.55,
+        1.55,
+        1.5,
+        1.6
+      ]
+    },
+    "E1+E2+E3+E5a": {
+      "runs": [
+        "E1_base_s2_tta",
+        "E2_s2_tta_drop",
+        "E3_s2_tta_drop_vb",
+        "E5a_coral"
+      ],
+      "merged_acc_raw": 0.7285,
+      "best_workpoint_raw": {
+        "tau": 0.9255,
+        "n": 195,
+        "coverage": 0.3809,
+        "acc": 0.9026
+      },
+      "best_workpoint_calibrated": {
+        "tau": 0.7869,
+        "n": 196,
+        "coverage": 0.3828,
+        "acc": 0.9031
+      },
+      "loto_tau_workpoint": {
+        "tau_policy": "per-fold LOTO",
+        "n": 201,
+        "coverage": 0.3926,
+        "acc": 0.8856,
+        "fold_taus": {
+          "T01": 0.9088,
+          "T02": 0.9271,
+          "T03": 0.9379,
+          "T04": 0.8814,
+          "T05": 0.9271,
+          "T06": 0.8599,
+          "T07": 0.9484,
+          "T08": 0.9282,
+          "T09": 0.9379,
+          "T10": 0.9484
+        }
+      },
+      "hierarchical": {
+        "tier1": {
+          "tau": 0.9255,
+          "n": 195,
+          "coverage": 0.3809,
+          "acc": 0.9026
+        },
+        "tier2_binary": {
+          "tau": 0.7576212881064405,
+          "n": 234,
+          "coverage": 0.457,
+          "acc": 0.9017
+        },
+        "combined_n": 429,
+        "combined_coverage": 0.8379,
+        "combined_acc": 0.9021
+      },
+      "hierarchical_loto": {
+        "policy": "per-fold LOTO 两层阈值",
+        "n": 425,
+        "coverage": 0.8301,
+        "acc": 0.9035,
+        "tier1_n": 201,
+        "tier2_n": 224
+      },
+      "seven_raw": [
+        {
+          "tau": 0.9774,
+          "n": 102,
+          "coverage": 0.1992,
+          "acc": 0.9412
+        },
+        {
+          "tau": 0.9573,
+          "n": 154,
+          "coverage": 0.3008,
+          "acc": 0.9221
+        },
+        {
+          "tau": 0.9204,
+          "n": 205,
+          "coverage": 0.4004,
+          "acc": 0.8878
+        },
+        {
+          "tau": 0.8753,
+          "n": 256,
+          "coverage": 0.5,
+          "acc": 0.875
+        },
+        {
+          "tau": 0.8051,
+          "n": 307,
+          "coverage": 0.5996,
+          "acc": 0.8469
+        },
+        {
+          "tau": 0.7245,
+          "n": 358,
+          "coverage": 0.6992,
+          "acc": 0.8184
+        },
+        {
+          "tau": 0.6344,
+          "n": 410,
+          "coverage": 0.8008,
+          "acc": 0.7854
+        }
+      ],
+      "seven_calibrated": [
+        {
+          "tau": 0.8789,
+          "n": 102,
+          "coverage": 0.1992,
+          "acc": 0.902
+        },
+        {
+          "tau": 0.8387,
+          "n": 154,
+          "coverage": 0.3008,
+          "acc": 0.9091
+        },
+        {
+          "tau": 0.7734,
+          "n": 205,
+          "coverage": 0.4004,
+          "acc": 0.8927
+        },
+        {
+          "tau": 0.7182,
+          "n": 256,
+          "coverage": 0.5,
+          "acc": 0.8633
+        },
+        {
+          "tau": 0.6465,
+          "n": 307,
+          "coverage": 0.5996,
+          "acc": 0.8436
+        },
+        {
+          "tau": 0.599,
+          "n": 358,
+          "coverage": 0.6992,
+          "acc": 0.8073
+        },
+        {
+          "tau": 0.5336,
+          "n": 410,
+          "coverage": 0.8008,
+          "acc": 0.778
+        }
+      ],
+      "fold_Ts": [
+        1.5,
+        1.75,
+        1.8,
+        1.55,
+        1.8,
+        1.6,
+        1.75,
+        1.7,
+        1.7,
+        1.8
+      ]
+    },
+    "ALL_improved": {
+      "runs": [
+        "E1_base_s2_tta",
+        "E2_s2_tta_drop",
+        "E3_s2_tta_drop_vb",
+        "E4_s2_tta_drop_vb_r320ep30",
+        "E5a_coral",
+        "E5c_focal"
+      ],
+      "merged_acc_raw": 0.7344,
+      "best_workpoint_raw": {
+        "tau": 0.9236,
+        "n": 188,
+        "coverage": 0.3672,
+        "acc": 0.9043
+      },
+      "best_workpoint_calibrated": {
+        "tau": 0.7989,
+        "n": 195,
+        "coverage": 0.3809,
+        "acc": 0.9026
+      },
+      "loto_tau_workpoint": {
+        "tau_policy": "per-fold LOTO",
+        "n": 197,
+        "coverage": 0.3848,
+        "acc": 0.8832,
+        "fold_taus": {
+          "T01": 0.9066,
+          "T02": 0.9257,
+          "T03": 0.9257,
+          "T04": 0.8734,
+          "T05": 0.9236,
+          "T06": 0.8675,
+          "T07": 0.9342,
+          "T08": 0.9248,
+          "T09": 0.9257,
+          "T10": 0.9292
+        }
+      },
+      "hierarchical": {
+        "tier1": {
+          "tau": 0.9236,
+          "n": 188,
+          "coverage": 0.3672,
+          "acc": 0.9043
+        },
+        "tier2_binary": {
+          "tau": 0.7438720935465108,
+          "n": 242,
+          "coverage": 0.4727,
+          "acc": 0.9008
+        },
+        "combined_n": 430,
+        "combined_coverage": 0.8398,
+        "combined_acc": 0.9023
+      },
+      "hierarchical_loto": {
+        "policy": "per-fold LOTO 两层阈值",
+        "n": 429,
+        "coverage": 0.8379,
+        "acc": 0.8998,
+        "tier1_n": 197,
+        "tier2_n": 232
+      },
+      "seven_raw": [
+        {
+          "tau": 0.9691,
+          "n": 102,
+          "coverage": 0.1992,
+          "acc": 0.951
+        },
+        {
+          "tau": 0.9477,
+          "n": 154,
+          "coverage": 0.3008,
+          "acc": 0.9221
+        },
+        {
+          "tau": 0.9104,
+          "n": 205,
+          "coverage": 0.4004,
+          "acc": 0.8976
+        },
+        {
+          "tau": 0.8693,
+          "n": 256,
+          "coverage": 0.5,
+          "acc": 0.875
+        },
+        {
+          "tau": 0.8023,
+          "n": 307,
+          "coverage": 0.5996,
+          "acc": 0.8502
+        },
+        {
+          "tau": 0.7202,
+          "n": 358,
+          "coverage": 0.6992,
+          "acc": 0.824
+        },
+        {
+          "tau": 0.6322,
+          "n": 410,
+          "coverage": 0.8008,
+          "acc": 0.7829
+        }
+      ],
+      "seven_calibrated": [
+        {
+          "tau": 0.8875,
+          "n": 102,
+          "coverage": 0.1992,
+          "acc": 0.9216
+        },
+        {
+          "tau": 0.8491,
+          "n": 154,
+          "coverage": 0.3008,
+          "acc": 0.9156
+        },
+        {
+          "tau": 0.7887,
+          "n": 205,
+          "coverage": 0.4004,
+          "acc": 0.8878
+        },
+        {
+          "tau": 0.7405,
+          "n": 256,
+          "coverage": 0.5,
+          "acc": 0.8594
+        },
+        {
+          "tau": 0.668,
+          "n": 307,
+          "coverage": 0.5996,
+          "acc": 0.8502
+        },
+        {
+          "tau": 0.6124,
+          "n": 358,
+          "coverage": 0.6992,
+          "acc": 0.8101
+        },
+        {
+          "tau": 0.5547,
+          "n": 410,
+          "coverage": 0.8008,
+          "acc": 0.7951
+        }
+      ],
+      "fold_Ts": [
+        1.4,
+        1.55,
+        1.6,
+        1.4,
+        1.65,
+        1.5,
+        1.6,
+        1.55,
+        1.55,
+        1.65
+      ]
+    }
+  },
+  "plain_probs": {
+    "E3b_rep": {
+      "runs": [
+        "E3b_probcollect"
+      ],
+      "merged_acc_raw": 0.7637,
+      "best_workpoint_raw": {
+        "tau": 0.9969,
+        "n": 127,
+        "coverage": 0.248,
+        "acc": 0.9055
+      },
+      "best_workpoint_calibrated": {
+        "tau": 0.9999,
+        "n": 1,
+        "coverage": 0.002,
+        "acc": 1.0
+      },
+      "loto_tau_workpoint": {
+        "tau_policy": "per-fold LOTO",
+        "n": 132,
+        "coverage": 0.2578,
+        "acc": 0.8333,
+        "fold_taus": {
+          "T01": 0.9969,
+          "T02": 0.9969,
+          "T03": 0.9989,
+          "T04": 0.9869,
+          "T05": 0.9989,
+          "T06": 0.9875,
+          "T07": 0.9988,
+          "T08": 0.9969,
+          "T09": 0.9968,
+          "T10": 0.9988
+        }
+      },
+      "hierarchical": {
+        "tier1": {
+          "tau": 0.9969,
+          "n": 127,
+          "coverage": 0.248,
+          "acc": 0.9055
+        },
+        "tier2_binary": {
+          "tau": 0.8846188461884619,
+          "n": 291,
+          "coverage": 0.5684,
+          "acc": 0.9003
+        },
+        "combined_n": 418,
+        "combined_coverage": 0.8164,
+        "combined_acc": 0.9019
+      },
+      "hierarchical_loto": {
+        "policy": "per-fold LOTO 两层阈值",
+        "n": 429,
+        "coverage": 0.8379,
+        "acc": 0.8881,
+        "tier1_n": 132,
+        "tier2_n": 297
+      },
+      "seven_raw": [
+        {
+          "tau": 0.9982,
+          "n": 102,
+          "coverage": 0.1992,
+          "acc": 0.8922
+        },
+        {
+          "tau": 0.9957,
+          "n": 154,
+          "coverage": 0.3008,
+          "acc": 0.8831
+        },
+        {
+          "tau": 0.9883,
+          "n": 205,
+          "coverage": 0.4004,
+          "acc": 0.8732
+        },
+        {
+          "tau": 0.9676,
+          "n": 256,
+          "coverage": 0.5,
+          "acc": 0.8398
+        },
+        {
+          "tau": 0.924,
+          "n": 307,
+          "coverage": 0.5996,
+          "acc": 0.8306
+        },
+        {
+          "tau": 0.8533,
+          "n": 358,
+          "coverage": 0.6992,
+          "acc": 0.8212
+        },
+        {
+          "tau": 0.7194,
+          "n": 410,
+          "coverage": 0.8008,
+          "acc": 0.7951
+        }
+      ],
+      "seven_calibrated": [
+        {
+          "tau": 0.8824,
+          "n": 102,
+          "coverage": 0.1992,
+          "acc": 0.8922
+        },
+        {
+          "tau": 0.8434,
+          "n": 154,
+          "coverage": 0.3008,
+          "acc": 0.8571
+        },
+        {
+          "tau": 0.785,
+          "n": 205,
+          "coverage": 0.4004,
+          "acc": 0.8585
+        },
+        {
+          "tau": 0.7286,
+          "n": 256,
+          "coverage": 0.5,
+          "acc": 0.8477
+        },
+        {
+          "tau": 0.6524,
+          "n": 307,
+          "coverage": 0.5996,
+          "acc": 0.8274
+        },
+        {
+          "tau": 0.5905,
+          "n": 358,
+          "coverage": 0.6992,
+          "acc": 0.8184
+        },
+        {
+          "tau": 0.5214,
+          "n": 410,
+          "coverage": 0.8008,
+          "acc": 0.7927
+        }
+      ],
+      "fold_Ts": [
+        2.55,
+        2.7,
+        2.75,
+        2.25,
+        2.75,
+        2.45,
+        2.8,
+        2.7,
+        2.65,
+        2.8
+      ]
+    },
+    "E5ab_rep": {
+      "runs": [
+        "E5ab_probcollect"
+      ],
+      "merged_acc_raw": 0.75,
+      "best_workpoint_raw": {
+        "tau": 0.9584,
+        "n": 232,
+        "coverage": 0.4531,
+        "acc": 0.9009
+      },
+      "best_workpoint_calibrated": {
+        "tau": 0.6494,
+        "n": 201,
+        "coverage": 0.3926,
+        "acc": 0.9005
+      },
+      "loto_tau_workpoint": {
+        "tau_policy": "per-fold LOTO",
+        "n": 225,
+        "coverage": 0.4395,
+        "acc": 0.8844,
+        "fold_taus": {
+          "T01": 0.9584,
+          "T02": 0.9708,
+          "T03": 0.9745,
+          "T04": 0.9312,
+          "T05": 0.9562,
+          "T06": 0.9468,
+          "T07": 0.9735,
+          "T08": 0.961,
+          "T09": 0.9584,
+          "T10": 0.9708
+        }
+      },
+      "hierarchical": {
+        "tier1": {
+          "tau": 0.9584,
+          "n": 232,
+          "coverage": 0.4531,
+          "acc": 0.9009
+        },
+        "tier2_binary": {
+          "tau": 0.8800988009880099,
+          "n": 181,
+          "coverage": 0.3535,
+          "acc": 0.9006
+        },
+        "combined_n": 413,
+        "combined_coverage": 0.8066,
+        "combined_acc": 0.9007
+      },
+      "hierarchical_loto": {
+        "policy": "per-fold LOTO 两层阈值",
+        "n": 415,
+        "coverage": 0.8105,
+        "acc": 0.8916,
+        "tier1_n": 225,
+        "tier2_n": 190
+      },
+      "seven_raw": [
+        {
+          "tau": 0.9964,
+          "n": 102,
+          "coverage": 0.1992,
+          "acc": 0.9706
+        },
+        {
+          "tau": 0.9894,
+          "n": 154,
+          "coverage": 0.3008,
+          "acc": 0.9416
+        },
+        {
+          "tau": 0.9719,
+          "n": 205,
+          "coverage": 0.4004,
+          "acc": 0.9073
+        },
+        {
+          "tau": 0.9429,
+          "n": 256,
+          "coverage": 0.5,
+          "acc": 0.8867
+        },
+        {
+          "tau": 0.8942,
+          "n": 307,
+          "coverage": 0.5996,
+          "acc": 0.8632
+        },
+        {
+          "tau": 0.8187,
+          "n": 358,
+          "coverage": 0.6992,
+          "acc": 0.8296
+        },
+        {
+          "tau": 0.7142,
+          "n": 410,
+          "coverage": 0.8008,
+          "acc": 0.8024
+        }
+      ],
+      "seven_calibrated": [
+        {
+          "tau": 0.8039,
+          "n": 102,
+          "coverage": 0.1992,
+          "acc": 0.9902
+        },
+        {
+          "tau": 0.699,
+          "n": 154,
+          "coverage": 0.3008,
+          "acc": 0.9221
+        },
+        {
+          "tau": 0.6416,
+          "n": 205,
+          "coverage": 0.4004,
+          "acc": 0.8976
+        },
+        {
+          "tau": 0.5934,
+          "n": 256,
+          "coverage": 0.5,
+          "acc": 0.8711
+        },
+        {
+          "tau": 0.5508,
+          "n": 307,
+          "coverage": 0.5996,
+          "acc": 0.8436
+        },
+        {
+          "tau": 0.5186,
+          "n": 358,
+          "coverage": 0.6992,
+          "acc": 0.8184
+        },
+        {
+          "tau": 0.4746,
+          "n": 410,
+          "coverage": 0.8008,
+          "acc": 0.7976
+        }
+      ],
+      "fold_Ts": [
+        2.4,
+        3.85,
+        3.95,
+        3.4,
+        3.85,
+        3.55,
+        3.9,
+        3.45,
+        3.7,
+        4.0
+      ]
+    },
+    "E3b+E5ab": {
+      "runs": [
+        "E3b_probcollect",
+        "E5ab_probcollect"
+      ],
+      "merged_acc_raw": 0.7598,
+      "best_workpoint_raw": {
+        "tau": 0.9536,
+        "n": 220,
+        "coverage": 0.4297,
+        "acc": 0.9
+      },
+      "best_workpoint_calibrated": {
+        "tau": 0.7726,
+        "n": 212,
+        "coverage": 0.4141,
+        "acc": 0.9009
+      },
+      "loto_tau_workpoint": {
+        "tau_policy": "per-fold LOTO",
+        "n": 211,
+        "coverage": 0.4121,
+        "acc": 0.8863,
+        "fold_taus": {
+          "T01": 0.9705,
+          "T02": 0.9719,
+          "T03": 0.9716,
+          "T04": 0.8771,
+          "T05": 0.9705,
+          "T06": 0.9378,
+          "T07": 0.9723,
+          "T08": 0.9719,
+          "T09": 0.9705,
+          "T10": 0.9719
+        }
+      },
+      "hierarchical": {
+        "tier1": {
+          "tau": 0.9536,
+          "n": 220,
+          "coverage": 0.4297,
+          "acc": 0.9
+        },
+        "tier2_binary": {
+          "tau": 0.8651599999999999,
+          "n": 180,
+          "coverage": 0.3516,
+          "acc": 0.9
+        },
+        "combined_n": 400,
+        "combined_coverage": 0.7812,
+        "combined_acc": 0.9
+      },
+      "hierarchical_loto": {
+        "policy": "per-fold LOTO 两层阈值",
+        "n": 423,
+        "coverage": 0.8262,
+        "acc": 0.8747,
+        "tier1_n": 211,
+        "tier2_n": 212
+      },
+      "seven_raw": [
+        {
+          "tau": 0.9963,
+          "n": 102,
+          "coverage": 0.1992,
+          "acc": 0.951
+        },
+        {
+          "tau": 0.9862,
+          "n": 154,
+          "coverage": 0.3008,
+          "acc": 0.9221
+        },
+        {
+          "tau": 0.9678,
+          "n": 205,
+          "coverage": 0.4004,
+          "acc": 0.8976
+        },
+        {
+          "tau": 0.9265,
+          "n": 256,
+          "coverage": 0.5,
+          "acc": 0.8828
+        },
+        {
+          "tau": 0.8684,
+          "n": 307,
+          "coverage": 0.5996,
+          "acc": 0.8664
+        },
+        {
+          "tau": 0.7892,
+          "n": 358,
+          "coverage": 0.6992,
+          "acc": 0.838
+        },
+        {
+          "tau": 0.6893,
+          "n": 410,
+          "coverage": 0.8008,
+          "acc": 0.8171
+        }
+      ],
+      "seven_calibrated": [
+        {
+          "tau": 0.914,
+          "n": 102,
+          "coverage": 0.1992,
+          "acc": 0.9314
+        },
+        {
+          "tau": 0.8521,
+          "n": 154,
+          "coverage": 0.3008,
+          "acc": 0.9286
+        },
+        {
+          "tau": 0.7905,
+          "n": 205,
+          "coverage": 0.4004,
+          "acc": 0.9073
+        },
+        {
+          "tau": 0.7302,
+          "n": 256,
+          "coverage": 0.5,
+          "acc": 0.875
+        },
+        {
+          "tau": 0.6547,
+          "n": 307,
+          "coverage": 0.5996,
+          "acc": 0.8632
+        },
+        {
+          "tau": 0.5893,
+          "n": 358,
+          "coverage": 0.6992,
+          "acc": 0.8352
+        },
+        {
+          "tau": 0.5368,
+          "n": 410,
+          "coverage": 0.8008,
+          "acc": 0.822
+        }
+      ],
+      "fold_Ts": [
+        2.0,
+        2.2,
+        2.2,
+        1.85,
+        2.2,
+        2.05,
+        2.2,
+        2.1,
+        2.1,
+        2.2
+      ]
+    }
+  }
+}

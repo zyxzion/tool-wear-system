@@ -1,0 +1,15 @@
+{
+  "arch": "resnet18",
+  "size": [
+    224,
+    224
+  ],
+  "roi": "none",
+  "tta": false,
+  "ensemble": [
+    "resnet18_wear.pt",
+    "resnet18_wear_s2.pt"
+  ],
+  "recipe": "E3_s2_drop_vb_plain",
+  "holdout_tool": "T10"
+}

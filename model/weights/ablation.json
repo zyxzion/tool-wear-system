@@ -1,0 +1,498 @@
+{
+  "baseline": {
+    "resnet18": {
+      "mean_acc": 0.7201,
+      "folds": 5,
+      "fold_accs": [
+        0.625,
+        0.6154,
+        0.9167,
+        0.7321,
+        0.7115
+      ],
+      "precision_macro": 0.7182,
+      "recall_macro": 0.7141,
+      "f1_macro": 0.7097,
+      "confusion_matrix": [
+        [
+          75,
+          14,
+          2
+        ],
+        [
+          6,
+          37,
+          34
+        ],
+        [
+          0,
+          13,
+          67
+        ]
+      ]
+    },
+    "tinycnn": {
+      "mean_acc": 0.3545,
+      "folds": 5,
+      "fold_accs": [
+        0.35,
+        0.3077,
+        0.2083,
+        0.4643,
+        0.4423
+      ],
+      "precision_macro": 0.404,
+      "recall_macro": 0.3385,
+      "f1_macro": 0.2651,
+      "confusion_matrix": [
+        [
+          70,
+          21,
+          0
+        ],
+        [
+          58,
+          18,
+          1
+        ],
+        [
+          67,
+          12,
+          1
+        ]
+      ]
+    },
+    "_config": {
+      "roi": "none",
+      "size": [
+        224,
+        224
+      ],
+      "aug": "base",
+      "class_weight": false,
+      "tta": false,
+      "epochs": 10
+    }
+  },
+  "roi": {
+    "resnet18": {
+      "mean_acc": 0.7008,
+      "folds": 5,
+      "fold_accs": [
+        0.525,
+        0.7115,
+        0.8333,
+        0.8571,
+        0.5769
+      ],
+      "precision_macro": 0.725,
+      "recall_macro": 0.7084,
+      "f1_macro": 0.7042,
+      "confusion_matrix": [
+        [
+          63,
+          21,
+          7
+        ],
+        [
+          4,
+          42,
+          31
+        ],
+        [
+          0,
+          9,
+          71
+        ]
+      ]
+    },
+    "tinycnn": {
+      "mean_acc": 0.4066,
+      "folds": 5,
+      "fold_accs": [
+        0.55,
+        0.3077,
+        0.2083,
+        0.4286,
+        0.5385
+      ],
+      "precision_macro": 0.4099,
+      "recall_macro": 0.3883,
+      "f1_macro": 0.3672,
+      "confusion_matrix": [
+        [
+          63,
+          25,
+          3
+        ],
+        [
+          41,
+          21,
+          15
+        ],
+        [
+          50,
+          14,
+          16
+        ]
+      ]
+    },
+    "_config": {
+      "roi": "band",
+      "size": [
+        224,
+        224
+      ],
+      "aug": "base",
+      "class_weight": false,
+      "tta": false,
+      "epochs": 10
+    }
+  },
+  "cw": {
+    "resnet18": {
+      "mean_acc": 0.7595,
+      "folds": 5,
+      "fold_accs": [
+        0.65,
+        0.7115,
+        0.9167,
+        0.75,
+        0.7692
+      ],
+      "precision_macro": 0.7571,
+      "recall_macro": 0.7542,
+      "f1_macro": 0.7489,
+      "confusion_matrix": [
+        [
+          79,
+          11,
+          1
+        ],
+        [
+          6,
+          40,
+          31
+        ],
+        [
+          0,
+          10,
+          70
+        ]
+      ]
+    },
+    "tinycnn": {
+      "mean_acc": 0.3545,
+      "folds": 5,
+      "fold_accs": [
+        0.35,
+        0.3077,
+        0.2083,
+        0.4643,
+        0.4423
+      ],
+      "precision_macro": 0.404,
+      "recall_macro": 0.3385,
+      "f1_macro": 0.2651,
+      "confusion_matrix": [
+        [
+          70,
+          21,
+          0
+        ],
+        [
+          58,
+          18,
+          1
+        ],
+        [
+          67,
+          12,
+          1
+        ]
+      ]
+    },
+    "_config": {
+      "roi": "none",
+      "size": [
+        224,
+        224
+      ],
+      "aug": "base",
+      "class_weight": true,
+      "tta": false,
+      "epochs": 10
+    }
+  },
+  "strong": {
+    "resnet18": {
+      "mean_acc": 0.7017,
+      "folds": 5,
+      "fold_accs": [
+        0.6,
+        0.5962,
+        0.7917,
+        0.7321,
+        0.7885
+      ],
+      "precision_macro": 0.7134,
+      "recall_macro": 0.7009,
+      "f1_macro": 0.7039,
+      "confusion_matrix": [
+        [
+          71,
+          15,
+          5
+        ],
+        [
+          5,
+          46,
+          26
+        ],
+        [
+          0,
+          22,
+          58
+        ]
+      ]
+    },
+    "tinycnn": {
+      "mean_acc": 0.3688,
+      "folds": 5,
+      "fold_accs": [
+        0.35,
+        0.3077,
+        0.2083,
+        0.5357,
+        0.4423
+      ],
+      "precision_macro": 0.5148,
+      "recall_macro": 0.3418,
+      "f1_macro": 0.199,
+      "confusion_matrix": [
+        [
+          91,
+          0,
+          0
+        ],
+        [
+          76,
+          1,
+          0
+        ],
+        [
+          74,
+          5,
+          1
+        ]
+      ]
+    },
+    "_config": {
+      "roi": "none",
+      "size": [
+        224,
+        224
+      ],
+      "aug": "strong",
+      "class_weight": false,
+      "tta": false,
+      "epochs": 10
+    }
+  },
+  "cw_tta": {
+    "resnet18": {
+      "mean_acc": 0.7293,
+      "folds": 5,
+      "fold_accs": [
+        0.6,
+        0.6538,
+        0.875,
+        0.7679,
+        0.75
+      ],
+      "precision_macro": 0.7322,
+      "recall_macro": 0.7282,
+      "f1_macro": 0.7255,
+      "confusion_matrix": [
+        [
+          73,
+          17,
+          1
+        ],
+        [
+          6,
+          41,
+          30
+        ],
+        [
+          0,
+          12,
+          68
+        ]
+      ]
+    },
+    "tinycnn": {
+      "mean_acc": 0.3545,
+      "folds": 5,
+      "fold_accs": [
+        0.35,
+        0.3077,
+        0.2083,
+        0.4643,
+        0.4423
+      ],
+      "precision_macro": 0.404,
+      "recall_macro": 0.3385,
+      "f1_macro": 0.2651,
+      "confusion_matrix": [
+        [
+          70,
+          21,
+          0
+        ],
+        [
+          58,
+          18,
+          1
+        ],
+        [
+          67,
+          12,
+          1
+        ]
+      ]
+    },
+    "_config": {
+      "roi": "none",
+      "size": [
+        224,
+        224
+      ],
+      "aug": "base",
+      "class_weight": true,
+      "tta": true,
+      "epochs": 10
+    }
+  },
+  "best": {
+    "resnet18": {
+      "mean_acc": 0.7168,
+      "folds": 10,
+      "fold_accs": [
+        0.525,
+        0.6071,
+        0.7885,
+        0.675,
+        0.875,
+        0.6333,
+        0.625,
+        0.8462,
+        0.8077,
+        0.7857
+      ],
+      "precision_macro": 0.7059,
+      "recall_macro": 0.7086,
+      "f1_macro": 0.7057,
+      "confusion_matrix": [
+        [
+          168,
+          18,
+          11
+        ],
+        [
+          33,
+          86,
+          41
+        ],
+        [
+          7,
+          34,
+          114
+        ]
+      ]
+    },
+    "tinycnn": {
+      "mean_acc": 0.4075,
+      "folds": 10,
+      "fold_accs": [
+        0.5,
+        0.2143,
+        0.3846,
+        0.4,
+        0.2083,
+        0.3,
+        0.5893,
+        0.6731,
+        0.5192,
+        0.2857
+      ],
+      "precision_macro": 0.3643,
+      "recall_macro": 0.3793,
+      "f1_macro": 0.3598,
+      "confusion_matrix": [
+        [
+          139,
+          13,
+          45
+        ],
+        [
+          74,
+          31,
+          55
+        ],
+        [
+          67,
+          51,
+          37
+        ]
+      ]
+    },
+    "svm_hog": {
+      "mean_acc": 0.65,
+      "folds": 10,
+      "fold_accs": [
+        0.475,
+        0.625,
+        0.5577,
+        0.575,
+        0.75,
+        0.5667,
+        0.7321,
+        0.7692,
+        0.7885,
+        0.6607
+      ],
+      "precision_macro": 0.6463,
+      "recall_macro": 0.6441,
+      "f1_macro": 0.6449,
+      "confusion_matrix": [
+        [
+          153,
+          24,
+          20
+        ],
+        [
+          23,
+          92,
+          45
+        ],
+        [
+          12,
+          53,
+          90
+        ]
+      ]
+    },
+    "_config": {
+      "roi": "none",
+      "size": [
+        224,
+        224
+      ],
+      "aug": "base",
+      "class_weight": true,
+      "tta": false,
+      "epochs": 12
+    }
+  }
+}

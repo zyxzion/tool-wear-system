@@ -1,0 +1,20 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+pydantic
+pillow
+python-multipart
+numpy
+pandas
+scikit-learn
+scikit-image
+torch
+torchvision
+
+# 数据库驱动：启动系统.bat / README 使用 mysql+pymysql://...，SQLAlchemy 需要该驱动
+pymysql
+
+# 测试与交付脚本：进程内/并发压测、docx 读写、图表生成
+httpx
+python-docx
+matplotlib

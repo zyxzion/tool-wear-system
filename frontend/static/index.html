@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CNC 车间刀具寿命预测与管理系统</title>
+<link rel="icon" href="data:,">
+<script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+<script src="https://unpkg.com/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root {
+    --bg: #f4f6fa;
+    --surface: #ffffff;
+    --surface-sub: #f8fafc;
+    --side-bg: #0f172a;
+    --side-hover: #1e293b;
+    --side-text: #cbd5e1;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text: #0f172a;
+    --text-sec: #475569;
+    --text-muted: #64748b;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --ok: #16a34a;
+    --ok-soft: #f0fdf4;
+    --ok-border: #bbf7d0;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+    --warn-border: #fde68a;
+    --crit: #dc2626;
+    --crit-soft: #fef2f2;
+    --crit-border: #fecaca;
+    --vlm: #4f46e5;
+    --vlm-soft: #eef2ff;
+    --vlm-border: #c7d2fe;
+    --neutral: #64748b;
+    --neutral-soft: #f1f5f9;
+    --neutral-border: #cbd5e1;
+    --radius: 10px;
+    --radius-sm: 7px;
+    --shadow: 0 1px 3px rgba(15,23,42,.05), 0 1px 2px rgba(15,23,42,.03);
+    --shadow-lg: 0 10px 30px rgba(15,23,42,.08);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { height:100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .num-tabular { font-variant-numeric: tabular-nums; }
+
+  /* 表单控件 */
+  input, select {
+    width: 100%;
+    padding: 8px 11px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    font-size: 13.5px;
+    color: var(--text);
+    background: #fff;
+    transition: border-color .15s, box-shadow .15s;
+    outline: none;
+  }
+  input:focus, select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+  }
+  label.field { display:flex; flex-direction:column; gap:5px; font-size:12px; font-weight:500; color:var(--text-sec); }
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 15px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: var(--primary);
+    color: #fff;
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: background .15s, border-color .15s, opacity .15s, transform .08s;
+    white-space: nowrap;
+  }
+  button:hover:not(:disabled) { background: var(--primary-hover); }
+  button:active:not(:disabled) { transform: translateY(1px); }
+  button.ghost {
+    background: #fff;
+    color: var(--text-sec);
+    border-color: var(--border-strong);
+  }
+  button.ghost:hover:not(:disabled) { background: var(--surface-sub); color: var(--text); border-color: #94a3b8; }
+  button.danger {
+    background: var(--crit-soft);
+    color: var(--crit);
+    border-color: var(--crit-border);
+  }
+  button.danger:hover:not(:disabled) { background: #fee2e2; }
+  button.sm { padding: 5px 10px; font-size: 12.5px; }
+  button:disabled { opacity: .52; cursor: not-allowed; }
+
+  .spinner {
+    width: 14px; height: 14px;
+    border: 2px solid rgba(255,255,255,.35);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin .75s linear infinite;
+  }
+  .spinner.dark { border-color: rgba(15,23,42,.15); border-top-color: var(--primary); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* 登录页 */
+  .login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(37,99,235,.08), transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(79,70,229,.07), transparent 40%),
+      linear-gradient(rgba(148,163,184,.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148,163,184,.08) 1px, transparent 1px),
+      var(--bg);
+    background-size: auto, auto, 28px 28px, 28px 28px, auto;
+  }
+  .login-card {
+    width: 100%;
+    max-width: 400px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 34px 30px 28px;
+    box-shadow: var(--shadow-lg);
+  }
+  .login-brand { display:flex; flex-direction:column; align-items:center; text-align:center; margin-bottom:24px; }
+  .brand-badge {
+    width: 46px; height: 46px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #1e40af, #2563eb 60%, #4f46e5);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(37,99,235,.25);
+    margin-bottom: 12px;
+  }
+  .login-brand h1 { font-size: 19px; font-weight: 700; color: var(--text); letter-spacing: -.01em; }
+  .login-brand p { font-size: 12.5px; color: var(--text-muted); margin-top: 4px; }
+  .login-form { display:flex; flex-direction:column; gap:14px; }
+  .login-actions { display:flex; gap:10px; margin-top:4px; }
+  .msg-err {
+    margin-top: 10px; padding: 8px 11px;
+    border-radius: var(--radius-sm);
+    background: var(--crit-soft); border: 1px solid var(--crit-border);
+    color: var(--crit); font-size: 12.5px;
+  }
+  .msg-ok {
+    margin-top: 10px; padding: 8px 11px;
+    border-radius: var(--radius-sm);
+    background: var(--ok-soft); border: 1px solid var(--ok-border);
+    color: var(--ok); font-size: 12.5px;
+  }
+  .login-foot {
+    margin-top: 18px; padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 12px; color: var(--text-muted); text-align: center;
+  }
+
+  /* 主布局 */
+  .layout { display:flex; min-height:100vh; }
+  .side {
+    width: 228px;
+    background: var(--side-bg);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    z-index: 20;
+  }
+  .side-brand {
+    display: flex; align-items: center; gap: 10px;
+    padding: 18px 16px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  .side-logo {
+    width: 34px; height: 34px; border-radius: 9px;
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .side-title { font-size: 14.5px; font-weight: 700; line-height: 1.2; color: #f8fafc; }
+  .side-sub { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+  .side-nav { flex: 1; padding: 12px 10px; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; }
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: var(--side-text);
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: background .15s, color .15s;
+    text-decoration: none;
+    user-select: none;
+  }
+  .nav-item:hover { background: var(--side-hover); color: #fff; }
+  .nav-item.active { background: var(--primary); color: #fff; box-shadow: 0 2px 8px rgba(37,99,235,.35); }
+  .nav-item svg { width: 17px; height: 17px; flex-shrink: 0; opacity: .9; }
+  .nav-pill {
+    margin-left: auto;
+    min-width: 20px; height: 19px; padding: 0 6px;
+    border-radius: 999px;
+    background: var(--crit); color: #fff;
+    font-size: 11px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .side-user {
+    padding: 12px 14px;
+    border-top: 1px solid rgba(255,255,255,.08);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: rgba(15,23,42,.5);
+  }
+  .user-meta { min-width: 0; }
+  .user-name { font-size: 13px; font-weight: 600; color: #f1f5f9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .role-pill {
+    display: inline-block; margin-top: 2px;
+    padding: 1px 7px; border-radius: 999px;
+    font-size: 10.5px; font-weight: 600;
+    background: rgba(59,130,246,.22); color: #93c5fd;
+  }
+  .btn-logout {
+    padding: 6px 9px; font-size: 12px;
+    background: rgba(255,255,255,.08); color: #e2e8f0;
+    border: 1px solid rgba(255,255,255,.1);
+  }
+  .btn-logout:hover:not(:disabled) { background: rgba(220,38,38,.85); border-color: transparent; color: #fff; }
+
+  /* 右侧主区 */
+  .main-wrap { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .topbar {
+    background: rgba(255,255,255,.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    position: sticky; top: 0; z-index: 15;
+  }
+  .topbar h2 { font-size: 17px; font-weight: 700; color: var(--text); }
+  .topbar .sub { font-size: 12.5px; color: var(--text-muted); margin-top: 1px; }
+  .topbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .alert-chip {
+    background: var(--crit-soft); color: var(--crit);
+    border: 1px solid var(--crit-border);
+    font-size: 12.5px; font-weight: 600; padding: 6px 11px;
+  }
+  .alert-chip:hover:not(:disabled) { background: #fee2e2; }
+  .main { padding: 20px 24px 32px; max-width: 1440px; width: 100%; margin: 0 auto; }
+
+  /* Toast & 错误条 */
+  .toast-box { position: fixed; top: 18px; right: 20px; z-index: 100; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+  .toast {
+    pointer-events: auto;
+    padding: 10px 15px; border-radius: 9px;
+    background: #0f172a; color: #fff;
+    font-size: 13px; font-weight: 500;
+    box-shadow: 0 8px 24px rgba(15,23,42,.22);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .toast.ok { background: #15803d; }
+  .toast.info { background: #1e40af; }
+  .op-err {
+    margin-bottom: 14px; padding: 10px 14px;
+    background: var(--crit-soft); border: 1px solid var(--crit-border);
+    border-radius: var(--radius-sm); color: var(--crit);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    font-size: 13px;
+  }
+  .op-err button { background: transparent; color: var(--crit); border: none; padding: 2px 6px; font-size: 16px; }
+
+  /* 卡片与栅格 */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .card h3 { font-size: 15px; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 8px; }
+  .card-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  /* KPI */
+  .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+  }
+  .stat.ok { border-top-color: var(--ok); }
+  .stat.vlm { border-top-color: var(--vlm); }
+  .stat.crit { border-top-color: var(--crit); }
+  .stat .lbl { font-size: 12.5px; color: var(--text-muted); font-weight: 500; }
+  .stat .num { font-size: 28px; font-weight: 700; color: var(--text); line-height: 1.25; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .stat.crit .num { color: var(--crit); }
+  .stat .meta { font-size: 11.5px; color: var(--text-muted); margin-top: 4px; }
+  .stat-icon {
+    width: 38px; height: 38px; border-radius: 9px;
+    background: var(--primary-soft); color: var(--primary);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .stat.ok .stat-icon { background: var(--ok-soft); color: var(--ok); }
+  .stat.vlm .stat-icon { background: var(--vlm-soft); color: var(--vlm); }
+  .stat.crit .stat-icon { background: var(--crit-soft); color: var(--crit); }
+
+  /* 图表 */
+  .chart { width: 100%; height: 290px; }
+  .chart-tall { width: 100%; height: 310px; }
+  .inline-summary {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    padding: 6px 12px; border-radius: var(--radius-sm);
+    background: var(--surface-sub); border: 1px solid var(--border);
+    font-size: 12.5px; color: var(--text-sec);
+  }
+  .inline-summary strong { color: var(--text); font-variant-numeric: tabular-nums; }
+
+  /* 工具栏 & 筛选胶囊 */
+  .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .toolbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .search-input { width: 220px; }
+  .filter-select { width: 210px; }
+  .pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pill {
+    padding: 5px 11px; border-radius: 999px;
+    background: var(--surface-sub); color: var(--text-sec);
+    border: 1px solid var(--border);
+    font-size: 12.5px; font-weight: 500; cursor: pointer;
+    transition: all .15s;
+  }
+  .pill:hover { border-color: var(--border-strong); color: var(--text); }
+  .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .pill .cnt { opacity: .78; margin-left: 3px; font-variant-numeric: tabular-nums; }
+
+  /* 表单面板 */
+  .form-panel {
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    margin-bottom: 16px;
+  }
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; align-items: end; }
+
+  /* 表格 */
+  .table-wrap { width: 100%; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+  th { background: var(--surface-sub); color: var(--text-sec); font-weight: 600; font-size: 12.5px; white-space: nowrap; }
+  tbody tr:hover { background: #f8fafc; }
+  tbody tr:last-child td { border-bottom: none; }
+  .empty-row { text-align: center; color: var(--text-muted); padding: 28px 16px; font-size: 13px; }
+  .mono-code { font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+  .vb-crit { color: var(--crit); font-weight: 700; }
+  .muted { color: var(--text-muted); font-size: 12px; }
+  .ops-cell { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .status-select { width: auto; min-width: 88px; padding: 4px 8px; font-size: 12.5px; }
+
+  /* 语义标签 */
+  .tag {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 2px 9px; border-radius: 999px;
+    font-size: 12px; font-weight: 600;
+    border: 1px solid transparent; white-space: nowrap;
+  }
+  .tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .85; }
+  .tag.ok { background: var(--ok-soft); color: var(--ok); border-color: var(--ok-border); }
+  .tag.warn { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-border); }
+  .tag.crit { background: var(--crit-soft); color: var(--crit); border-color: var(--crit-border); }
+  .tag.vlm { background: var(--vlm-soft); color: var(--vlm); border-color: var(--vlm-border); }
+  .tag.neutral { background: var(--neutral-soft); color: var(--neutral); border-color: var(--neutral-border); }
+  .tag.no-dot::before { display: none; }
+
+  /* 进度条 */
+  .progress-cell { display: flex; align-items: center; gap: 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .progress { background: #e2e8f0; border-radius: 999px; height: 8px; width: 92px; overflow: hidden; flex-shrink: 0; }
+  .progress > i { display: block; height: 100%; border-radius: 999px; background: var(--ok); transition: width .25s ease; }
+  .progress > i.low { background: var(--warn); }
+  .progress > i.out { background: var(--crit); }
+
+  /* ===== 图像识别 Hero 页 ===== */
+  .stepper {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    margin-bottom: 16px;
+  }
+  .step-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 11px 14px;
+    background: var(--surface-sub);
+    display: flex; align-items: flex-start; gap: 10px;
+    transition: all .2s;
+  }
+  .step-idx {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: #e2e8f0; color: var(--text-sec);
+    font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .step-title { font-size: 13px; font-weight: 700; color: var(--text-sec); }
+  .step-desc { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+  .step-card.passed { background: var(--ok-soft); border-color: var(--ok-border); }
+  .step-card.passed .step-idx { background: var(--ok); color: #fff; }
+  .step-card.passed .step-title { color: #166534; }
+  .step-card.active { background: var(--primary-soft); border-color: #93c5fd; box-shadow: 0 0 0 2px rgba(37,99,235,.08); }
+  .step-card.active .step-idx { background: var(--primary); color: #fff; }
+  .step-card.active .step-title { color: #1e40af; }
+  .step-card.vlm-active { background: var(--vlm-soft); border-color: var(--vlm-border); box-shadow: 0 0 0 2px rgba(79,70,229,.08); }
+  .step-card.vlm-active .step-idx { background: var(--vlm); color: #fff; }
+  .step-card.vlm-active .step-title { color: #3730a3; }
+  .step-card.degraded { background: var(--warn-soft); border-color: var(--warn-border); }
+  .step-card.degraded .step-idx { background: var(--warn); color: #fff; }
+  .step-card.degraded .step-title { color: #92400e; }
+  .step-card.rejected { background: var(--neutral-soft); border-color: var(--neutral-border); }
+  .step-card.rejected .step-idx { background: var(--neutral); color: #fff; }
+  .step-card.rejected .step-title { color: #334155; }
+  .step-card.skipped { opacity: .62; border-style: dashed; }
+
+  .predict-grid { display: grid; grid-template-columns: 420px 1fr; gap: 18px; align-items: start; }
+  .upload-col { display: flex; flex-direction: column; gap: 14px; }
+
+  .dropzone {
+    position: relative;
+    border: 1.5px dashed var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--surface-sub);
+    padding: 18px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  .dropzone:hover, .dropzone.drag { border-color: var(--primary); background: var(--primary-soft); }
+  .dropzone.compact { padding: 12px 14px; }
+  .dropzone input[type="file"] { display: none; }
+  .dz-icon { color: var(--text-muted); margin-bottom: 6px; }
+  .dz-title { font-size: 13px; font-weight: 600; color: var(--text); }
+  .dz-hint { font-size: 11.5px; color: var(--text-muted); margin-top: 3px; }
+  .dz-preview {
+    display: flex; align-items: center; gap: 12px; text-align: left;
+  }
+  .dz-thumb {
+    width: 92px; height: 68px; object-fit: cover;
+    border-radius: 6px; border: 1px solid var(--border);
+    background: #fff; flex-shrink: 0;
+  }
+  .dz-thumb.sm { width: 64px; height: 48px; }
+  .dz-fileinfo { flex: 1; min-width: 0; }
+  .dz-fname { font-size: 13px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dz-fsize { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+  .diag-idle {
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--surface-sub);
+    padding: 36px 24px;
+    text-align: center;
+  }
+  .diag-idle h4 { font-size: 15px; color: var(--text); margin: 10px 0 6px; }
+  .diag-idle p { font-size: 12.5px; color: var(--text-muted); max-width: 440px; margin: 0 auto; line-height: 1.7; }
+  .route-tips {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+    margin-top: 16px;
+  }
+
+  .diag-box { display: flex; flex-direction: column; gap: 14px; }
+  .verdict-head {
+    padding: 16px 18px;
+    border-radius: var(--radius);
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .verdict-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .verdict-level { font-size: 20px; font-weight: 800; padding: 4px 14px; border-radius: 8px; border: 1px solid transparent; }
+  .verdict-level.ok { background: var(--ok-soft); color: var(--ok); border-color: var(--ok-border); }
+  .verdict-level.warn { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-border); }
+  .verdict-level.crit { background: var(--crit-soft); color: var(--crit); border-color: var(--crit-border); }
+  .verdict-level.neutral { background: var(--neutral-soft); color: var(--neutral); border-color: var(--neutral-border); }
+  .verdict-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+  .meter-card { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; background: #fff; }
+  .meter-head { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; margin-bottom: 8px; }
+  .meter-head strong { font-variant-numeric: tabular-nums; }
+  .conf-track {
+    position: relative; height: 12px; border-radius: 999px;
+    background: #e2e8f0; overflow: visible;
+  }
+  .conf-fill { height: 100%; border-radius: 999px; transition: width .35s ease; }
+  .conf-tick {
+    position: absolute; top: -4px; bottom: -4px; width: 2px;
+    background: #0f172a; border-radius: 2px;
+  }
+  .conf-tick-label {
+    position: absolute; top: -18px; transform: translateX(-50%);
+    font-size: 10px; font-weight: 700; color: var(--text-sec); white-space: nowrap;
+  }
+
+  .bar-list { display: flex; flex-direction: column; gap: 7px; }
+  .bar-row { display: grid; grid-template-columns: 94px 1fr 56px; align-items: center; gap: 10px; font-size: 12.5px; }
+  .bar-row.is-active .bar-lbl { color: var(--primary); font-weight: 700; }
+  .bar-lbl { color: var(--text-sec); white-space: nowrap; }
+  .bar-track { height: 9px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; transition: width .3s ease; }
+  .bar-val { text-align: right; font-variant-numeric: tabular-nums; color: var(--text); font-weight: 600; font-size: 12px; }
+
+  .callout {
+    border-radius: var(--radius-sm);
+    padding: 10px 13px;
+    font-size: 13px;
+    line-height: 1.55;
+    border-left: 3.5px solid var(--neutral);
+    background: var(--neutral-soft);
+    color: var(--text-sec);
+  }
+  .callout strong { display: block; font-size: 12px; margin-bottom: 2px; }
+  .callout.vlm { background: var(--vlm-soft); border-left-color: var(--vlm); color: #312e81; }
+  .callout.warn { background: var(--warn-soft); border-left-color: var(--warn); color: #78350f; }
+  .callout.info { background: var(--surface-sub); border-left-color: #64748b; color: var(--text-sec); }
+
+  /* 历史记录缩略图 */
+  .hist-thumb { width: 42px; height: 32px; object-fit: cover; border-radius: 5px; border: 1px solid var(--border); display: block; }
+
+  /* 机器学习迷你条 */
+  .mini-bar-wrap { display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
+  .mini-bar { width: 88px; height: 7px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+  .mini-bar > i { display: block; height: 100%; border-radius: 999px; background: var(--primary); }
+  .mini-bar > i.ok { background: var(--ok); }
+  .mini-bar > i.warn { background: var(--warn); }
+
+  /* 响应式 */
+  @media (max-width: 1120px) {
+    .stat-row { grid-template-columns: repeat(2, 1fr); }
+    .predict-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 960px) {
+    .grid2 { grid-template-columns: 1fr; }
+    .stepper { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    .layout { flex-direction: column; }
+    .side { width: 100%; height: auto; position: static; }
+    .side-nav { flex-direction: row; flex-wrap: wrap; padding: 8px 10px; }
+    .nav-item { padding: 7px 10px; font-size: 12.5px; }
+    .side-user { padding: 10px 14px; }
+    .topbar { padding: 12px 14px; }
+    .main { padding: 14px; }
+    .stat-row { grid-template-columns: 1fr 1fr; }
+    .search-input, .filter-select { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <!-- Toast 通知 -->
+  <div class="toast-box" v-if="toasts.length">
+    <div v-for="t in toasts" :key="t.id" class="toast" :class="t.type">{{ t.text }}</div>
+  </div>
+
+  <!-- 登录 / 注册页 -->
+  <div class="login-page" v-if="!token">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-badge">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"></path>
+          </svg>
+        </div>
+        <h1>CNC 车间刀具寿命预测与管理系统</h1>
+        <p>三层自动降级视觉识别 · 泰勒机理寿命核算</p>
+      </div>
+      <div class="login-form">
+        <label class="field">用户名
+          <input v-model.trim="loginForm.username" placeholder="请输入用户名" @keyup.enter="doLogin" autocomplete="username">
+        </label>
+        <label class="field">密码
+          <input v-model="loginForm.password" type="password" placeholder="请输入密码" @keyup.enter="doLogin" autocomplete="current-password">
+        </label>
+        <div class="login-actions">
+          <button style="flex:1" :disabled="authBusy" @click="doLogin">
+            <span v-if="authBusy" class="spinner"></span>{{ authBusy ? '处理中…' : '登 录' }}
+          </button>
+          <button class="ghost" style="flex:1" :disabled="authBusy" @click="doRegister">注 册</button>
+        </div>
+      </div>
+      <div class="msg-ok" v-if="loginMsg">{{ loginMsg }}</div>
+      <div class="msg-err" v-if="loginErr">{{ loginErr }}</div>
+      <div class="login-foot">演示账户由后端 seed.py 初始化，首次部署请修改默认口令</div>
+    </div>
+  </div>
+
+  <!-- 主应用框架 -->
+  <div class="layout" v-else>
+    <aside class="side">
+      <div class="side-brand">
+        <div class="side-logo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="side-title">刀具寿命管理系统</div>
+          <div class="side-sub">CNC Wear Monitor</div>
+        </div>
+      </div>
+      <nav class="side-nav">
+        <a v-for="m in menus" :key="m.key" class="nav-item" :class="{active: page===m.key}" @click="switchPage(m.key)">
+          <svg v-if="m.key==='dashboard'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>
+          <svg v-else-if="m.key==='tools'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+          <svg v-else-if="m.key==='records'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="14" y2="17"></line></svg>
+          <svg v-else-if="m.key==='predict'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+          <svg v-else-if="m.key==='alerts'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+          <svg v-else viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+          <span>{{ m.name }}</span>
+          <span v-if="m.key==='alerts' && dash.alert_unresolved>0" class="nav-pill">{{ dash.alert_unresolved }}</span>
+        </a>
+      </nav>
+      <div class="side-user">
+        <div class="user-meta">
+          <div class="user-name">{{ username }}</div>
+          <span class="role-pill">{{ role==='admin' ? '管理员' : '操作员' }}</span>
+        </div>
+        <button class="btn-logout sm" @click="logout">退出</button>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div>
+          <h2>{{ currentMeta.title }}</h2>
+          <div class="sub">{{ currentMeta.sub }}</div>
+        </div>
+        <div class="topbar-actions">
+          <button v-if="dash.alert_unresolved>0 && page!=='alerts'" class="alert-chip sm" @click="switchPage('alerts')">
+            未处理预警 {{ dash.alert_unresolved }}
+          </button>
+          <button class="ghost sm" :disabled="refreshing" @click="refreshAll">
+            <span v-if="refreshing" class="spinner dark"></span>{{ refreshing ? '刷新中…' : '刷新数据' }}
+          </button>
+        </div>
+      </header>
+
+      <main class="main">
+        <div v-if="opErr" class="op-err">
+          <span>{{ opErr }}</span>
+          <button @click="opErr=''" title="关闭">×</button>
+        </div>
+
+        <!-- ===== 1. 数据看板 ===== -->
+        <section v-if="page==='dashboard'">
+          <div class="stat-row">
+            <div class="stat">
+              <div>
+                <div class="lbl">刀具总数</div>
+                <div class="num">{{ dash.tool_total ?? '-' }}</div>
+                <div class="meta">在用 {{ statusCount('在用') }} · 待更换 {{ statusCount('待更换') }}</div>
+              </div>
+              <div class="stat-icon">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+              </div>
+            </div>
+            <div class="stat ok">
+              <div>
+                <div class="lbl">加工记录</div>
+                <div class="num">{{ dash.record_total ?? '-' }}</div>
+                <div class="meta" v-if="dash.constants">v₀={{ dash.constants.base_speed_v0 }} m/min · n={{ dash.constants.taylor_n }}</div>
+                <div class="meta" v-else>工艺参数与 VB 流水</div>
+              </div>
+              <div class="stat-icon">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+              </div>
+            </div>
+            <div class="stat vlm">
+              <div>
+                <div class="lbl">图像识别次数</div>
+                <div class="num">{{ dash.prediction_total ?? '-' }}</div>
+                <div class="meta" v-if="dash.constants">预警阈值 {{ Math.round((dash.constants.alert_ratio||0.2)*100) }}% 剩余寿命</div>
+                <div class="meta" v-else>三层自动降级管道</div>
+              </div>
+              <div class="stat-icon">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+              </div>
+            </div>
+            <div class="stat" :class="{crit: dash.alert_unresolved>0}">
+              <div>
+                <div class="lbl">未处理预警</div>
+                <div class="num">{{ dash.alert_unresolved ?? '-' }}</div>
+                <div class="meta">{{ dash.alert_unresolved>0 ? '请及时安排换刀或复核' : '当前运行状态正常' }}</div>
+              </div>
+              <div class="stat-icon">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid2">
+            <div class="card">
+              <div class="card-head">
+                <div><h3>刀具剩余寿命</h3><div class="card-sub">基于泰勒寿命方程 v·Tⁿ = C 折算</div></div>
+              </div>
+              <div id="chartLife" class="chart"></div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <div><h3>刀具状态分布</h3><div class="card-sub">在用 / 待更换 / 已报废实时占比</div></div>
+              </div>
+              <div id="chartStatus" class="chart"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div><h3>单刀具损耗趋势</h3><div class="card-sub">累计加工时长与后刀面磨损量 VB（ISO 3685 磨钝标准 0.30 mm）</div></div>
+              <div class="toolbar-left">
+                <select v-model.number="trendTool" @change="loadTrend" class="filter-select">
+                  <option v-for="t in toolList" :key="t.id" :value="t.id">{{ t.code }} · {{ t.type || '刀具' }}</option>
+                </select>
+                <div class="inline-summary" v-if="selectedTrendTool">
+                  <span>已用 <strong>{{ selectedTrendTool.life.used_min }}</strong> min</span>
+                  <span>剩余 <strong>{{ selectedTrendTool.life.remaining_min }}</strong> min</span>
+                  <span>最新 VB <strong :class="{'vb-crit': selectedTrendTool.life.severe_wear}">{{ selectedTrendTool.life.latest_vb!=null ? selectedTrendTool.life.latest_vb.toFixed(3)+' mm' : '-' }}</strong></span>
+                </div>
+              </div>
+            </div>
+            <div v-if="trendLoaded && trendPoints.length===0" class="empty-row" style="height:260px;display:flex;align-items:center;justify-content:center;">
+              该刀具暂无加工记录，前往「加工记录」新增后即可查看损耗趋势曲线。
+            </div>
+            <div v-show="!trendLoaded || trendPoints.length>0" id="chartTrend" class="chart-tall"></div>
+          </div>
+        </section>
+
+        <!-- ===== 2. 刀具管理 ===== -->
+        <section v-if="page==='tools'" class="card">
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <input v-model.trim="toolSearch" class="search-input" placeholder="搜索编号、类型或规格…">
+              <div class="pills">
+                <span v-for="st in ['全部','在用','待更换','已报废']" :key="st" class="pill" :class="{active: toolFilter===st}" @click="toolFilter=st">
+                  {{ st }}<span class="cnt">({{ st==='全部' ? toolList.length : statusCount(st) }})</span>
+                </span>
+              </div>
+            </div>
+            <button v-if="role==='admin'" @click="showToolForm=!showToolForm">{{ showToolForm ? '收起表单' : '+ 新增刀具' }}</button>
+          </div>
+
+          <div v-if="showToolForm && role==='admin'" class="form-panel">
+            <div class="form-grid">
+              <label class="field">刀具编号 *<input v-model.trim="toolForm.code" placeholder="如 T-MILL-03"></label>
+              <label class="field">类型<input v-model.trim="toolForm.type" placeholder="铣刀 / 车刀 / 钻头"></label>
+              <label class="field">规格<input v-model.trim="toolForm.spec" placeholder="如 Φ12 4刃"></label>
+              <label class="field">入库日期<input v-model="toolForm.entry_date" type="date"></label>
+              <label class="field">额定寿命 T₀ (min)<input v-model.number="toolForm.rated_life_min" type="number" min="1"></label>
+              <div><button style="width:100%" @click="saveTool">保存刀具</button></div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>编号</th><th>类型 / 规格</th><th>额定 / 修正寿命</th><th>已用 (min)</th>
+                  <th>剩余寿命</th><th>最新 VB</th><th>状态</th><th v-if="role==='admin'">操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="t in filteredTools" :key="t.id">
+                  <td><span class="mono-code">{{ t.code }}</span></td>
+                  <td>
+                    <div>{{ t.type || '-' }}</div>
+                    <div class="muted">{{ t.spec || '未填规格' }}</div>
+                  </td>
+                  <td class="num-tabular">{{ t.rated_life_min }} / {{ t.life.corrected_life_min }} min</td>
+                  <td class="num-tabular">{{ t.life.used_min }}</td>
+                  <td>
+                    <div class="progress-cell">
+                      <span class="progress"><i :class="lifeClass(t.life.remaining_ratio)" :style="{width: Math.min(100, Math.max(0, t.life.remaining_ratio*100))+'%'}"></i></span>
+                      <span>{{ t.life.remaining_min }} min</span>
+                      <span class="muted">({{ (t.life.remaining_ratio*100).toFixed(0) }}%)</span>
+                    </div>
+                  </td>
+                  <td class="num-tabular">
+                    <span v-if="t.life.latest_vb!=null" :class="{'vb-crit': t.life.latest_vb>=0.3}">
+                      {{ t.life.latest_vb.toFixed(3) }} mm
+                    </span>
+                    <span v-else class="muted">-</span>
+                  </td>
+                  <td><span class="tag" :class="toolStatusClass(t.status)">{{ t.status }}</span></td>
+                  <td v-if="role==='admin'">
+                    <div class="ops-cell">
+                      <select class="status-select" :value="t.status" @change="updateToolStatus(t, $event.target.value, $event)">
+                        <option value="在用">在用</option>
+                        <option value="待更换">待更换</option>
+                        <option value="已报废">已报废</option>
+                      </select>
+                      <button class="danger sm" @click="delTool(t.id)">删除</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr v-if="filteredTools.length===0">
+                  <td :colspan="role==='admin'?8:7" class="empty-row">没有符合筛选条件的刀具记录。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ===== 3. 加工记录 ===== -->
+        <section v-if="page==='records'" class="card">
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <select v-model="recFilterTool" class="filter-select">
+                <option value="">全部刀具（{{ recordList.length }} 条）</option>
+                <option v-for="t in toolList" :key="t.id" :value="t.id">{{ t.code }} · {{ t.type || '刀具' }}</option>
+              </select>
+            </div>
+            <button @click="showRecForm=!showRecForm">{{ showRecForm ? '收起表单' : '+ 新增记录' }}</button>
+          </div>
+
+          <div v-if="showRecForm" class="form-panel">
+            <div class="form-grid">
+              <label class="field">目标刀具
+                <select v-model.number="recForm.tool_id">
+                  <option v-for="t in toolList" :key="t.id" :value="t.id">{{ t.code }} · {{ t.type || '刀具' }}</option>
+                </select>
+              </label>
+              <label class="field">切削速度 (m/min)<input v-model.number="recForm.cutting_speed" type="number" min="0.1" step="1"></label>
+              <label class="field">进给量 (mm/r)<input v-model.number="recForm.feed_rate" type="number" min="0.01" step="0.01"></label>
+              <label class="field">切削深度 (mm)<input v-model.number="recForm.cutting_depth" type="number" min="0.01" step="0.1"></label>
+              <label class="field">加工时长 (min)<input v-model.number="recForm.duration_min" type="number" min="0.1" step="0.5"></label>
+              <label class="field">磨损量 VB (mm，可选)<input v-model.number="recForm.wear_vb" type="number" min="0" step="0.001" placeholder="如 0.185"></label>
+              <div><button style="width:100%" @click="saveRecord">保存记录</button></div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>ID</th><th>刀具</th><th>切削速度</th><th>进给量</th><th>切削深度</th><th>时长</th><th>磨损量 VB</th><th>记录时间</th></tr>
+              </thead>
+              <tbody>
+                <tr v-for="r in filteredRecords" :key="r.id">
+                  <td class="num-tabular muted">#{{ r.id }}</td>
+                  <td><span class="mono-code">{{ toolCode(r.tool_id) }}</span></td>
+                  <td class="num-tabular">{{ r.cutting_speed }} m/min</td>
+                  <td class="num-tabular">{{ r.feed_rate }} mm/r</td>
+                  <td class="num-tabular">{{ r.cutting_depth }} mm</td>
+                  <td class="num-tabular">{{ r.duration_min }} min</td>
+                  <td class="num-tabular">
+                    <template v-if="r.wear_vb!=null">
+                      <span :class="{'vb-crit': r.wear_vb>=0.3}">{{ Number(r.wear_vb).toFixed(3) }} mm</span>
+                      <span v-if="r.wear_vb>=0.3" class="tag crit" style="margin-left:6px">磨钝</span>
+                    </template>
+                    <span v-else class="muted">-</span>
+                  </td>
+                  <td class="muted num-tabular">{{ fmtTime(r.created_at) }}</td>
+                </tr>
+                <tr v-if="filteredRecords.length===0">
+                  <td colspan="8" class="empty-row">暂无加工记录。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ===== 4. 图像识别（答辩核心演示页） ===== -->
+        <section v-if="page==='predict'">
+          <div class="card">
+            <div class="card-head" style="margin-bottom:12px">
+              <div>
+                <h3>三层自动降级识别管道</h3>
+                <div class="card-sub">本地 CLIP 域路由防误判 → 显微高置信毫秒级直出 → 边界/宏观图自动路由至 VLM 复核（离线可优雅降级）</div>
+              </div>
+              <span v-if="predictResult && predictResult.tier" class="tag no-dot" :class="predictResult.tier===3?'vlm':(predictResult.route==='layer1_reject_non_tool'?'neutral':'ok')">
+                当前命中第 {{ predictResult.tier }} 层
+              </span>
+            </div>
+
+            <!-- 3-Tier Stepper -->
+            <div class="stepper">
+              <div class="step-card" :class="tierState(1)">
+                <div class="step-idx">1</div>
+                <div>
+                  <div class="step-title">CLIP 域路由</div>
+                  <div class="step-desc">区分显微刃口 / 宏观刀具 / 非刀具（拒识零告警）</div>
+                </div>
+              </div>
+              <div class="step-card" :class="tierState(2)">
+                <div class="step-idx">2</div>
+                <div>
+                  <div class="step-title">本地 ResNet18 集成（τ=0.95）</div>
+                  <div class="step-desc">高置信显微图本地直判，可选工件双视图融合</div>
+                </div>
+              </div>
+              <div class="step-card" :class="tierState(3)">
+                <div class="step-idx">3</div>
+                <div>
+                  <div class="step-title">云端 VLM 增强 / 复核</div>
+                  <div class="step-desc">宏观刀具与边界低置信样本语义诊断，断网自动降级</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 左右双栏工作台 -->
+            <div class="predict-grid">
+              <!-- 左栏：上传区 -->
+              <div class="upload-col">
+                <label class="field">关联刀具
+                  <select v-model.number="predictTool">
+                    <option v-for="t in toolList" :key="t.id" :value="t.id">{{ t.code }} · {{ t.type || '刀具' }}（{{ t.status }}）</option>
+                  </select>
+                </label>
+
+                <div>
+                  <div class="muted" style="font-weight:600;color:var(--text-sec);margin-bottom:5px">刀具图像（必选）</div>
+                  <div class="dropzone" :class="{drag: dragMain}"
+                       @click="$refs.mainFileInput.click()"
+                       @dragover.prevent="dragMain=true"
+                       @dragleave.prevent="dragMain=false"
+                       @drop.prevent="onDropFile($event, 'main')">
+                    <input ref="mainFileInput" type="file" accept="image/*" @change="onPickFile($event, 'main')">
+                    <div v-if="!predictFile">
+                      <div class="dz-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                      </div>
+                      <div class="dz-title">点击选择或拖拽刀具图像到此处</div>
+                      <div class="dz-hint">支持 JPG / PNG / BMP / WEBP，显微图与宏观照片均可自动分流</div>
+                    </div>
+                    <div v-else class="dz-preview" @click.stop>
+                      <img :src="predictPreview" class="dz-thumb" alt="刀具图预览">
+                      <div class="dz-fileinfo">
+                        <div class="dz-fname">{{ predictFile.name }}</div>
+                        <div class="dz-fsize">{{ fmtSize(predictFile.size) }}</div>
+                        <div style="margin-top:6px;display:flex;gap:6px">
+                          <button class="ghost sm" type="button" @click="$refs.mainFileInput.click()">更换</button>
+                          <button class="danger sm" type="button" @click="clearFile('main')">清除</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="muted" style="font-weight:600;color:var(--text-sec);margin-bottom:5px">工件表面图（可选，双视图融合）</div>
+                  <div class="dropzone compact" :class="{drag: dragWork}"
+                       @click="$refs.workFileInput.click()"
+                       @dragover.prevent="dragWork=true"
+                       @dragleave.prevent="dragWork=false"
+                       @drop.prevent="onDropFile($event, 'work')">
+                    <input ref="workFileInput" type="file" accept="image/*" @change="onPickFile($event, 'work')">
+                    <div v-if="!predictWorkFile" class="dz-hint" style="margin:2px 0">
+                      拖拽或点击附加同工位工件表面图（可选）
+                    </div>
+                    <div v-else class="dz-preview" @click.stop>
+                      <img :src="predictWorkPreview" class="dz-thumb sm" alt="工件图预览">
+                      <div class="dz-fileinfo">
+                        <div class="dz-fname">{{ predictWorkFile.name }}</div>
+                        <div class="dz-fsize">{{ fmtSize(predictWorkFile.size) }}</div>
+                      </div>
+                      <button class="danger sm" type="button" @click="clearFile('work')">清除</button>
+                    </div>
+                  </div>
+                </div>
+
+                <button :disabled="!predictFile || predicting" @click="doPredict" style="padding:11px 16px;font-size:14px">
+                  <span v-if="predicting" class="spinner"></span>
+                  {{ predicting ? '正在执行三层识别管道…' : '上传并开始识别' }}
+                </button>
+              </div>
+
+              <!-- 右栏：结构化诊断报告 -->
+              <div>
+                <div v-if="!predictResult" class="diag-idle">
+                  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                  <h4>等待上传刀具图像</h4>
+                  <p>上传后系统将自动执行 CLIP 域分流：显微高置信图毫秒级直出，边界图与宏观刀具照片交由 VLM 复核，非刀具图直接拒识且不触发换刀预警。</p>
+                  <div class="route-tips">
+                    <span class="tag ok">显微 · 本地自动判定</span>
+                    <span class="tag vlm">宏观 / 边界 · VLM 判定</span>
+                    <span class="tag neutral">非刀具 · 拒识零告警</span>
+                  </div>
+                </div>
+
+                <div v-else class="diag-box">
+                  <!-- 结论头 -->
+                  <div class="verdict-head">
+                    <div class="verdict-badges">
+                      <span class="verdict-level" :class="wearClass(predictResult.wear_level)">{{ predictResult.wear_level }}</span>
+                      <span class="tag" :class="decisionClass(predictResult)">
+                        {{ predictResult.decision || (predictResult.need_review ? '建议人工复核' : '自动判定') }}
+                      </span>
+                      <span v-if="predictResult.route" class="tag no-dot neutral">{{ routeLabel(predictResult.route) }}</span>
+                    </div>
+                    <div class="verdict-meta">
+                      <span>模型：<strong>{{ predictResult.model }}</strong></span>
+                      <span v-if="predictElapsedMs!=null">耗时 <strong>{{ predictElapsedMs }} ms</strong></span>
+                    </div>
+                  </div>
+
+                  <!-- 置信度仪表 -->
+                  <div class="meter-card">
+                    <div class="meter-head">
+                      <span>综合置信度</span>
+                      <strong>{{ fmtPct(predictResult.confidence) }}</strong>
+                    </div>
+                    <div class="conf-track" style="margin-top:14px">
+                      <div class="conf-fill" :style="{width: clampPct(predictResult.confidence)+'%', background: confColor(predictResult)}"></div>
+                      <template v-if="predictResult.threshold">
+                        <div class="conf-tick" :style="{left: clampPct(predictResult.threshold)+'%'}"></div>
+                        <div class="conf-tick-label" :style="{left: clampPct(predictResult.threshold)+'%'}">τ={{ Math.round(predictResult.threshold*100) }}%</div>
+                      </template>
+                    </div>
+                  </div>
+
+                  <!-- 第 1 层 CLIP 域路由得分 -->
+                  <div class="meter-card" v-if="predictResult.ood_gate && predictResult.ood_gate.scores">
+                    <div class="meter-head">
+                      <span>第 1 层 · CLIP 域路由得分（判定：{{ domainLabel(predictResult.ood_gate.domain) }}）</span>
+                      <span class="muted">{{ predictResult.ood_gate.backend || 'clip' }}</span>
+                    </div>
+                    <div class="bar-list">
+                      <div class="bar-row" :class="{'is-active': predictResult.ood_gate.domain==='microscope_tool'}">
+                        <span class="bar-lbl">显微刃口</span>
+                        <div class="bar-track"><div class="bar-fill" :style="{width: clampPct(predictResult.ood_gate.scores.microscope_tool)+'%', background:'#2563eb'}"></div></div>
+                        <span class="bar-val">{{ fmtPct(predictResult.ood_gate.scores.microscope_tool) }}</span>
+                      </div>
+                      <div class="bar-row" :class="{'is-active': predictResult.ood_gate.domain==='macro_tool'}">
+                        <span class="bar-lbl">宏观刀具</span>
+                        <div class="bar-track"><div class="bar-fill" :style="{width: clampPct(predictResult.ood_gate.scores.macro_tool)+'%', background:'#4f46e5'}"></div></div>
+                        <span class="bar-val">{{ fmtPct(predictResult.ood_gate.scores.macro_tool) }}</span>
+                      </div>
+                      <div class="bar-row" :class="{'is-active': predictResult.ood_gate.domain==='non_tool'}">
+                        <span class="bar-lbl">非刀具</span>
+                        <div class="bar-track"><div class="bar-fill" :style="{width: clampPct(predictResult.ood_gate.scores.non_tool)+'%', background:'#64748b'}"></div></div>
+                        <span class="bar-val">{{ fmtPct(predictResult.ood_gate.scores.non_tool) }}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 第 2 层本地三类概率 -->
+                  <div class="meter-card" v-if="predictResult.probabilities">
+                    <div class="meter-head">
+                      <span>第 2 层 · 本地模型类别概率</span>
+                      <span class="muted" v-if="predictResult.local_prediction">
+                        初判：{{ predictResult.local_prediction.wear_level }}（{{ fmtPct(predictResult.local_prediction.confidence) }} · {{ predictResult.local_prediction.model }}）
+                      </span>
+                    </div>
+                    <div class="bar-list">
+                      <div class="bar-row">
+                        <span class="bar-lbl">轻微磨损</span>
+                        <div class="bar-track"><div class="bar-fill" :style="{width: clampPct(predictResult.probabilities['轻微'])+'%', background:'#16a34a'}"></div></div>
+                        <span class="bar-val">{{ fmtPct(predictResult.probabilities['轻微']) }}</span>
+                      </div>
+                      <div class="bar-row">
+                        <span class="bar-lbl">中等磨损</span>
+                        <div class="bar-track"><div class="bar-fill" :style="{width: clampPct(predictResult.probabilities['中等'])+'%', background:'#d97706'}"></div></div>
+                        <span class="bar-val">{{ fmtPct(predictResult.probabilities['中等']) }}</span>
+                      </div>
+                      <div class="bar-row">
+                        <span class="bar-lbl">严重磨损</span>
+                        <div class="bar-track"><div class="bar-fill" :style="{width: clampPct(predictResult.probabilities['严重'])+'%', background:'#dc2626'}"></div></div>
+                        <span class="bar-val">{{ fmtPct(predictResult.probabilities['严重']) }}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 文字依据与降级说明 -->
+                  <div class="callout vlm" v-if="predictResult.vlm_reason">
+                    <strong>视觉判定依据</strong>{{ predictResult.vlm_reason }}
+                  </div>
+                  <div class="callout warn" v-if="predictResult.degrade_reason">
+                    <strong>自动降级说明</strong>{{ predictResult.degrade_reason }}
+                  </div>
+                  <div class="callout info" v-if="predictResult.dual_view_note">
+                    <strong>双视图提示</strong>{{ predictResult.dual_view_note }}
+                  </div>
+                  <div class="callout warn" v-if="predictResult.model==='heuristic-fallback'">
+                    <strong>通道提示</strong>当前使用启发式降级通道（尚未加载本地深度学习权重）。
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 会话识别历史 -->
+          <div class="card" v-if="predictHistory.length">
+            <div class="card-head" style="margin-bottom:10px">
+              <h3>本次会话识别记录（最近 {{ predictHistory.length }} 条）</h3>
+              <button class="ghost sm" @click="clearHistory">清空记录</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>预览</th><th>刀具</th><th>文件名</th><th>磨损等级</th><th>判定方式</th><th>路由</th><th>置信度</th><th>耗时</th></tr>
+                </thead>
+                <tbody>
+                  <tr v-for="h in predictHistory" :key="h.id">
+                    <td><img :src="h.thumb" class="hist-thumb" alt=""></td>
+                    <td><span class="mono-code">{{ h.toolCode }}</span></td>
+                    <td class="muted">{{ h.filename }}</td>
+                    <td><span class="tag" :class="wearClass(h.wear_level)">{{ h.wear_level }}</span></td>
+                    <td><span class="tag no-dot" :class="decisionClass(h)">{{ h.decision }}</span></td>
+                    <td class="muted">{{ routeLabel(h.route) }}</td>
+                    <td class="num-tabular">{{ fmtPct(h.confidence) }}</td>
+                    <td class="num-tabular muted">{{ h.elapsedMs }} ms</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== 5. 到期预警 ===== -->
+        <section v-if="page==='alerts'" class="card">
+          <div class="toolbar">
+            <div class="pills">
+              <span v-for="st in ['全部','未处理','已处理']" :key="st" class="pill" :class="{active: alertFilter===st}" @click="alertFilter=st">
+                {{ st }}<span class="cnt">({{ alertCount(st) }})</span>
+              </span>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>ID</th><th>刀具</th><th>级别</th><th>预警原因</th><th>状态</th><th>时间</th><th>操作</th></tr>
+              </thead>
+              <tbody>
+                <tr v-for="a in filteredAlerts" :key="a.id">
+                  <td class="num-tabular muted">#{{ a.id }}</td>
+                  <td><span class="mono-code">{{ a.tool_code }}</span></td>
+                  <td><span class="tag" :class="a.level==='critical'?'crit':'warn'">{{ a.level==='critical'?'紧急':'提醒' }}</span></td>
+                  <td>{{ a.reason }}</td>
+                  <td><span class="tag" :class="a.status==='未处理'?'warn':'ok'">{{ a.status }}</span></td>
+                  <td class="muted num-tabular">{{ fmtTime(a.created_at) }}</td>
+                  <td>
+                    <button v-if="a.status==='未处理'" class="ghost sm" :disabled="resolvingId===a.id" @click="resolveAlert(a.id)">
+                      {{ resolvingId===a.id ? '处理中…' : '标记已处理' }}
+                    </button>
+                    <span v-else class="muted">已归档</span>
+                  </td>
+                </tr>
+                <tr v-if="filteredAlerts.length===0">
+                  <td colspan="7" class="empty-row">当前筛选下无预警记录。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ===== 6. 模型对照 ===== -->
+        <section v-if="page==='ml'" class="card">
+          <div class="card-head">
+            <div>
+              <h3>机器学习对照通道（scikit-learn）</h3>
+              <div class="card-sub">使用库内带 VB 标签的加工记录横向对照回归拟合与换刀判别</div>
+            </div>
+            <div class="toolbar-left">
+              <span v-if="ml.trained" class="tag no-dot neutral">有效样本 {{ ml.samples }} 条</span>
+              <button :disabled="mlLoading" @click="loadML">
+                <span v-if="mlLoading" class="spinner"></span>{{ mlLoading ? '评估中…' : '重新评估' }}
+              </button>
+            </div>
+          </div>
+
+          <div v-if="mlLoading && !mlLoaded" class="empty-row">正在运行 scikit-learn 交叉验证评估…</div>
+          <div v-else-if="!ml.trained" class="empty-row">{{ ml.reason || '暂无足够样本进行评估' }}</div>
+          <div v-else>
+            <div class="grid2">
+              <div class="meter-card">
+                <h3 style="margin-bottom:10px">磨损量回归（R² / MAE）</h3>
+                <table>
+                  <thead><tr><th>模型</th><th>R²</th><th>MAE (mm)</th></tr></thead>
+                  <tbody>
+                    <tr v-for="(v,k) in ml.regression" :key="k">
+                      <td><span class="mono-code">{{ k }}</span></td>
+                      <td>
+                        <div class="mini-bar-wrap">
+                          <span class="mini-bar"><i :class="v.R2>=0.7?'ok':(v.R2>=0.4?'warn':'')" :style="{width: Math.max(0, Math.min(100, v.R2*100))+'%'}"></i></span>
+                          <span>{{ Number(v.R2).toFixed(4) }}</span>
+                        </div>
+                      </td>
+                      <td class="num-tabular">{{ Number(v.MAE).toFixed(4) }}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="meter-card">
+                <h3 style="margin-bottom:10px">换刀判别（VB ≥ 0.30 mm）</h3>
+                <table>
+                  <thead><tr><th>模型</th><th>交叉验证准确率</th></tr></thead>
+                  <tbody>
+                    <tr v-for="(v,k) in ml.classification" :key="k">
+                      <td><span class="mono-code">{{ k }}</span></td>
+                      <td>
+                        <span v-if="v.skipped" class="tag warn no-dot">已跳过：{{ v.reason }}</span>
+                        <div v-else class="mini-bar-wrap">
+                          <span class="mini-bar"><i class="ok" :style="{width: Math.max(0, Math.min(100, v.cv_accuracy*100))+'%'}"></i></span>
+                          <span>{{ (v.cv_accuracy*100).toFixed(2) }}%</span>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr v-if="!ml.classification || Object.keys(ml.classification).length===0">
+                      <td colspan="2" class="muted" style="text-align:center;padding:18px">当前样本均属同一类别，暂无法执行二分类交叉验证。</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</div>
+
+<script>
+const { createApp } = Vue;
+const api = async (url, opts={}) => {
+  opts.headers = Object.assign({'Authorization':'Bearer '+localStorage.token},
+    opts.body instanceof FormData ? {} : {'Content-Type':'application/json'}, opts.headers);
+  const r = await fetch(url, opts);
+  if (r.status === 401 && localStorage.token && !url.startsWith('/api/auth/login')) {
+    localStorage.clear(); location.reload();
+    throw new Error('登录已过期，请重新登录');
+  }
+  if (!r.ok) {
+    const e = await r.json().catch(()=>({detail:r.statusText}));
+    const msg = typeof e.detail === 'string' ? e.detail : (Array.isArray(e.detail) && e.detail[0]?.msg ? e.detail[0].msg : r.statusText);
+    throw new Error(msg);
+  }
+  return r.json();
+};
+
+const PAGE_META = {
+  dashboard: { title: '数据看板', sub: '刀具寿命态势、状态分布与单刀损耗趋势总览' },
+  tools:     { title: '刀具管理', sub: '维护刀具档案、泰勒折算寿命与生命周期状态' },
+  records:   { title: '加工记录', sub: '记录切削参数、工时累计与人工测量 VB 磨损量' },
+  predict:   { title: '图像识别', sub: 'CLIP 域路由 → 本地 ResNet18 集成 → 云端 VLM 三层自动降级管道' },
+  alerts:    { title: '到期预警', sub: '汇总剩余寿命不足、VB 超限与视觉严重磨损告警' },
+  ml:        { title: '模型对照', sub: 'scikit-learn 回归拟合与换刀判别基线评估' },
+};
+
+createApp({
+  data(){ return {
+    token: localStorage.token||'', username: localStorage.username||'', role: localStorage.role||'',
+    loginForm:{username:'',password:''}, loginErr:'', loginMsg:'', authBusy:false,
+    opErr:'', refreshing:false, predicting:false, mlLoaded:false, mlLoading:false, resolvingId:null,
+    toasts:[], _toastSeq:0,
+    page:'dashboard', menus:[
+      {key:'dashboard',name:'数据看板'},{key:'tools',name:'刀具管理'},{key:'records',name:'加工记录'},
+      {key:'predict',name:'图像识别'},{key:'alerts',name:'到期预警'},{key:'ml',name:'模型对照'}],
+    dash:{}, toolList:[], recordList:[], alertList:[], ml:{},
+    trendTool:null, trendPoints:[], trendLoaded:false,
+    toolSearch:'', toolFilter:'全部', showToolForm:false,
+    toolForm:{code:'',type:'',spec:'',entry_date:'',rated_life_min:60},
+    recFilterTool:'', showRecForm:false,
+    recForm:{tool_id:null,cutting_speed:150,feed_rate:0.2,cutting_depth:1,duration_min:5,wear_vb:null},
+    alertFilter:'全部',
+    predictTool:null, predictFile:null, predictWorkFile:null,
+    predictPreview:'', predictWorkPreview:'',
+    dragMain:false, dragWork:false,
+    predictResult:null, predictElapsedMs:null, predictHistory:[], _histSeq:0,
+  }},
+  computed:{
+    currentMeta(){ return PAGE_META[this.page] || PAGE_META.dashboard; },
+    selectedTrendTool(){ return this.toolList.find(t=>t.id===this.trendTool) || null; },
+    filteredTools(){
+      const kw = this.toolSearch.toLowerCase();
+      return this.toolList.filter(t => {
+        if (this.toolFilter !== '全部' && t.status !== this.toolFilter) return false;
+        if (!kw) return true;
+        return [t.code, t.type, t.spec].some(v => (v||'').toLowerCase().includes(kw));
+      });
+    },
+    filteredRecords(){
+      if (!this.recFilterTool) return this.recordList;
+      return this.recordList.filter(r => r.tool_id === Number(this.recFilterTool));
+    },
+    filteredAlerts(){
+      if (this.alertFilter === '全部') return this.alertList;
+      return this.alertList.filter(a => a.status === this.alertFilter);
+    },
+  },
+  mounted(){
+    this._onResize = () => {
+      ['chartLife', 'chartStatus', 'chartTrend'].forEach(id => {
+        const el = document.getElementById(id);
+        const c = el && echarts.getInstanceByDom(el);
+        if (c) c.resize();
+      });
+    };
+    window.addEventListener('resize', this._onResize);
+    if (this.token) this.init();
+  },
+  beforeUnmount(){
+    window.removeEventListener('resize', this._onResize);
+    if (this.predictPreview) URL.revokeObjectURL(this.predictPreview);
+    if (this.predictWorkPreview) URL.revokeObjectURL(this.predictWorkPreview);
+    this.predictHistory.forEach(h => { if (h.thumb) URL.revokeObjectURL(h.thumb); });
+  },
+  methods:{
+    toast(text, type='ok'){
+      const id = ++this._toastSeq;
+      this.toasts.push({id, text, type});
+      setTimeout(()=>{ this.toasts = this.toasts.filter(x=>x.id!==id); }, 3000);
+    },
+    async doLogin(){
+      this.loginErr=''; this.loginMsg='';
+      if (!this.loginForm.username || !this.loginForm.password) { this.loginErr='请输入用户名和密码'; return; }
+      this.authBusy=true;
+      try{
+        const r = await api('/api/auth/login',{method:'POST',body:JSON.stringify(this.loginForm)});
+        localStorage.token=r.token; localStorage.username=r.username; localStorage.role=r.role;
+        this.token=r.token; this.username=r.username; this.role=r.role; this.init();
+      }catch(e){ this.loginErr=e.message; }
+      finally{ this.authBusy=false; }
+    },
+    async doRegister(){
+      this.loginErr=''; this.loginMsg='';
+      if (!this.loginForm.username || !this.loginForm.password) { this.loginErr='请输入要注册的用户名和密码'; return; }
+      this.authBusy=true;
+      try{
+        await api('/api/auth/register',{method:'POST',body:JSON.stringify(this.loginForm)});
+        this.loginMsg='注册成功，请点击「登录」进入系统';
+      }catch(e){ this.loginErr=e.message; }
+      finally{ this.authBusy=false; }
+    },
+    logout(){ localStorage.clear(); location.reload(); },
+    async init(){
+      this.opErr='';
+      try{
+        await Promise.all([this.loadDash(), this.loadTools(), this.loadRecords(), this.loadAlerts()]);
+        this.$nextTick(()=>this.renderCharts());
+      }catch(e){ this.opErr=e.message; }
+    },
+    async refreshAll(){
+      this.refreshing=true; this.opErr='';
+      try{
+        await Promise.all([this.loadDash(), this.loadTools(), this.loadRecords(), this.loadAlerts()]);
+        if (this.page==='dashboard') this.$nextTick(()=>this.renderCharts());
+        if (this.page==='ml') await this.loadML();
+        this.toast('数据已刷新', 'info');
+      }catch(e){ this.opErr=e.message; }
+      finally{ this.refreshing=false; }
+    },
+    switchPage(p){
+      this.opErr=''; this.page=p;
+      if (p==='dashboard') this.$nextTick(()=>this.renderCharts());
+      if (p==='ml' && !this.mlLoaded) this.loadML();
+    },
+    async loadDash(){ this.dash = await api('/api/dashboard'); },
+    async loadTools(){
+      this.toolList = await api('/api/tools');
+      if (!this.trendTool && this.toolList.length) this.trendTool=this.toolList[0].id;
+      if (!this.predictTool && this.toolList.length) this.predictTool=this.toolList[0].id;
+      if (!this.recForm.tool_id && this.toolList.length) this.recForm.tool_id=this.toolList[0].id;
+    },
+    async loadRecords(){ this.recordList = await api('/api/records'); },
+    async loadAlerts(){ this.alertList = await api('/api/alerts'); },
+    async loadML(){
+      this.mlLoading=true;
+      try{ this.ml = await api('/api/ml-compare'); this.mlLoaded=true; }
+      catch(e){ this.ml={trained:false,reason:e.message}; }
+      finally{ this.mlLoading=false; }
+    },
+    async saveTool(){
+      this.opErr='';
+      try{
+        await api('/api/tools',{method:'POST',body:JSON.stringify(this.toolForm)});
+        this.showToolForm=false; this.toolForm={code:'',type:'',spec:'',entry_date:'',rated_life_min:60};
+        await Promise.all([this.loadTools(), this.loadDash()]);
+        if (this.page==='dashboard') this.renderCharts();
+        this.toast('刀具已新增');
+      }catch(e){ this.opErr=e.message; }
+    },
+    async updateToolStatus(tool, newStatus, ev){
+      if (newStatus === tool.status) return;
+      this.opErr='';
+      try{
+        await api('/api/tools/'+tool.id, {method:'PUT', body:JSON.stringify({status: newStatus})});
+        await Promise.all([this.loadTools(), this.loadDash()]);
+        if (this.page==='dashboard') this.renderCharts();
+        this.toast(`已将 ${tool.code} 状态更新为「${newStatus}」`);
+      }catch(e){
+        this.opErr=e.message;
+        if (ev && ev.target) ev.target.value = tool.status;
+      }
+    },
+    async delTool(id){
+      if (!confirm('确认删除该刀具？存在关联记录的刀具将被拦截。')) return;
+      this.opErr='';
+      try{
+        await api('/api/tools/'+id,{method:'DELETE'});
+        await Promise.all([this.loadTools(), this.loadDash()]);
+        if (this.page==='dashboard') this.renderCharts();
+        this.toast('刀具已删除');
+      }catch(e){ this.opErr=e.message; }
+    },
+    async saveRecord(){
+      this.opErr='';
+      try{
+        const payload = Object.assign({}, this.recForm, {wear_vb: this.recForm.wear_vb==='' ? null : this.recForm.wear_vb});
+        await api('/api/records',{method:'POST',body:JSON.stringify(payload)});
+        this.showRecForm=false; this.recForm.wear_vb=null;
+        await Promise.all([this.loadRecords(), this.loadTools(), this.loadAlerts(), this.loadDash()]);
+        if (this.page==='dashboard') this.renderCharts();
+        this.toast('加工记录已保存');
+      }catch(e){ this.opErr=e.message; }
+    },
+    setFile(kind, file){
+      if (!file) return;
+      if (kind==='main'){
+        if (this.predictPreview) URL.revokeObjectURL(this.predictPreview);
+        this.predictFile = file;
+        this.predictPreview = URL.createObjectURL(file);
+      } else {
+        if (this.predictWorkPreview) URL.revokeObjectURL(this.predictWorkPreview);
+        this.predictWorkFile = file;
+        this.predictWorkPreview = URL.createObjectURL(file);
+      }
+    },
+    onPickFile(ev, kind){
+      const f = ev.target.files && ev.target.files[0];
+      if (f) this.setFile(kind, f);
+    },
+    onDropFile(ev, kind){
+      if (kind==='main') this.dragMain=false; else this.dragWork=false;
+      const f = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0];
+      if (f) this.setFile(kind, f);
+    },
+    clearFile(kind){
+      if (kind==='main'){
+        if (this.predictPreview) URL.revokeObjectURL(this.predictPreview);
+        this.predictFile = null; this.predictPreview = '';
+        if (this.$refs.mainFileInput) this.$refs.mainFileInput.value = '';
+      } else {
+        if (this.predictWorkPreview) URL.revokeObjectURL(this.predictWorkPreview);
+        this.predictWorkFile = null; this.predictWorkPreview = '';
+        if (this.$refs.workFileInput) this.$refs.workFileInput.value = '';
+      }
+    },
+    async doPredict(){
+      if (!this.predictFile || this.predicting) return;
+      this.opErr=''; this.predicting=true;
+      const t0 = performance.now();
+      const fileSnapshot = this.predictFile;
+      const toolSnapshot = this.toolCode(this.predictTool);
+      try{
+        const fd = new FormData();
+        fd.append('tool_id', this.predictTool);
+        fd.append('file', fileSnapshot);
+        if (this.predictWorkFile) fd.append('work_file', this.predictWorkFile);
+        const pred = await api('/api/records/upload-image',{method:'POST',body:fd}).then(r=>r.prediction);
+        const elapsed = Math.round(performance.now() - t0);
+        this.predictResult = pred;
+        this.predictElapsedMs = elapsed;
+        const thumbUrl = URL.createObjectURL(fileSnapshot);
+        this.predictHistory.unshift({
+          id: ++this._histSeq,
+          thumb: thumbUrl,
+          toolCode: toolSnapshot,
+          filename: fileSnapshot.name,
+          wear_level: pred.wear_level,
+          decision: pred.decision || (pred.need_review ? '建议人工复核' : '自动判定'),
+          need_review: pred.need_review,
+          route: pred.route,
+          confidence: pred.confidence,
+          elapsedMs: elapsed,
+        });
+        while (this.predictHistory.length > 6) {
+          const old = this.predictHistory.pop();
+          if (old && old.thumb) URL.revokeObjectURL(old.thumb);
+        }
+        await Promise.all([this.loadAlerts(), this.loadTools(), this.loadDash()]);
+        this.toast(`识别完成：${pred.wear_level}（${elapsed} ms）`, pred.wear_level==='严重'?'info':'ok');
+      }catch(e){ this.opErr=e.message; }
+      finally{ this.predicting=false; }
+    },
+    clearHistory(){
+      this.predictHistory.forEach(h => { if (h.thumb) URL.revokeObjectURL(h.thumb); });
+      this.predictHistory = [];
+    },
+    tierState(n){
+      const p = this.predictResult;
+      if (!p) return '';
+      const r = p.route || '';
+      if (r === 'layer1_reject_non_tool') return n===1 ? 'rejected' : 'skipped';
+      if (r === 'layer1_macro_degraded') return n===1 ? 'degraded' : (n===2 ? 'skipped' : 'degraded');
+      if (r === 'layer3_vlm_macro' || r === 'layer3_vlm_reject') return n===1 ? 'passed' : (n===2 ? 'skipped' : 'vlm-active');
+      if (r === 'layer2_local_auto' || r === 'layer2_local_dual_auto') return n===1 ? 'passed' : (n===2 ? 'active' : 'skipped');
+      if (r === 'layer2_local_degraded' || r === 'layer2_local_dual_degraded') return n===1 ? 'passed' : (n===2 ? 'degraded' : 'degraded');
+      if (r === 'layer3_vlm_lowconf') return n===3 ? 'vlm-active' : 'passed';
+      return n === p.tier ? 'active' : (n < p.tier ? 'passed' : '');
+    },
+    routeLabel(r){
+      const m = {
+        layer1_reject_non_tool:'第1层·非刀具拒识',
+        layer1_macro_degraded:'第1层·宏观域降级转人工',
+        layer2_local_auto:'第2层·本地自动判定',
+        layer2_local_dual_auto:'第2层·双视图自动判定',
+        layer2_local_degraded:'第2层·低置信离线降级',
+        layer2_local_dual_degraded:'第2层·双视图离线降级',
+        layer3_vlm_macro:'第3层·VLM宏观刀具判定',
+        layer3_vlm_lowconf:'第3层·VLM低置信复核',
+        layer3_vlm_reject:'第3层·VLM拒识非刀具'
+      };
+      return m[r] || r || '-';
+    },
+    domainLabel(d){
+      const m = { microscope_tool:'显微刃口', macro_tool:'宏观刀具', non_tool:'非刀具' };
+      return m[d] || d || '-';
+    },
+    async resolveAlert(id){
+      this.opErr=''; this.resolvingId=id;
+      try{
+        await api('/api/alerts/'+id+'/resolve',{method:'POST'});
+        await Promise.all([this.loadAlerts(), this.loadDash()]);
+        this.toast('预警已标记为已处理');
+      }catch(e){ this.opErr=e.message; }
+      finally{ this.resolvingId=null; }
+    },
+    async loadTrend(){
+      if (!this.trendTool) { this.trendPoints=[]; this.trendLoaded=true; return; }
+      try{
+        const pts = await api('/api/trend/'+this.trendTool);
+        this.trendPoints = pts; this.trendLoaded = true;
+        if (pts.length > 0) this.$nextTick(()=>this.renderTrend(pts));
+      }catch(e){ this.opErr=e.message; }
+    },
+    toolCode(id){ const t=this.toolList.find(x=>x.id===id); return t?t.code:id; },
+    statusCount(st){ return this.toolList.filter(t=>t.status===st).length; },
+    alertCount(st){ return st==='全部' ? this.alertList.length : this.alertList.filter(a=>a.status===st).length; },
+    toolStatusClass(st){ return st==='在用'?'ok':(st==='待更换'?'warn':'neutral'); },
+    wearClass(w){ return w==='轻微'?'ok':(w==='中等'?'warn':(w==='严重'?'crit':'neutral')); },
+    decisionClass(p){
+      const d = p.decision || '';
+      if (d.includes('VLM')) return 'vlm';
+      if (d==='无法识别') return 'neutral';
+      if (d==='自动判定' || !p.need_review) return 'ok';
+      return 'warn';
+    },
+    confColor(p){
+      if (p.wear_level==='严重') return '#dc2626';
+      if (p.wear_level==='无法识别') return '#64748b';
+      if (p.tier===3) return '#4f46e5';
+      if (p.need_review) return '#d97706';
+      return '#16a34a';
+    },
+    lifeClass(r){ return r<0.2?'out':(r<0.4?'low':''); },
+    clampPct(v){ const n = Number(v); return isFinite(n) ? Math.max(0, Math.min(100, n*100)) : 0; },
+    fmtPct(v){ const n = Number(v); return isFinite(n) ? (n*100).toFixed(1)+'%' : '-'; },
+    fmtSize(b){ return b < 1024*1024 ? (b/1024).toFixed(1)+' KB' : (b/1024/1024).toFixed(2)+' MB'; },
+    fmtTime(s){ return s ? String(s).slice(0, 19) : '-'; },
+    getChart(id){ const el=document.getElementById(id); return el?(echarts.getInstanceByDom(el)||echarts.init(el)):null; },
+    renderCharts(){
+      if (!this.dash.life_overview) return;
+      const lc = this.getChart('chartLife');
+      if (lc) lc.setOption({
+        tooltip:{trigger:'axis', axisPointer:{type:'shadow'}},
+        legend:{top:0, textStyle:{color:'#475569'}},
+        grid:{left:44, right:18, top:36, bottom:30},
+        xAxis:{type:'category', data:this.dash.life_overview.map(x=>x.code), axisLabel:{color:'#475569'}, axisLine:{lineStyle:{color:'#cbd5e1'}}},
+        yAxis:{type:'value', name:'min', nameTextStyle:{color:'#64748b'}, splitLine:{lineStyle:{color:'#f1f5f9'}}},
+        series:[
+          {name:'已用', type:'bar', stack:'a', barMaxWidth:38, data:this.dash.life_overview.map(x=>x.used_min), itemStyle:{color:'#60a5fa'}},
+          {name:'剩余', type:'bar', stack:'a', barMaxWidth:38, data:this.dash.life_overview.map(x=>x.remaining_min), itemStyle:{color:'#34d399', borderRadius:[5,5,0,0]}}
+        ]
+      });
+      const colorMap = {'在用':'#16a34a','待更换':'#d97706','已报废':'#64748b'};
+      const sc = this.getChart('chartStatus');
+      if (sc) sc.setOption({
+        tooltip:{trigger:'item', formatter:'{b}: {c} 把 ({d}%)'},
+        legend:{bottom:0, textStyle:{color:'#475569'}},
+        series:[{
+          type:'pie', radius:['46%','72%'], center:['50%','45%'],
+          itemStyle:{borderRadius:6, borderColor:'#fff', borderWidth:2},
+          label:{formatter:'{b}\n{c} 把', color:'#334155', fontSize:12},
+          data:(this.dash.status_dist||[]).map(d=>({name:d.name, value:d.value, itemStyle:{color:colorMap[d.name]||'#2563eb'}}))
+        }]
+      });
+      this.loadTrend();
+    },
+    renderTrend(points){
+      const tc = this.getChart('chartTrend');
+      if (!tc) return;
+      const maxVb = Math.max(0.5, ...points.map(p=>Number(p.wear_vb||0))*1.2);
+      tc.setOption({
+        tooltip:{trigger:'axis'},
+        legend:{top:0, data:['累计时长(min)','磨损量VB(mm)'], textStyle:{color:'#475569'}},
+        grid:{left:48, right:52, top:38, bottom:34},
+        xAxis:{type:'category', data:points.map(p=>p.date), axisLabel:{color:'#475569'}, axisLine:{lineStyle:{color:'#cbd5e1'}}},
+        yAxis:[
+          {type:'value', name:'min', nameTextStyle:{color:'#64748b'}, splitLine:{lineStyle:{color:'#f1f5f9'}}},
+          {type:'value', name:'mm', min:0, max:Number(maxVb.toFixed(2)), nameTextStyle:{color:'#64748b'}, splitLine:{show:false}}
+        ],
+        series:[
+          {name:'累计时长(min)', type:'line', smooth:true, data:points.map(p=>p.cum_min),
+           itemStyle:{color:'#2563eb'}, areaStyle:{color:'rgba(37,99,235,.08)'}},
+          {name:'磨损量VB(mm)', type:'line', smooth:true, yAxisIndex:1, data:points.map(p=>p.wear_vb),
+           itemStyle:{color:'#dc2626'}, lineStyle:{width:2.2},
+           markLine:{symbol:'none', data:[{yAxis:0.3}], lineStyle:{color:'#dc2626', type:'dashed', width:1.5}, label:{formatter:'磨钝标准 0.30mm', color:'#dc2626'}}}
+        ]
+      });
+    },
+  }
+}).mount('#app');
+</script>
+</body>
+</html>
