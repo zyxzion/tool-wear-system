@@ -572,22 +572,6 @@
     .search-input, .filter-select { width: 100%; }
   }
 
-  .demo-badge {
-    display: inline-flex; align-items: center; gap: 5px;
-    padding: 4px 10px; border-radius: 999px;
-    background: var(--vlm-soft); color: var(--vlm);
-    border: 1px solid var(--vlm-border);
-    font-size: 12px; font-weight: 600; white-space: nowrap;
-  }
-  .repo-link {
-    display: inline-flex; align-items: center; gap: 5px;
-    padding: 5px 10px; border-radius: var(--radius-sm);
-    background: #fff; color: var(--text-sec);
-    border: 1px solid var(--border-strong);
-    font-size: 12.5px; font-weight: 500; text-decoration: none;
-    white-space: nowrap; transition: all .15s;
-  }
-  .repo-link:hover { background: var(--surface-sub); color: var(--text); border-color: #94a3b8; }
   .preset-box {
     border: 1px solid var(--border); border-radius: var(--radius-sm);
     background: var(--surface-sub); padding: 11px 12px;
@@ -693,8 +677,6 @@
           <div class="sub">{{ currentMeta.sub }}</div>
         </div>
         <div class="topbar-actions">
-          <span class="demo-badge">静态演示模式 · 模拟数据</span>
-          <a class="repo-link" href="https://github.com/zyxzion/tool-wear-system" target="_blank" rel="noopener">源码仓库</a>
           <button v-if="dash.alert_unresolved>0 && page!=='alerts'" class="alert-chip sm" @click="switchPage('alerts')">
             未处理预警 {{ dash.alert_unresolved }}
           </button>
