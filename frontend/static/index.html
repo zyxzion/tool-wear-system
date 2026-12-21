@@ -1898,6 +1898,7 @@ createApp({
     },
     switchPage(p){
       this.opErr=''; this.page=p;
+      window.scrollTo({ top: 0 });
       if (p==='dashboard') this.$nextTick(()=>this.renderCharts());
       if (p==='ml' && !this.mlLoaded) this.loadML();
     },
@@ -2155,7 +2156,7 @@ createApp({
         backgroundColor:'transparent',
         tooltip:Object.assign({trigger:'axis'}, tip),
         legend:{top:0, data:['累计时长(min)','磨损量VB(mm)'], textStyle:{color:'#A8B1C2', fontSize:12}},
-        grid:{left:48, right:54, top:38, bottom:34},
+        grid:{left:48, right:60, top:38, bottom:34},
         xAxis:{type:'category', data:points.map(p=>p.date), axisLabel:{color:'#A8B1C2', fontSize:12}, axisLine:{lineStyle:{color:'#222834'}}},
         yAxis:[
           {type:'value', name:'min', nameTextStyle:{color:'#8E97A8', fontSize:12}, axisLabel:{color:'#A8B1C2', fontSize:12}, splitLine:{lineStyle:{color:'rgba(255,255,255,0.06)'}}},
@@ -2166,7 +2167,7 @@ createApp({
            itemStyle:{color:'#38BDF8'}, lineStyle:{width:2}, areaStyle:{color:'rgba(56,189,248,0.12)'}},
           {name:'磨损量VB(mm)', type:'line', smooth:true, yAxisIndex:1, data:points.map(p=>p.wear_vb),
            itemStyle:{color:'#F87171'}, lineStyle:{width:2.2},
-           markLine:{symbol:'none', data:[{yAxis:0.3}], lineStyle:{color:'#FCA5A5', type:'dashed', width:1.5}, label:{formatter:'ISO 3685 0.30 mm', color:'#FCA5A5', fontSize:12}}}
+           markLine:{symbol:'none', data:[{yAxis:0.3}], lineStyle:{color:'#FCA5A5', type:'dashed', width:1.5}, label:{position:'insideEndTop', formatter:'ISO 3685 0.30 mm', color:'#FCA5A5', fontSize:12, backgroundColor:'#11141A', padding:[2,6], borderRadius:3}}}
         ]
       });
     },
