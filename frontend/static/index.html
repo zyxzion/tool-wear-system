@@ -1608,7 +1608,7 @@ createApp({
     renderTrend(points){
       const tc = this.getChart('chartTrend');
       if (!tc) return;
-      const maxVb = Math.max(0.5, ...points.map(p=>Number(p.wear_vb||0))*1.2);
+      const maxVb = Math.max(0.5, ...points.map(p=>Number(p.wear_vb||0)*1.2));
       tc.setOption({
         tooltip:{trigger:'axis'},
         legend:{top:0, data:['累计时长(min)','磨损量VB(mm)'], textStyle:{color:'#475569'}},
