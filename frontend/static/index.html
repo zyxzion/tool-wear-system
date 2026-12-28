@@ -11,52 +11,52 @@
 <script src="https://unpkg.com/echarts@5/dist/echarts.min.js"></script>
 <style>
 :root {
-  color-scheme: dark;
-  --bg: #0B0D10;
-  --surface: #11141A;
-  --surface-2: #171B23;
-  --surface-3: #1E242E;
-  --stage: #080A0D;
-  --border: #222834;
-  --border-strong: #323B4C;
+  color-scheme: light;
+  --bg: #F4F6F9;
+  --surface: #FFFFFF;
+  --surface-2: #F8FAFC;
+  --surface-3: #EEF2F6;
+  --stage: #F8FAFC;
+  --border: #E2E8F0;
+  --border-strong: #CBD5E1;
 
-  --text: #F1F5F9;
-  --text-sec: #A8B1C2;
-  --muted: #8E97A8;
+  --text: #0F172A;
+  --text-sec: #475569;
+  --muted: #64748B;
 
-  --accent: #38BDF8;
-  --accent-bg: #0C2233;
-  --accent-border: #1A4461;
+  --accent: #1D4ED8;
+  --accent-bg: #EFF6FF;
+  --accent-border: #BFDBFE;
 
-  --btn-bg: #F1F5F9;
-  --btn-fg: #0B0D10;
-  --btn-hover: #FFFFFF;
+  --btn-bg: #1D4ED8;
+  --btn-fg: #FFFFFF;
+  --btn-hover: #1E40AF;
 
-  --ok: #4ADE80;
-  --ok-bar: #22C55E;
-  --ok-bg: #0E2419;
-  --ok-border: #1C4A32;
+  --ok: #15803D;
+  --ok-bar: #16A34A;
+  --ok-bg: #F0FDF4;
+  --ok-border: #BBF7D0;
 
-  --warn: #FBBF24;
-  --warn-bar: #F59E0B;
-  --warn-bg: #271C0B;
-  --warn-border: #543B14;
+  --warn: #B45309;
+  --warn-bar: #D97706;
+  --warn-bg: #FFFBEB;
+  --warn-border: #FDE68A;
 
-  --crit: #FCA5A5;
-  --crit-bar: #EF4444;
-  --crit-bg: #2B1215;
-  --crit-hover-bg: #3D171C;
-  --crit-hover-fg: #FECACA;
-  --crit-border: #5E2329;
+  --crit: #B91C1C;
+  --crit-bar: #DC2626;
+  --crit-bg: #FEF2F2;
+  --crit-hover-bg: #FEE2E2;
+  --crit-hover-fg: #991B1B;
+  --crit-border: #FECACA;
 
-  --vlm: #C4B5FD;
-  --vlm-bar: #A78BFA;
-  --vlm-bg: #1D1733;
-  --vlm-border: #3D2F6E;
+  --vlm: #6D28D9;
+  --vlm-bar: #7C3AED;
+  --vlm-bg: #F5F3FF;
+  --vlm-border: #DDD6FE;
 
-  --neu: #CBD5E1;
-  --neu-bg: #1C212B;
-  --neu-border: #313A4B;
+  --neu: #475569;
+  --neu-bg: #F1F5F9;
+  --neu-border: #CBD5E1;
 
   --radius: 10px;
   --radius-sm: 6px;
@@ -73,8 +73,8 @@ body {
   -webkit-font-smoothing: antialiased;
   caret-color: var(--accent);
 }
-::selection { background: #1A4461; color: #F8FAFC; }
-html { scrollbar-color: #2A3140 #0B0D10; scrollbar-width: thin; }
+::selection { background: #DBEAFE; color: #0F172A; }
+html { scrollbar-color: #CBD5E1 #F4F6F9; scrollbar-width: thin; }
 
 .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 .num-tabular { font-variant-numeric: tabular-nums; }
@@ -106,18 +106,18 @@ button {
   white-space: nowrap;
   transition: background-color 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out;
 }
-button:not(.ghost):not(.danger):not(.alert-chip):not(.pill):not(.spectrum-seg):not(.preset-btn):not(.op-err-close):hover:not(:disabled) { background: var(--btn-hover); border-color: var(--btn-hover); }
+button:not(.ghost):not(.danger):not(.pill):not(.preset-btn):not(.op-err-close):hover:not(:disabled) { background: var(--btn-hover); border-color: var(--btn-hover); }
 button:disabled { opacity: 0.45; cursor: not-allowed; }
 
 button.ghost {
-  background: var(--surface-2);
+  background: var(--surface);
   color: var(--text);
   border-color: var(--border-strong);
 }
 button.ghost:hover:not(:disabled) {
-  background: var(--surface-3);
-  border-color: #475569;
-  color: #FFFFFF;
+  background: var(--surface-2);
+  border-color: #94A3B8;
+  color: var(--text);
 }
 
 button.danger {
@@ -128,18 +128,7 @@ button.danger {
 button.danger:hover:not(:disabled) {
   background: var(--crit-hover-bg);
   color: var(--crit-hover-fg);
-  border-color: #7F2D36;
-}
-
-button.alert-chip {
-  background: var(--crit-bg);
-  color: var(--crit);
-  border-color: var(--crit-border);
-}
-button.alert-chip:hover:not(:disabled) {
-  background: var(--crit-hover-bg);
-  color: var(--crit-hover-fg);
-  border-color: #7F2D36;
+  border-color: #FCA5A5;
 }
 
 button.sm { padding: 5px 10px; font-size: 12px; }
@@ -149,16 +138,16 @@ input, select {
   font-size: 13px;
   line-height: 1.35;
   color: var(--text);
-  background: var(--surface-2);
+  background: var(--surface);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   padding: 8px 10px;
   transition: border-color 140ms ease-out, background-color 140ms ease-out;
 }
 input::placeholder { color: var(--muted); }
-input:hover, select:hover { border-color: #475569; }
-input:focus, select:focus { border-color: var(--accent); outline: none; background: var(--surface-3); }
-select option { background: var(--surface-2); color: var(--text); }
+input:hover, select:hover { border-color: #94A3B8; }
+input:focus, select:focus { border-color: var(--accent); outline: none; background: var(--surface); }
+select option { background: var(--surface); color: var(--text); }
 
 label.field {
   display: flex;
@@ -172,14 +161,14 @@ label.field {
 .spinner {
   width: 13px;
   height: 13px;
-  border: 2px solid rgba(11, 13, 16, 0.25);
-  border-top-color: #0B0D10;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #FFFFFF;
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
 }
 .spinner.light {
-  border-color: rgba(241, 245, 249, 0.25);
-  border-top-color: #F1F5F9;
+  border-color: rgba(15, 23, 42, 0.2);
+  border-top-color: #0F172A;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 
@@ -249,7 +238,7 @@ label.field {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(11, 13, 16, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
 }
@@ -307,7 +296,7 @@ label.field {
 }
 .nav-tab:hover { color: var(--text); }
 .nav-tab.active {
-  color: #F8FAFC;
+  color: var(--accent);
   font-weight: 600;
   border-bottom-color: var(--accent);
 }
@@ -420,13 +409,13 @@ label.field {
   padding: 10px 14px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
-  background: var(--surface-2);
+  background: var(--surface);
   color: var(--text);
   font-size: 13px;
   font-weight: 500;
 }
 .toast.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); }
-.toast.info { background: var(--accent-bg); border-color: var(--accent-border); color: #7DD3FC; }
+.toast.info { background: var(--accent-bg); border-color: var(--accent-border); color: var(--accent); }
 .toast.err { background: var(--crit-bg); border-color: var(--crit-border); color: var(--crit); }
 
 /* ===== 面板与栅格 ===== */
@@ -498,72 +487,16 @@ label.field {
   color: var(--text);
 }
 .kpi-num.is-crit { color: var(--crit); }
-.kpi-num.is-ok { color: var(--ok); }
-.kpi-num.is-accent { color: var(--accent); }
 .kpi-meta {
   font-size: 12px;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
 
-/* ===== 签名视觉：刀具服役状态光谱条 ===== */
-.fleet-strip {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 14px 20px;
-  margin-bottom: 18px;
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-.fleet-label {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text);
-  white-space: nowrap;
-}
-.spectrum-track {
-  display: flex;
-  align-items: stretch;
-  gap: 4px;
-  flex: 1;
-  min-width: 220px;
-  height: 28px;
-}
-.spectrum-seg {
-  flex: 1;
-  min-width: 32px;
-  border-radius: 4px;
-  border: 1px solid transparent;
-  padding: 0 8px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: transform 120ms ease-out, border-color 120ms ease-out, opacity 120ms ease-out;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.spectrum-seg.ok, .spectrum-seg.ok:hover:not(:disabled) { background: #133A26; color: #86EFAC; border-color: #1F5B3C; }
-.spectrum-seg.warn, .spectrum-seg.warn:hover:not(:disabled) { background: #3A2A0E; color: #FDE68A; border-color: #6B4D17; }
-.spectrum-seg.crit, .spectrum-seg.crit:hover:not(:disabled) { background: #3F171B; color: #FECACA; border-color: #7A2B33; }
-.spectrum-seg.retired, .spectrum-seg.retired:hover:not(:disabled) { background: #1C212B; color: #CBD5E1; border-color: #364154; }
-.spectrum-seg:hover { opacity: 1; border-color: var(--text); }
-.spectrum-seg.active { border-color: #FFFFFF; transform: translateY(-1px); }
-.fleet-readout {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--text-sec);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-.fleet-readout strong { color: var(--text); font-weight: 600; }
+/* ===== 看板刀具状态一览 ===== */
+.fleet-table tbody tr { cursor: pointer; }
+.fleet-table tbody tr.is-selected td { background: var(--accent-bg); }
+.fleet-table tbody tr.is-selected .mono-code { color: var(--accent); }
 
 /* ===== 图表 ===== */
 .chart { width: 100%; height: 280px; }
@@ -604,18 +537,18 @@ label.field {
   padding: 5px 12px;
   border-radius: 999px;
   border: 1px solid var(--border-strong);
-  background: var(--surface-2);
+  background: var(--surface);
   color: var(--text-sec);
   font-size: 12px;
   font-weight: 500;
   cursor: pointer;
   transition: border-color 140ms ease-out, color 140ms ease-out, background-color 140ms ease-out;
 }
-.pill:hover:not(:disabled) { color: var(--text); border-color: #475569; background: var(--surface-3); }
+.pill:hover:not(:disabled) { color: var(--text); border-color: #94A3B8; background: var(--surface-2); }
 .pill.active, .pill.active:hover:not(:disabled) {
   background: var(--accent-bg);
   border-color: var(--accent);
-  color: #7DD3FC;
+  color: var(--accent);
   font-weight: 600;
 }
 .pill .cnt { font-family: var(--font-mono); }
@@ -715,7 +648,7 @@ tbody tr:hover td { background: var(--surface-2); }
   width: 72px;
   height: 6px;
   border-radius: 999px;
-  background: #222834;
+  background: #E2E8F0;
   overflow: hidden;
   flex-shrink: 0;
 }
@@ -763,23 +696,23 @@ tbody tr:hover td { background: var(--surface-2); }
 
 .tier-node.passed { background: var(--ok-bg); }
 .tier-node.passed .tier-idx { border-color: var(--ok-border); color: var(--ok); }
-.tier-node.passed .tier-desc { color: #A7F3D0; }
+.tier-node.passed .tier-desc { color: #166534; }
 
 .tier-node.active { background: var(--accent-bg); }
-.tier-node.active .tier-idx { border-color: var(--accent); color: #7DD3FC; background: rgba(56, 189, 248, 0.14); }
-.tier-node.active .tier-desc { color: #BAE6FD; }
+.tier-node.active .tier-idx { border-color: var(--accent); color: var(--accent); background: #DBEAFE; }
+.tier-node.active .tier-desc { color: #1E40AF; }
 
 .tier-node.vlm-active { background: var(--vlm-bg); }
-.tier-node.vlm-active .tier-idx { border-color: var(--vlm-bar); color: var(--vlm); background: rgba(167, 139, 250, 0.16); }
-.tier-node.vlm-active .tier-desc { color: #DDD6FE; }
+.tier-node.vlm-active .tier-idx { border-color: var(--vlm-bar); color: var(--vlm); background: #EDE9FE; }
+.tier-node.vlm-active .tier-desc { color: #5B21B6; }
 
 .tier-node.degraded { background: var(--warn-bg); }
 .tier-node.degraded .tier-idx { border-color: var(--warn-bar); color: var(--warn); }
-.tier-node.degraded .tier-desc { color: #FDE68A; }
+.tier-node.degraded .tier-desc { color: #92400E; }
 
 .tier-node.rejected { background: var(--crit-bg); }
 .tier-node.rejected .tier-idx { border-color: var(--crit-bar); color: var(--crit); }
-.tier-node.rejected .tier-desc { color: #FECACA; }
+.tier-node.rejected .tier-desc { color: #991B1B; }
 
 .tier-node.skipped { opacity: 0.58; }
 
@@ -801,7 +734,7 @@ tbody tr:hover td { background: var(--surface-2); }
 }
 .dropzone:hover, .dropzone.drag {
   border-color: var(--accent);
-  background: #0D1622;
+  background: var(--accent-bg);
 }
 .dropzone.compact { padding: 14px; }
 .dropzone input[type="file"] { display: none; }
@@ -997,9 +930,9 @@ tbody tr:hover td { background: var(--surface-2); }
   line-height: 1.55;
 }
 .callout strong { margin-right: 8px; font-weight: 700; }
-.callout.vlm { background: var(--vlm-bg); border-color: var(--vlm-border); color: #DDD6FE; }
-.callout.warn { background: var(--warn-bg); border-color: var(--warn-border); color: #FDE68A; }
-.callout.info { background: var(--accent-bg); border-color: var(--accent-border); color: #BAE6FD; }
+.callout.vlm { background: var(--vlm-bg); border-color: var(--vlm-border); color: #5B21B6; }
+.callout.warn { background: var(--warn-bg); border-color: var(--warn-border); color: #92400E; }
+.callout.info { background: var(--accent-bg); border-color: var(--accent-border); color: #1E40AF; }
 
 /* 预置工况矩阵（docs/index.html 使用） */
 .preset-box {
@@ -1020,7 +953,7 @@ tbody tr:hover td { background: var(--surface-2); }
 .preset-btn {
   justify-content: flex-start;
   padding: 8px 10px;
-  background: var(--surface-2);
+  background: var(--surface);
   color: var(--text);
   border: 1px solid var(--border-strong);
   font-size: 12px;
@@ -1030,14 +963,14 @@ tbody tr:hover td { background: var(--surface-2); }
   line-height: 1.3;
 }
 .preset-btn:hover:not(:disabled) {
-  background: var(--surface-3);
+  background: var(--surface-2);
   border-color: var(--accent);
-  color: #FFFFFF;
+  color: var(--text);
 }
 .preset-btn.active {
   background: var(--accent-bg);
   border-color: var(--accent);
-  color: #F0F9FF;
+  color: var(--accent);
 }
 .preset-dot {
   width: 7px;
@@ -1153,7 +1086,7 @@ tbody tr:hover td { background: var(--surface-2); }
       <div class="header-inner">
         <div class="header-left">
           <a class="brand" @click="switchPage('dashboard')">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="3"></circle>
               <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"></path>
             </svg>
@@ -1167,9 +1100,6 @@ tbody tr:hover td { background: var(--surface-2); }
           </nav>
         </div>
         <div class="header-right">
-          <button v-if="dash.alert_unresolved>0 && page!=='alerts'" class="alert-chip sm" @click="switchPage('alerts')">
-            待处理预警 {{ dash.alert_unresolved }}
-          </button>
           <button class="ghost sm" :disabled="refreshing" @click="refreshAll">
             <span v-if="refreshing" class="spinner light"></span>{{ refreshing ? '刷新中…' : '刷新' }}
           </button>
@@ -1206,13 +1136,13 @@ tbody tr:hover td { background: var(--surface-2); }
           </div>
           <div class="kpi-cell">
             <span class="kpi-lbl">加工记录</span>
-            <span class="kpi-num is-ok">{{ dash.record_total ?? '-' }}</span>
+            <span class="kpi-num">{{ dash.record_total ?? '-' }}</span>
             <span class="kpi-meta" v-if="dash.constants">v₀={{ dash.constants.base_speed_v0 }} m/min · n={{ dash.constants.taylor_n }}</span>
             <span class="kpi-meta" v-else>工艺参数与 VB 流水</span>
           </div>
           <div class="kpi-cell">
             <span class="kpi-lbl">图像识别次数</span>
-            <span class="kpi-num is-accent">{{ dash.prediction_total ?? '-' }}</span>
+            <span class="kpi-num">{{ dash.prediction_total ?? '-' }}</span>
             <span class="kpi-meta" v-if="dash.constants">预警阈值 {{ Math.round((dash.constants.alert_ratio||0.2)*100) }}% 剩余寿命</span>
             <span class="kpi-meta" v-else>CLIP → ResNet18 → VLM</span>
           </div>
@@ -1220,27 +1150,6 @@ tbody tr:hover td { background: var(--surface-2); }
             <span class="kpi-lbl">未处理预警</span>
             <span class="kpi-num" :class="{'is-crit': dash.alert_unresolved>0}">{{ dash.alert_unresolved ?? '-' }}</span>
             <span class="kpi-meta">{{ dash.alert_unresolved>0 ? '建议安排换刀或人工复核' : '当前运行状态正常' }}</span>
-          </div>
-        </div>
-
-        <!-- 刀具服役状态光谱条 -->
-        <div class="fleet-strip" v-if="toolList.length">
-          <span class="fleet-label">刀具状态光谱</span>
-          <div class="spectrum-track" @mouseleave="hoverFleetId=null">
-            <button v-for="t in toolList" :key="t.id" type="button"
-                    class="spectrum-seg"
-                    :class="[fleetTone(t), {active: activeFleetTool && activeFleetTool.id===t.id}]"
-                    @mouseenter="hoverFleetId=t.id"
-                    @focus="hoverFleetId=t.id"
-                    @click="selectFleetTool(t.id)">
-              {{ t.code }}
-            </button>
-          </div>
-          <div class="fleet-readout" v-if="activeFleetTool">
-            <strong>{{ activeFleetTool.code }}</strong>
-            · {{ activeFleetTool.status }}
-            · 剩余 {{ activeFleetTool.life.remaining_min }} min ({{ (activeFleetTool.life.remaining_ratio*100).toFixed(0) }}%)
-            · VB {{ activeFleetTool.life.latest_vb!=null ? activeFleetTool.life.latest_vb.toFixed(3)+' mm' : '-' }}
           </div>
         </div>
 
@@ -1257,11 +1166,33 @@ tbody tr:hover td { background: var(--surface-2); }
           <div class="panel">
             <div class="panel-head">
               <div>
-                <h2>刀具状态分布</h2>
-                <div class="panel-sub">在用 / 待更换 / 已报废实时占比</div>
+                <h2>刀具状态一览</h2>
+                <div class="panel-sub">点击任一刀具切换下方单刀损耗趋势</div>
               </div>
             </div>
-            <div id="chartStatus" class="chart"></div>
+            <div class="table-wrap">
+              <table class="fleet-table">
+                <thead>
+                  <tr><th>编号</th><th>状态</th><th>剩余寿命</th><th>最新 VB</th></tr>
+                </thead>
+                <tbody>
+                  <tr v-for="t in toolList" :key="t.id" :class="{'is-selected': trendTool===t.id}" @click="selectFleetTool(t.id)">
+                    <td><span class="mono-code">{{ t.code }}</span></td>
+                    <td><span class="tag" :class="toolStatusClass(t.status)">{{ t.status }}</span></td>
+                    <td>
+                      <div class="progress-cell">
+                        <span class="progress"><i :class="lifeClass(t.life.remaining_ratio)" :style="{width: clampPct(t.life.remaining_ratio)+'%'}"></i></span>
+                        <span class="mono">{{ (t.life.remaining_ratio*100).toFixed(0) }}%</span>
+                      </div>
+                    </td>
+                    <td class="mono" :class="{'vb-crit': t.life.severe_wear}">{{ t.life.latest_vb!=null ? t.life.latest_vb.toFixed(3)+' mm' : '-' }}</td>
+                  </tr>
+                  <tr v-if="!toolList.length">
+                    <td colspan="4" class="empty-row">暂无刀具数据</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
 
@@ -1524,7 +1455,7 @@ tbody tr:hover td { background: var(--surface-2); }
 
             <div class="diag-panel">
               <div v-if="!predictResult" class="diag-idle">
-                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#8E97A8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                 <h2>等待载入待检图像</h2>
                 <p>载入后系统自动执行 CLIP 域分流：显微高置信图毫秒级直出，边界图与宏观刀具照片路由至 VLM 复核，非刀具图直接拒识且不触发换刀预警。</p>
                 <div class="route-tips">
@@ -1573,17 +1504,17 @@ tbody tr:hover td { background: var(--surface-2); }
                   <div class="bar-list">
                     <div class="bar-row" :class="{'is-active': predictResult.ood_gate.domain==='microscope_tool'}">
                       <span>显微刃口</span>
-                      <div class="bar-track"><div class="bar-fill" :style="{width: clampPct(predictResult.ood_gate.scores.microscope_tool)+'%', background:'#38BDF8'}"></div></div>
+                      <div class="bar-track"><div class="bar-fill" :style="{width: clampPct(predictResult.ood_gate.scores.microscope_tool)+'%', background:'#2563EB'}"></div></div>
                       <span class="bar-val">{{ fmtPct(predictResult.ood_gate.scores.microscope_tool) }}</span>
                     </div>
                     <div class="bar-row" :class="{'is-active': predictResult.ood_gate.domain==='macro_tool'}">
                       <span>宏观刀具</span>
-                      <div class="bar-track"><div class="bar-fill" :style="{width: clampPct(predictResult.ood_gate.scores.macro_tool)+'%', background:'#A78BFA'}"></div></div>
+                      <div class="bar-track"><div class="bar-fill" :style="{width: clampPct(predictResult.ood_gate.scores.macro_tool)+'%', background:'#7C3AED'}"></div></div>
                       <span class="bar-val">{{ fmtPct(predictResult.ood_gate.scores.macro_tool) }}</span>
                     </div>
                     <div class="bar-row" :class="{'is-active': predictResult.ood_gate.domain==='non_tool'}">
                       <span>非刀具</span>
-                      <div class="bar-track"><div class="bar-fill" :style="{width: clampPct(predictResult.ood_gate.scores.non_tool)+'%', background:'#94A3B8'}"></div></div>
+                      <div class="bar-track"><div class="bar-fill" :style="{width: clampPct(predictResult.ood_gate.scores.non_tool)+'%', background:'#64748B'}"></div></div>
                       <span class="bar-val">{{ fmtPct(predictResult.ood_gate.scores.non_tool) }}</span>
                     </div>
                   </div>
@@ -1599,17 +1530,17 @@ tbody tr:hover td { background: var(--surface-2); }
                   <div class="bar-list">
                     <div class="bar-row">
                       <span>轻微磨损</span>
-                      <div class="bar-track"><div class="bar-fill" :style="{width: clampPct(predictResult.probabilities['轻微'])+'%', background:'#22C55E'}"></div></div>
+                      <div class="bar-track"><div class="bar-fill" :style="{width: clampPct(predictResult.probabilities['轻微'])+'%', background:'#16A34A'}"></div></div>
                       <span class="bar-val">{{ fmtPct(predictResult.probabilities['轻微']) }}</span>
                     </div>
                     <div class="bar-row">
                       <span>中等磨损</span>
-                      <div class="bar-track"><div class="bar-fill" :style="{width: clampPct(predictResult.probabilities['中等'])+'%', background:'#F59E0B'}"></div></div>
+                      <div class="bar-track"><div class="bar-fill" :style="{width: clampPct(predictResult.probabilities['中等'])+'%', background:'#D97706'}"></div></div>
                       <span class="bar-val">{{ fmtPct(predictResult.probabilities['中等']) }}</span>
                     </div>
                     <div class="bar-row">
                       <span>严重磨损</span>
-                      <div class="bar-track"><div class="bar-fill" :style="{width: clampPct(predictResult.probabilities['严重'])+'%', background:'#EF4444'}"></div></div>
+                      <div class="bar-track"><div class="bar-fill" :style="{width: clampPct(predictResult.probabilities['严重'])+'%', background:'#DC2626'}"></div></div>
                       <span class="bar-val">{{ fmtPct(predictResult.probabilities['严重']) }}</span>
                     </div>
                   </div>
@@ -1781,7 +1712,7 @@ const api = async (url, opts={}) => {
 };
 
 const PAGE_META = {
-  dashboard: { title: '数据看板', sub: '刀具寿命态势、状态光谱与单刀 VB 磨损趋势' },
+  dashboard: { title: '数据看板', sub: '刀具寿命态势、状态一览与单刀 VB 磨损趋势' },
   tools:     { title: '刀具管理', sub: '维护刀具档案、泰勒折算寿命与生命周期状态' },
   records:   { title: '加工记录', sub: '记录切削参数、工时累计与人工测量 VB 磨损量' },
   predict:   { title: '图像识别', sub: 'CLIP 域路由 → 本地 ResNet18 集成 → 云端 VLM 三层自动降级管道' },
@@ -1799,7 +1730,7 @@ createApp({
       {key:'dashboard',name:'数据看板'},{key:'tools',name:'刀具管理'},{key:'records',name:'加工记录'},
       {key:'predict',name:'图像识别'},{key:'alerts',name:'到期预警'},{key:'ml',name:'模型对照'}],
     dash:{}, toolList:[], recordList:[], alertList:[], ml:{},
-    trendTool:null, hoverFleetId:null, trendPoints:[], trendLoaded:false,
+    trendTool:null, trendPoints:[], trendLoaded:false,
     toolSearch:'', toolFilter:'全部', showToolForm:false,
     toolForm:{code:'',type:'',spec:'',entry_date:'',rated_life_min:60},
     recFilterTool:'', showRecForm:false,
@@ -1813,10 +1744,6 @@ createApp({
   computed:{
     currentMeta(){ return PAGE_META[this.page] || PAGE_META.dashboard; },
     selectedTrendTool(){ return this.toolList.find(t=>t.id===this.trendTool) || null; },
-    activeFleetTool(){
-      const id = this.hoverFleetId || this.trendTool;
-      return this.toolList.find(t=>t.id===id) || this.toolList[0] || null;
-    },
     filteredTools(){
       const kw = this.toolSearch.toLowerCase();
       return this.toolList.filter(t => {
@@ -1836,7 +1763,7 @@ createApp({
   },
   mounted(){
     this._onResize = () => {
-      ['chartLife', 'chartStatus', 'chartTrend'].forEach(id => {
+      ['chartLife', 'chartTrend'].forEach(id => {
         const el = document.getElementById(id);
         const c = el && echarts.getInstanceByDom(el);
         if (c) c.resize();
@@ -1905,12 +1832,6 @@ createApp({
     selectFleetTool(id){
       this.trendTool = id;
       this.loadTrend();
-    },
-    fleetTone(t){
-      if (t.status === '已报废') return 'retired';
-      if (t.life && t.life.severe_wear) return 'crit';
-      if (t.status === '待更换') return 'warn';
-      return 'ok';
     },
     async loadDash(){ this.dash = await api('/api/dashboard'); },
     async loadTools(){
@@ -2104,11 +2025,11 @@ createApp({
       return 'warn';
     },
     confColor(p){
-      if (p.wear_level==='严重') return '#EF4444';
-      if (p.wear_level==='无法识别') return '#94A3B8';
-      if (p.tier===3) return '#A78BFA';
-      if (p.need_review) return '#F59E0B';
-      return '#22C55E';
+      if (p.wear_level==='严重') return '#DC2626';
+      if (p.wear_level==='无法识别') return '#64748B';
+      if (p.tier===3) return '#7C3AED';
+      if (p.need_review) return '#D97706';
+      return '#16A34A';
     },
     lifeClass(r){ return r<0.2?'out':(r<0.4?'low':''); },
     clampPct(v){ const n = Number(v); return isFinite(n) ? Math.max(0, Math.min(100, n*100)) : 0; },
@@ -2118,56 +2039,43 @@ createApp({
     getChart(id){ const el=document.getElementById(id); return el?(echarts.getInstanceByDom(el)||echarts.init(el)):null; },
     renderCharts(){
       if (!this.dash.life_overview) return;
-      const tip = { backgroundColor:'#171B23', borderColor:'#323B4C', textStyle:{color:'#F1F5F9', fontSize:12} };
+      const tip = { backgroundColor:'#FFFFFF', borderColor:'#CBD5E1', borderWidth:1, textStyle:{color:'#0F172A', fontSize:12}, extraCssText:'box-shadow:0 4px 12px rgba(15,23,42,0.08);' };
       const lc = this.getChart('chartLife');
       if (lc) lc.setOption({
         backgroundColor:'transparent',
         tooltip:Object.assign({trigger:'axis', axisPointer:{type:'shadow'}}, tip),
-        legend:{top:0, textStyle:{color:'#A8B1C2', fontSize:12}},
+        legend:{top:0, textStyle:{color:'#475569', fontSize:12}},
         grid:{left:46, right:18, top:38, bottom:30},
-        xAxis:{type:'category', data:this.dash.life_overview.map(x=>x.code), axisLabel:{color:'#A8B1C2', fontSize:12}, axisLine:{lineStyle:{color:'#222834'}}},
-        yAxis:{type:'value', name:'min', nameTextStyle:{color:'#8E97A8', fontSize:12}, axisLabel:{color:'#A8B1C2', fontSize:12}, splitLine:{lineStyle:{color:'rgba(255,255,255,0.06)'}}},
+        xAxis:{type:'category', data:this.dash.life_overview.map(x=>x.code), axisLabel:{color:'#475569', fontSize:12}, axisLine:{lineStyle:{color:'#CBD5E1'}}},
+        yAxis:{type:'value', name:'min', nameTextStyle:{color:'#64748B', fontSize:12}, axisLabel:{color:'#475569', fontSize:12}, splitLine:{lineStyle:{color:'#F1F5F9'}}},
         series:[
-          {name:'已用', type:'bar', stack:'a', barMaxWidth:38, data:this.dash.life_overview.map(x=>x.used_min), itemStyle:{color:'#38BDF8'}},
-          {name:'剩余', type:'bar', stack:'a', barMaxWidth:38, data:this.dash.life_overview.map(x=>x.remaining_min), itemStyle:{color:'#34D399', borderRadius:[4,4,0,0]}}
+          {name:'已用', type:'bar', stack:'a', barMaxWidth:38, data:this.dash.life_overview.map(x=>x.used_min), itemStyle:{color:'#2563EB'}},
+          {name:'剩余', type:'bar', stack:'a', barMaxWidth:38, data:this.dash.life_overview.map(x=>x.remaining_min), itemStyle:{color:'#CBD5E1', borderRadius:[4,4,0,0]}}
         ]
-      });
-      const colorMap = {'在用':'#34D399','待更换':'#FBBF24','已报废':'#64748B'};
-      const sc = this.getChart('chartStatus');
-      if (sc) sc.setOption({
-        backgroundColor:'transparent',
-        tooltip:Object.assign({trigger:'item', formatter:'{b}: {c} 把 ({d}%)'}, tip),
-        legend:{bottom:0, textStyle:{color:'#A8B1C2', fontSize:12}},
-        series:[{
-          type:'pie', radius:['48%','74%'], center:['50%','44%'],
-          itemStyle:{borderRadius:5, borderColor:'#11141A', borderWidth:2},
-          label:{formatter:'{b}\n{c} 把', color:'#E2E8F0', fontSize:12},
-          data:(this.dash.status_dist||[]).map(d=>({name:d.name, value:d.value, itemStyle:{color:colorMap[d.name]||'#38BDF8'}}))
-        }]
       });
       this.loadTrend();
     },
     renderTrend(points){
       const tc = this.getChart('chartTrend');
       if (!tc) return;
-      const tip = { backgroundColor:'#171B23', borderColor:'#323B4C', textStyle:{color:'#F1F5F9', fontSize:12} };
+      const tip = { backgroundColor:'#FFFFFF', borderColor:'#CBD5E1', borderWidth:1, textStyle:{color:'#0F172A', fontSize:12}, extraCssText:'box-shadow:0 4px 12px rgba(15,23,42,0.08);' };
       const maxVb = Math.max(0.5, ...points.map(p=>Number(p.wear_vb||0)*1.2));
       tc.setOption({
         backgroundColor:'transparent',
         tooltip:Object.assign({trigger:'axis'}, tip),
-        legend:{top:0, data:['累计时长(min)','磨损量VB(mm)'], textStyle:{color:'#A8B1C2', fontSize:12}},
+        legend:{top:0, data:['累计时长(min)','磨损量VB(mm)'], textStyle:{color:'#475569', fontSize:12}},
         grid:{left:48, right:60, top:38, bottom:34},
-        xAxis:{type:'category', data:points.map(p=>p.date), axisLabel:{color:'#A8B1C2', fontSize:12}, axisLine:{lineStyle:{color:'#222834'}}},
+        xAxis:{type:'category', data:points.map(p=>p.date), axisLabel:{color:'#475569', fontSize:12}, axisLine:{lineStyle:{color:'#CBD5E1'}}},
         yAxis:[
-          {type:'value', name:'min', nameTextStyle:{color:'#8E97A8', fontSize:12}, axisLabel:{color:'#A8B1C2', fontSize:12}, splitLine:{lineStyle:{color:'rgba(255,255,255,0.06)'}}},
-          {type:'value', name:'mm', min:0, max:Number(maxVb.toFixed(2)), nameTextStyle:{color:'#8E97A8', fontSize:12}, axisLabel:{color:'#A8B1C2', fontSize:12}, splitLine:{show:false}}
+          {type:'value', name:'min', nameTextStyle:{color:'#64748B', fontSize:12}, axisLabel:{color:'#475569', fontSize:12}, splitLine:{lineStyle:{color:'#F1F5F9'}}},
+          {type:'value', name:'mm', min:0, max:Number(maxVb.toFixed(2)), nameTextStyle:{color:'#64748B', fontSize:12}, axisLabel:{color:'#475569', fontSize:12}, splitLine:{show:false}}
         ],
         series:[
           {name:'累计时长(min)', type:'line', smooth:true, data:points.map(p=>p.cum_min),
-           itemStyle:{color:'#38BDF8'}, lineStyle:{width:2}, areaStyle:{color:'rgba(56,189,248,0.12)'}},
+           itemStyle:{color:'#2563EB'}, lineStyle:{width:2}, areaStyle:{color:'rgba(37, 99, 235, 0.08)'}},
           {name:'磨损量VB(mm)', type:'line', smooth:true, yAxisIndex:1, data:points.map(p=>p.wear_vb),
-           itemStyle:{color:'#F87171'}, lineStyle:{width:2.2},
-           markLine:{symbol:'none', data:[{yAxis:0.3}], lineStyle:{color:'#FCA5A5', type:'dashed', width:1.5}, label:{position:'insideEndTop', formatter:'ISO 3685 0.30 mm', color:'#FCA5A5', fontSize:12, backgroundColor:'#11141A', padding:[2,6], borderRadius:3}}}
+           itemStyle:{color:'#DC2626'}, lineStyle:{width:2.2},
+           markLine:{symbol:'none', data:[{yAxis:0.3}], lineStyle:{color:'#DC2626', type:'dashed', width:1.5}, label:{position:'insideEndTop', formatter:'ISO 3685 0.30 mm', color:'#B91C1C', fontSize:12, backgroundColor:'#FEF2F2', borderColor:'#FECACA', borderWidth:1, padding:[3,7], borderRadius:4}}}
         ]
       });
     },
