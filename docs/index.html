@@ -606,6 +606,7 @@ tbody tr:hover td { background: var(--surface-2); }
   font-size: 13px;
   font-weight: 600;
   color: var(--text);
+  white-space: nowrap;
 }
 .ops-cell { display: flex; align-items: center; gap: 8px; }
 .status-select { padding: 4px 8px; font-size: 12px; }
@@ -1256,7 +1257,7 @@ tbody tr:hover td { background: var(--surface-2); }
               </div>
               <div class="toolbar-left">
                 <select v-model.number="trendTool" @change="loadTrend" class="filter-select" aria-label="选择刀具">
-                  <option v-for="t in toolList" :key="t.id" :value="t.id">{{ t.code }} · {{ t.type || '刀具' }}</option>
+                  <option v-for="t in toolList" :key="t.id" :value="t.id">{{ toolLabel(t) }}</option>
                 </select>
                 <div class="inline-summary" v-if="selectedTrendTool">
                   <span>已用 <strong>{{ selectedTrendTool.life.used_min }}</strong> min</span>
@@ -1289,7 +1290,7 @@ tbody tr:hover td { background: var(--surface-2); }
 
         <div v-if="showToolForm && role==='admin'" class="form-panel">
           <div class="form-grid">
-            <label class="field">刀具编号 *<input v-model.trim="toolForm.code" placeholder="如 T-MILL-03"></label>
+            <label class="field">刀具编号 *<input v-model.trim="toolForm.code" placeholder="如 T05 精铣刀"></label>
             <label class="field">类型<input v-model.trim="toolForm.type" placeholder="铣刀 / 车刀 / 钻头"></label>
             <label class="field">规格<input v-model.trim="toolForm.spec" placeholder="如 Φ12 4刃"></label>
             <label class="field">入库日期<input v-model="toolForm.entry_date" type="date"></label>
@@ -1354,7 +1355,7 @@ tbody tr:hover td { background: var(--surface-2); }
           <div class="toolbar-left">
             <select v-model="recFilterTool" class="filter-select" aria-label="按刀具筛选">
               <option value="">全部刀具（{{ recordList.length }} 条）</option>
-              <option v-for="t in toolList" :key="t.id" :value="t.id">{{ t.code }} · {{ t.type || '刀具' }}</option>
+              <option v-for="t in toolList" :key="t.id" :value="t.id">{{ toolLabel(t) }}</option>
             </select>
           </div>
           <button @click="showRecForm=!showRecForm">{{ showRecForm ? '收起表单' : '+ 新增记录' }}</button>
@@ -1364,7 +1365,7 @@ tbody tr:hover td { background: var(--surface-2); }
           <div class="form-grid">
             <label class="field">目标刀具
               <select v-model.number="recForm.tool_id">
-                <option v-for="t in toolList" :key="t.id" :value="t.id">{{ t.code }} · {{ t.type || '刀具' }}</option>
+                <option v-for="t in toolList" :key="t.id" :value="t.id">{{ toolLabel(t) }}</option>
               </select>
             </label>
             <label class="field">切削速度 (m/min)<input v-model.number="recForm.cutting_speed" type="number" min="0.1" step="1"></label>
@@ -1447,7 +1448,7 @@ tbody tr:hover td { background: var(--surface-2); }
             <div class="upload-col">
               <label class="field">关联刀具
                 <select v-model.number="predictTool">
-                  <option v-for="t in toolList" :key="t.id" :value="t.id">{{ t.code }} · {{ t.type || '刀具' }}（{{ t.status }}）</option>
+                  <option v-for="t in toolList" :key="t.id" :value="t.id">{{ toolLabel(t) }}（{{ t.status }}）</option>
                 </select>
               </label>
 
@@ -1795,10 +1796,10 @@ const mockState = {
   predictionTotal: 6,
   users: [{ username: 'admin', password: '', role: 'admin' }, { username: 'operator', password: '', role: 'operator' }],
   tools: [
-    { id: 1, code: 'T-MILL-01', type: '铣刀', spec: 'Φ12 4刃硬质合金', entry_date: '2026-10-12', rated_life_min: 60, status: '在用' },
-    { id: 2, code: 'T-MILL-02', type: '铣刀', spec: 'Φ10 球头立铣刀', entry_date: '2026-10-18', rated_life_min: 55, status: '待更换' },
-    { id: 3, code: 'T-TURN-01', type: '车刀', spec: 'CNMG120408 可转位', entry_date: '2026-10-25', rated_life_min: 80, status: '在用' },
-    { id: 4, code: 'T-DRILL-01', type: '钻头', spec: 'Φ8.5 内冷合金钻', entry_date: '2026-11-02', rated_life_min: 70, status: '已报废' }
+    { id: 1, code: 'T01 铣刀', type: '铣刀', spec: 'Φ12 4刃硬质合金', entry_date: '2026-10-12', rated_life_min: 60, status: '在用' },
+    { id: 2, code: 'T02 球头铣刀', type: '铣刀', spec: 'Φ10 球头立铣刀', entry_date: '2026-10-18', rated_life_min: 55, status: '待更换' },
+    { id: 3, code: 'T03 车刀', type: '车刀', spec: 'CNMG120408 可转位', entry_date: '2026-10-25', rated_life_min: 80, status: '在用' },
+    { id: 4, code: 'T04 钻头', type: '钻头', spec: 'Φ8.5 内冷合金钻', entry_date: '2026-11-02', rated_life_min: 70, status: '已报废' }
   ],
   records: [
     { id: 1, tool_id: 1, cutting_speed: 145, feed_rate: 0.18, cutting_depth: 1.0, duration_min: 10, wear_vb: 0.068, created_at: '2026-12-01 09:15:00' },
@@ -1812,8 +1813,8 @@ const mockState = {
     { id: 9, tool_id: 4, cutting_speed: 155, feed_rate: 0.20, cutting_depth: 1.0, duration_min: 52, wear_vb: 0.365, created_at: '2026-11-28 17:10:00' }
   ],
   alerts: [
-    { id: 2, tool_id: 2, tool_code: 'T-MILL-02', level: 'warning', reason: '人工测量后刀面磨损量 VB 0.312 mm ≥ 0.30 mm（ISO 3685 磨钝标准）；请安排换刀', status: '未处理', created_at: '2026-12-09 15:05:12' },
-    { id: 1, tool_id: 4, tool_code: 'T-DRILL-01', level: 'critical', reason: '剩余寿命额度 0.00 min（0.0%），低于阈值；刀具已报废归档', status: '已处理', created_at: '2026-11-28 17:11:04' }
+    { id: 2, tool_id: 2, tool_code: 'T02 球头铣刀', level: 'warning', reason: '人工测量后刀面磨损量 VB 0.312 mm ≥ 0.30 mm（ISO 3685 磨钝标准）；请安排换刀', status: '未处理', created_at: '2026-12-09 15:05:12' },
+    { id: 1, tool_id: 4, tool_code: 'T04 钻头', level: 'critical', reason: '剩余寿命额度 0.00 min（0.0%），低于阈值；刀具已报废归档', status: '已处理', created_at: '2026-11-28 17:11:04' }
   ]
 };
 
@@ -2317,6 +2318,7 @@ createApp({
       }catch(e){ this.opErr=e.message; }
     },
     toolCode(id){ const t=this.toolList.find(x=>x.id===id); return t?t.code:id; },
+    toolLabel(t){ return (t.type && !String(t.code||'').includes(t.type)) ? `${t.code} · ${t.type}` : t.code; },
     statusCount(st){ return this.toolList.filter(t=>t.status===st).length; },
     alertCount(st){ return st==='全部' ? this.alertList.length : this.alertList.filter(a=>a.status===st).length; },
     toolStatusClass(st){ return st==='在用'?'ok':(st==='待更换'?'warn':'neutral'); },
