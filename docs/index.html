@@ -1295,7 +1295,7 @@ tbody tr.is-retired:hover { opacity: 1; }
 
         <div v-if="showToolForm && role==='admin'" class="form-panel">
           <div class="form-grid">
-            <label class="field">刀具编号 *<input v-model.trim="toolForm.code" placeholder="如 T05 精铣刀"></label>
+            <label class="field">刀具编号 *<input v-model.trim="toolForm.code" placeholder="如 M03 精铣刀"></label>
             <label class="field">类型<input v-model.trim="toolForm.type" placeholder="铣刀 / 车刀 / 钻头"></label>
             <label class="field">规格<input v-model.trim="toolForm.spec" placeholder="如 Φ12 4刃"></label>
             <label class="field">入库日期<input v-model="toolForm.entry_date" type="date"></label>
@@ -1801,10 +1801,10 @@ const mockState = {
   predictionTotal: 6,
   users: [{ username: 'admin', password: '', role: 'admin' }, { username: 'operator', password: '', role: 'operator' }],
   tools: [
-    { id: 1, code: 'T01 铣刀', type: '铣刀', spec: 'Φ12 4刃硬质合金', entry_date: '2026-10-12', rated_life_min: 60, status: '在用' },
-    { id: 2, code: 'T02 球头铣刀', type: '铣刀', spec: 'Φ10 球头立铣刀', entry_date: '2026-10-18', rated_life_min: 55, status: '待更换' },
-    { id: 3, code: 'T03 车刀', type: '车刀', spec: 'CNMG120408 可转位', entry_date: '2026-10-25', rated_life_min: 80, status: '在用' },
-    { id: 4, code: 'T04 钻头', type: '钻头', spec: 'Φ8.5 内冷合金钻', entry_date: '2026-11-02', rated_life_min: 70, status: '已报废' }
+    { id: 1, code: 'M01 铣刀', type: '铣刀', spec: 'Φ12 4刃硬质合金', entry_date: '2026-10-12', rated_life_min: 60, status: '在用' },
+    { id: 2, code: 'M02 球头铣刀', type: '铣刀', spec: 'Φ10 球头立铣刀', entry_date: '2026-10-18', rated_life_min: 55, status: '待更换' },
+    { id: 3, code: 'C01 车刀', type: '车刀', spec: 'CNMG120408 可转位', entry_date: '2026-10-25', rated_life_min: 80, status: '在用' },
+    { id: 4, code: 'Z01 钻头', type: '钻头', spec: 'Φ8.5 内冷合金钻', entry_date: '2026-11-02', rated_life_min: 70, status: '已报废' }
   ],
   records: [
     { id: 1, tool_id: 1, cutting_speed: 145, feed_rate: 0.18, cutting_depth: 1.0, duration_min: 10, wear_vb: 0.068, created_at: '2026-12-01 09:15:00' },
@@ -1818,8 +1818,8 @@ const mockState = {
     { id: 9, tool_id: 4, cutting_speed: 155, feed_rate: 0.20, cutting_depth: 1.0, duration_min: 52, wear_vb: 0.365, created_at: '2026-11-28 17:10:00' }
   ],
   alerts: [
-    { id: 2, tool_id: 2, tool_code: 'T02 球头铣刀', level: 'warning', reason: '人工测量后刀面磨损量 VB 0.312 mm ≥ 0.30 mm（ISO 3685 磨钝标准）；请安排换刀', status: '未处理', created_at: '2026-12-09 15:05:12' },
-    { id: 1, tool_id: 4, tool_code: 'T04 钻头', level: 'critical', reason: '剩余寿命额度 0.00 min（0.0%），低于阈值；刀具已报废归档', status: '已处理', created_at: '2026-11-28 17:11:04' }
+    { id: 2, tool_id: 2, tool_code: 'M02 球头铣刀', level: 'warning', reason: '人工测量后刀面磨损量 VB 0.312 mm ≥ 0.30 mm（ISO 3685 磨钝标准）；请安排换刀', status: '未处理', created_at: '2026-12-09 15:05:12' },
+    { id: 1, tool_id: 4, tool_code: 'Z01 钻头', level: 'critical', reason: '剩余寿命额度 0.00 min（0.0%），低于阈值；刀具已报废归档', status: '已处理', created_at: '2026-11-28 17:11:04' }
   ]
 };
 
