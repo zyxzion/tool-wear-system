@@ -80,7 +80,7 @@ def resolve_alert(
             if t:
                 if action == "retire":
                     t.status = "已报废"
-                elif action == "restore":
+                elif action == "restore" and t.status != "已报废":
                     other_open = (
                         db.query(Alert)
                         .filter(Alert.tool_id == a.tool_id, Alert.id != a.id, Alert.status == "未处理")

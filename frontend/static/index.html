@@ -1829,8 +1829,8 @@ tbody tr:hover td { background: var(--surface-2); }
                     <button class="danger sm" :disabled="resolvingId===a.id" @click="resolveAlert(a, 'retire')" title="确认已换刀，标记预警已处理并将该刀具归档为已报废">
                       {{ resolvingId===a.id ? '处理中…' : '报废归档' }}
                     </button>
-                    <button class="ghost sm" :disabled="resolvingId===a.id" @click="resolveAlert(a, 'restore')" title="复核确认可继续服役，标记预警已处理并将该刀具恢复为在用">
-                      恢复在用
+                    <button class="ghost sm" :disabled="resolvingId===a.id" @click="resolveAlert(a, 'restore')" title="复核确认无异常或误报，标记预警已处理并将该刀具恢复为在用">
+                      误报·继续用
                     </button>
                   </div>
                   <span v-else class="muted" style="font-size:12px">已归档</span>
@@ -2238,6 +2238,18 @@ createApp({
       return m[d] || d || '-';
     },
     async resolveAlert(alert, action){
+      const code = alert.tool_code || this.toolCode(alert.tool_id);
+      if (action === 'restore') {
+        const tool = this.toolList.find(x => x.id === alert.tool_id);
+        if (tool && tool.status === '已报废') {
+          if (!confirm(`${code} 已标记「已报废」归档，不可恢复为在用。是否仅将此条预警标记为已处理？`)) return;
+        } else if (tool && tool.life && (tool.life.severe_wear || tool.life.remaining_ratio <= 0.2)) {
+          const reasons = [];
+          if (tool.life.severe_wear && tool.life.latest_vb != null) reasons.push(`实测 VB ${tool.life.latest_vb.toFixed(3)} mm ≥ 0.30 mm 换刀线`);
+          if (tool.life.remaining_ratio <= 0.2) reasons.push(`剩余寿命仅 ${(tool.life.remaining_ratio*100).toFixed(0)}%（${tool.life.remaining_min} min）`);
+          if (!confirm(`警告：${code} 硬指标已超限（${reasons.join('，')}）。确认仍要忽略预警并改回「在用」吗？`)) return;
+        }
+      }
       this.opErr=''; this.resolvingId=alert.id;
       try{
         const res = await api('/api/alerts/'+alert.id+'/resolve',{
@@ -2245,9 +2257,10 @@ createApp({
           body: JSON.stringify({ action })
         });
         await Promise.all([this.loadAlerts(), this.loadTools(), this.loadDash()]);
-        const code = alert.tool_code || this.toolCode(alert.tool_id);
         if (action === 'retire') {
           this.toast(`预警已处理，${code} 已归档为「已报废」`);
+        } else if (res && res.tool_status === '已报废') {
+          this.toast(`预警已处理（${code} 已报废归档，保持报废状态）`);
         } else if (res && res.tool_status === '在用') {
           this.toast(`预警已处理，${code} 已恢复为「在用」`);
         } else {
