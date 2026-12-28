@@ -1825,9 +1825,14 @@ tbody tr:hover td { background: var(--surface-2); }
                 <td><span class="tag" :class="a.status==='未处理'?'warn':'ok'">{{ a.status }}</span></td>
                 <td class="muted mono">{{ fmtTime(a.created_at) }}</td>
                 <td>
-                  <button v-if="a.status==='未处理'" class="ghost sm" :disabled="resolvingId===a.id" @click="resolveAlert(a.id)">
-                    {{ resolvingId===a.id ? '处理中…' : '标记已处理' }}
-                  </button>
+                  <div v-if="a.status==='未处理'" class="ops-cell">
+                    <button class="danger sm" :disabled="resolvingId===a.id" @click="resolveAlert(a, 'retire')" title="确认已换刀，标记预警已处理并将该刀具归档为已报废">
+                      {{ resolvingId===a.id ? '处理中…' : '报废归档' }}
+                    </button>
+                    <button class="ghost sm" :disabled="resolvingId===a.id" @click="resolveAlert(a, 'restore')" title="复核确认可继续服役，标记预警已处理并将该刀具恢复为在用">
+                      恢复在用
+                    </button>
+                  </div>
                   <span v-else class="muted" style="font-size:12px">已归档</span>
                 </td>
               </tr>
@@ -2232,12 +2237,22 @@ createApp({
       const m = { microscope_tool:'显微刃口', macro_tool:'宏观刀具', non_tool:'非刀具' };
       return m[d] || d || '-';
     },
-    async resolveAlert(id){
-      this.opErr=''; this.resolvingId=id;
+    async resolveAlert(alert, action){
+      this.opErr=''; this.resolvingId=alert.id;
       try{
-        await api('/api/alerts/'+id+'/resolve',{method:'POST'});
-        await Promise.all([this.loadAlerts(), this.loadDash()]);
-        this.toast('预警已标记为已处理');
+        const res = await api('/api/alerts/'+alert.id+'/resolve',{
+          method:'POST',
+          body: JSON.stringify({ action })
+        });
+        await Promise.all([this.loadAlerts(), this.loadTools(), this.loadDash()]);
+        const code = alert.tool_code || this.toolCode(alert.tool_id);
+        if (action === 'retire') {
+          this.toast(`预警已处理，${code} 已归档为「已报废」`);
+        } else if (res && res.tool_status === '在用') {
+          this.toast(`预警已处理，${code} 已恢复为「在用」`);
+        } else {
+          this.toast('预警已标记为已处理');
+        }
       }catch(e){ this.opErr=e.message; }
       finally{ this.resolvingId=null; }
     },

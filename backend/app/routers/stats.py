@@ -1,4 +1,5 @@
-from fastapi import APIRouter, Depends
+from typing import Optional
+from fastapi import APIRouter, Body, Depends
 from sqlalchemy.orm import Session
 from ..database import get_db
 from ..models import Tool, Alert, MachiningRecord, Prediction
@@ -63,10 +64,33 @@ def list_alerts(db: Session = Depends(get_db), u=Depends(current_user)):
 
 
 @router.post("/alerts/{alert_id}/resolve")
-def resolve_alert(alert_id: int, db: Session = Depends(get_db), u=Depends(current_user)):
+def resolve_alert(
+    alert_id: int,
+    payload: Optional[dict] = Body(default=None),
+    db: Session = Depends(get_db),
+    u=Depends(current_user),
+):
     a = db.query(Alert).get(alert_id)
-    if a: a.status = "已处理"; db.commit()
-    return {"ok": True}
+    tool_status = None
+    if a:
+        a.status = "已处理"
+        action = (payload or {}).get("action")
+        if action in ("retire", "restore") and a.tool_id is not None:
+            t = db.query(Tool).get(a.tool_id)
+            if t:
+                if action == "retire":
+                    t.status = "已报废"
+                elif action == "restore":
+                    other_open = (
+                        db.query(Alert)
+                        .filter(Alert.tool_id == a.tool_id, Alert.id != a.id, Alert.status == "未处理")
+                        .first()
+                    )
+                    if not other_open:
+                        t.status = "在用"
+                tool_status = t.status
+        db.commit()
+    return {"ok": True, "tool_status": tool_status}
 
 
 @router.get("/ml-compare")
