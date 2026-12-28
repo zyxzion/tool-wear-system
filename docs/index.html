@@ -2373,6 +2373,7 @@ createApp({
         legend:{show:false},
         tooltip:{
           trigger:'axis',
+          confine:true,
           backgroundColor:'#FFFFFF', borderColor:'#CBD5E1', borderWidth:1,
           textStyle:{color:'#0F172A', fontSize:12},
           extraCssText:'box-shadow:0 4px 12px rgba(15,23,42,0.08);',
@@ -2426,10 +2427,17 @@ createApp({
           data: points.map(p => {
             const v = p.wear_vb == null ? null : Number(p.wear_vb);
             const over = v != null && isFinite(v) && v >= 0.3;
+            const nearLine = v != null && isFinite(v) && v >= 0.24 && v < 0.3;
             return {
               value: v,
               itemStyle:{color: over ? '#DC2626' : '#2563EB', borderColor:'#FFFFFF', borderWidth:2},
-              label:{color: over ? '#B91C1C' : '#0F172A'}
+              label:{
+                position: nearLine ? 'bottom' : 'top',
+                color: over ? '#B91C1C' : '#0F172A',
+                backgroundColor: over ? 'rgba(254, 242, 242, 0.92)' : 'rgba(255, 255, 255, 0.88)',
+                padding:[1, 4],
+                borderRadius:3
+              }
             };
           }),
           markArea:{
@@ -2443,7 +2451,7 @@ createApp({
             data:[{yAxis:0.3}],
             lineStyle:{color:'#DC2626', type:'dashed', width:1.5},
             label:{
-              position:'insideEndTop',
+              position:'insideStartTop',
               formatter:'换刀警戒线 0.30 mm',
               color:'#B91C1C',
               fontSize:12,
