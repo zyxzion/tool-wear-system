@@ -606,9 +606,13 @@ tbody tr:hover td { background: var(--surface-2); }
   font-size: 13px;
   font-weight: 600;
   color: var(--text);
+  white-space: nowrap;
 }
 .ops-cell { display: flex; align-items: center; gap: 8px; }
-.status-select { padding: 4px 8px; font-size: 12px; }
+.status-select { padding: 4px 10px; font-size: 12px; font-weight: 600; border-radius: 999px; cursor: pointer; }
+.status-select.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); }
+.status-select.warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+.status-select.neutral { background: var(--neu-bg); color: var(--neu); border-color: var(--neu-border); }
 
 /* ===== 语义标签（WCAG AA ≥ 4.5:1） ===== */
 .tag {
@@ -1332,16 +1336,16 @@ tbody tr:hover td { background: var(--surface-2); }
                   </span>
                   <span v-else class="muted">-</span>
                 </td>
-                <td><span class="tag" :class="toolStatusClass(t.status)">{{ t.status }}</span></td>
+                <td>
+                  <select v-if="role==='admin'" class="status-select" :class="toolStatusClass(t.status)" :value="t.status" @change="updateToolStatus(t, $event.target.value, $event)" aria-label="更新刀具状态">
+                    <option value="在用">在用</option>
+                    <option value="待更换">待更换</option>
+                    <option value="已报废">已报废</option>
+                  </select>
+                  <span v-else class="tag" :class="toolStatusClass(t.status)">{{ t.status }}</span>
+                </td>
                 <td v-if="role==='admin'">
-                  <div class="ops-cell">
-                    <select class="status-select" :value="t.status" @change="updateToolStatus(t, $event.target.value, $event)" aria-label="更新刀具状态">
-                      <option value="在用">在用</option>
-                      <option value="待更换">待更换</option>
-                      <option value="已报废">已报废</option>
-                    </select>
-                    <button class="danger sm" @click="delTool(t.id)">删除</button>
-                  </div>
+                  <button class="danger sm" @click="delTool(t.id)">删除</button>
                 </td>
               </tr>
               <tr v-if="filteredTools.length===0">
@@ -1939,7 +1943,7 @@ createApp({
       }
     },
     async delTool(id){
-      if (!confirm('确认删除该刀具？存在关联记录的刀具将被拦截。')) return;
+      if (!confirm('确认删除该刀具？仅支持删除无历史记录的新建空刀具；已有记录的刀具将被拦截保护。')) return;
       this.opErr='';
       try{
         await api('/api/tools/'+id,{method:'DELETE'});

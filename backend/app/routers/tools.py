@@ -57,6 +57,11 @@ def delete_tool(tool_id: int, db: Session = Depends(get_db), u=Depends(require_a
     if not t: raise HTTPException(404, "刀具不存在")
     for mdl in (MachiningRecord, Prediction, Alert, WearImage):
         if db.query(mdl).filter(mdl.tool_id == tool_id).first():
-            raise HTTPException(400, "该刀具存在关联加工/识别/预警记录，无法物理删除，请将状态改为「已报废」")
+            msg = (
+                "该刀具存在关联加工/识别/预警记录，为保证质量追溯无法物理删除（当前已标记「已报废」归档，无需删除）"
+                if t.status == "已报废"
+                else "该刀具存在关联加工/识别/预警记录，为保证质量追溯无法物理删除；请改为「已报废」归档代替删除"
+            )
+            raise HTTPException(400, msg)
     db.delete(t); db.commit()
     return {"deleted": tool_id}
