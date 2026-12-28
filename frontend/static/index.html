@@ -595,6 +595,8 @@ td {
 }
 tbody tr:last-child td { border-bottom: none; }
 tbody tr:hover td { background: var(--surface-2); }
+tbody tr.is-retired { opacity: 0.62; transition: opacity 140ms ease-out; }
+tbody tr.is-retired:hover { opacity: 1; }
 .empty-row {
   text-align: center;
   padding: 32px 16px;
@@ -1237,7 +1239,7 @@ tbody tr:hover td { background: var(--surface-2); }
                   <tr><th>编号</th><th>状态</th><th>剩余寿命</th><th>最新 VB</th></tr>
                 </thead>
                 <tbody>
-                  <tr v-for="t in toolList" :key="t.id" :class="{'is-selected': trendTool===t.id}" @click="selectFleetTool(t.id)">
+                  <tr v-for="t in sortedTools" :key="t.id" :class="{'is-selected': trendTool===t.id, 'is-retired': t.status==='已报废'}" @click="selectFleetTool(t.id)">
                     <td><span class="mono-code">{{ t.code }}</span></td>
                     <td><span class="tag" :class="toolStatusClass(t.status)">{{ t.status }}</span></td>
                     <td>
@@ -1315,7 +1317,7 @@ tbody tr:hover td { background: var(--surface-2); }
               </tr>
             </thead>
             <tbody>
-              <tr v-for="t in filteredTools" :key="t.id">
+              <tr v-for="t in filteredTools" :key="t.id" :class="{'is-retired': t.status==='已报废'}">
                 <td><span class="mono-code">{{ t.code }}</span></td>
                 <td>
                   <div>{{ t.type || '-' }}</div>
@@ -1806,9 +1808,13 @@ createApp({
   computed:{
     currentMeta(){ return PAGE_META[this.page] || PAGE_META.dashboard; },
     selectedTrendTool(){ return this.toolList.find(t=>t.id===this.trendTool) || null; },
+    sortedTools(){
+      const rank = s => s === '待更换' ? 0 : (s === '已报废' ? 2 : 1);
+      return [...this.toolList].sort((a, b) => rank(a.status) - rank(b.status) || a.id - b.id);
+    },
     filteredTools(){
       const kw = this.toolSearch.toLowerCase();
-      return this.toolList.filter(t => {
+      return this.sortedTools.filter(t => {
         if (this.toolFilter !== '全部' && t.status !== this.toolFilter) return false;
         if (!kw) return true;
         return [t.code, t.type, t.spec].some(v => (v||'').toLowerCase().includes(kw));
