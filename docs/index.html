@@ -2047,8 +2047,8 @@ const api = async (url, opts = {}) => {
     const t = mockState.tools.find(x => x.id === id);
     if (mockState.records.some(r => r.tool_id === id) || mockState.alerts.some(a => a.tool_id === id)) {
       const msg = (t && t.status === '已报废')
-        ? '该刀具存在关联加工/识别/预警记录，为保证质量追溯无法物理删除（当前已标记「已报废」归档，无需删除）'
-        : '该刀具存在关联加工/识别/预警记录，为保证质量追溯无法物理删除；请改为「已报废」归档代替删除';
+        ? '仅无任何加工/识别/预警记录的新建或误录刀具允许删除；该刀具已有历史记录，为保证质量追溯已保留在「已报废归档」中'
+        : '仅无任何加工/识别/预警记录的新建或误录刀具允许删除；该刀具已有历史记录，请改为「已报废」归档代替删除';
       throw new Error(msg);
     }
     mockState.tools = mockState.tools.filter(x => x.id !== id);
