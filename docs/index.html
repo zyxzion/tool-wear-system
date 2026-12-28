@@ -343,28 +343,18 @@ label.field {
 .workspace {
   max-width: 1360px;
   margin: 0 auto;
-  padding: 28px 24px 56px;
+  padding: 20px 24px 48px;
 }
-.page-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin-bottom: 24px;
-}
-.page-head h1 {
-  margin: 0;
-  font-size: 24px;
-  font-weight: 600;
-  line-height: 1.32;
-  letter-spacing: -0.025em;
-  color: var(--text);
-}
-.page-sub {
-  margin: 4px 0 0;
-  font-size: 13px;
-  color: var(--text-sec);
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .op-err {
@@ -465,11 +455,11 @@ label.field {
   margin-bottom: 18px;
 }
 .kpi-cell {
-  padding: 18px 22px;
+  padding: 14px 20px;
   border-right: 1px solid var(--border);
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
 }
 .kpi-cell:last-child { border-right: none; }
 .kpi-lbl {
@@ -477,23 +467,37 @@ label.field {
   font-weight: 500;
   color: var(--text-sec);
 }
+.kpi-val-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
 .kpi-num {
   font-family: var(--font-mono);
-  font-size: 30px;
+  font-size: 28px;
   font-weight: 600;
-  line-height: 1.1;
+  line-height: 1.15;
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
   color: var(--text);
 }
 .kpi-num.is-crit { color: var(--crit); }
-.kpi-meta {
+.kpi-hint {
   font-size: 12px;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
+  color: var(--crit);
+  font-weight: 500;
 }
 
-/* ===== 看板刀具状态一览 ===== */
+/* ===== 看板一屏双栏 ===== */
+.dash-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+  gap: 18px;
+  align-items: stretch;
+}
+.dash-split > .panel { margin-bottom: 0; display: flex; flex-direction: column; }
+.fleet-table .progress { width: 56px; }
 .fleet-table tbody tr { cursor: pointer; }
 .fleet-table tbody tr.is-selected td { background: var(--accent-bg); }
 .fleet-table tbody tr.is-selected .mono-code { color: var(--accent); }
@@ -1018,6 +1022,7 @@ tbody tr:hover td { background: var(--surface-2); }
   .kpi-ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .kpi-cell:nth-child(2) { border-right: none; }
   .kpi-cell:nth-child(1), .kpi-cell:nth-child(2) { border-bottom: 1px solid var(--border); }
+  .dash-split { grid-template-columns: 1fr; }
   .predict-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 960px) {
@@ -1100,26 +1105,17 @@ tbody tr:hover td { background: var(--surface-2); }
           </nav>
         </div>
         <div class="header-right">
-          <button class="ghost sm" :disabled="refreshing" @click="refreshAll">
-            <span v-if="refreshing" class="spinner light"></span>{{ refreshing ? '刷新中…' : '刷新' }}
-          </button>
+          <button v-if="page!=='predict'" class="sm" @click="switchPage('predict')">进入图像识别 →</button>
           <div class="user-chip">
             <span class="user-name">{{ username }}</span>
-            <span class="role-pill">{{ role==='admin' ? '管理员' : '操作员' }}</span>
+            <span class="role-pill">演示</span>
           </div>
-          <button class="ghost sm" @click="logout">退出</button>
         </div>
       </div>
     </header>
 
     <main class="workspace">
-      <div class="page-head">
-        <div>
-          <h1>{{ currentMeta.title }}</h1>
-          <p class="page-sub">{{ currentMeta.sub }}</p>
-        </div>
-        <button v-if="page==='dashboard'" @click="switchPage('predict')">进入三层图像识别 →</button>
-      </div>
+      <h1 class="sr-only">{{ currentMeta.title }}</h1>
 
       <div v-if="opErr" class="op-err" role="alert">
         <span>{{ opErr }}</span>
@@ -1132,42 +1128,30 @@ tbody tr:hover td { background: var(--surface-2); }
           <div class="kpi-cell">
             <span class="kpi-lbl">刀具总数</span>
             <span class="kpi-num">{{ dash.tool_total ?? '-' }}</span>
-            <span class="kpi-meta">在用 {{ statusCount('在用') }} · 待更换 {{ statusCount('待更换') }}</span>
           </div>
           <div class="kpi-cell">
             <span class="kpi-lbl">加工记录</span>
             <span class="kpi-num">{{ dash.record_total ?? '-' }}</span>
-            <span class="kpi-meta" v-if="dash.constants">v₀={{ dash.constants.base_speed_v0 }} m/min · n={{ dash.constants.taylor_n }}</span>
-            <span class="kpi-meta" v-else>工艺参数与 VB 流水</span>
           </div>
           <div class="kpi-cell">
-            <span class="kpi-lbl">图像识别次数</span>
+            <span class="kpi-lbl">图像识别</span>
             <span class="kpi-num">{{ dash.prediction_total ?? '-' }}</span>
-            <span class="kpi-meta" v-if="dash.constants">预警阈值 {{ Math.round((dash.constants.alert_ratio||0.2)*100) }}% 剩余寿命</span>
-            <span class="kpi-meta" v-else>CLIP → ResNet18 → VLM</span>
           </div>
           <div class="kpi-cell">
             <span class="kpi-lbl">未处理预警</span>
-            <span class="kpi-num" :class="{'is-crit': dash.alert_unresolved>0}">{{ dash.alert_unresolved ?? '-' }}</span>
-            <span class="kpi-meta">{{ dash.alert_unresolved>0 ? '建议安排换刀或人工复核' : '当前运行状态正常' }}</span>
+            <div class="kpi-val-row">
+              <span class="kpi-num" :class="{'is-crit': dash.alert_unresolved>0}">{{ dash.alert_unresolved ?? '-' }}</span>
+              <span v-if="dash.alert_unresolved>0" class="kpi-hint">建议换刀或复核</span>
+            </div>
           </div>
         </div>
 
-        <div class="grid2">
-          <div class="panel">
-            <div class="panel-head">
-              <div>
-                <h2>刀具剩余寿命</h2>
-                <div class="panel-sub">基于泰勒寿命方程 v·Tⁿ = C 折算（已用 / 剩余）</div>
-              </div>
-            </div>
-            <div id="chartLife" class="chart"></div>
-          </div>
+        <div class="dash-split">
           <div class="panel">
             <div class="panel-head">
               <div>
                 <h2>刀具状态一览</h2>
-                <div class="panel-sub">点击任一刀具切换下方单刀损耗趋势</div>
+                <div class="panel-sub">点击行切换右侧单刀损耗趋势</div>
               </div>
             </div>
             <div class="table-wrap">
@@ -1182,7 +1166,7 @@ tbody tr:hover td { background: var(--surface-2); }
                     <td>
                       <div class="progress-cell">
                         <span class="progress"><i :class="lifeClass(t.life.remaining_ratio)" :style="{width: clampPct(t.life.remaining_ratio)+'%'}"></i></span>
-                        <span class="mono">{{ (t.life.remaining_ratio*100).toFixed(0) }}%</span>
+                        <span class="mono" style="font-size:12px">{{ t.life.remaining_min }}/{{ Math.round(t.life.used_min + t.life.remaining_min) }}m ({{ (t.life.remaining_ratio*100).toFixed(0) }}%)</span>
                       </div>
                     </td>
                     <td class="mono" :class="{'vb-crit': t.life.severe_wear}">{{ t.life.latest_vb!=null ? t.life.latest_vb.toFixed(3)+' mm' : '-' }}</td>
@@ -1194,29 +1178,29 @@ tbody tr:hover td { background: var(--surface-2); }
               </table>
             </div>
           </div>
-        </div>
 
-        <div class="panel">
-          <div class="panel-head">
-            <div>
-              <h2>单刀具损耗趋势</h2>
-              <div class="panel-sub">累计加工时长与后刀面磨损量 VB（ISO 3685 磨钝标准 0.30 mm）</div>
-            </div>
-            <div class="toolbar-left">
-              <select v-model.number="trendTool" @change="loadTrend" class="filter-select" aria-label="选择刀具">
-                <option v-for="t in toolList" :key="t.id" :value="t.id">{{ t.code }} · {{ t.type || '刀具' }}</option>
-              </select>
-              <div class="inline-summary" v-if="selectedTrendTool">
-                <span>已用 <strong>{{ selectedTrendTool.life.used_min }}</strong> min</span>
-                <span>剩余 <strong>{{ selectedTrendTool.life.remaining_min }}</strong> min</span>
-                <span>最新 VB <strong :class="{'vb-crit': selectedTrendTool.life.severe_wear}">{{ selectedTrendTool.life.latest_vb!=null ? selectedTrendTool.life.latest_vb.toFixed(3)+' mm' : '-' }}</strong></span>
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>单刀具损耗趋势</h2>
+                <div class="panel-sub">累计加工时长与后刀面磨损量 VB（ISO 3685：0.30 mm）</div>
+              </div>
+              <div class="toolbar-left">
+                <select v-model.number="trendTool" @change="loadTrend" class="filter-select" aria-label="选择刀具">
+                  <option v-for="t in toolList" :key="t.id" :value="t.id">{{ t.code }} · {{ t.type || '刀具' }}</option>
+                </select>
+                <div class="inline-summary" v-if="selectedTrendTool">
+                  <span>已用 <strong>{{ selectedTrendTool.life.used_min }}</strong> min</span>
+                  <span>剩余 <strong>{{ selectedTrendTool.life.remaining_min }}</strong> min</span>
+                  <span>VB <strong :class="{'vb-crit': selectedTrendTool.life.severe_wear}">{{ selectedTrendTool.life.latest_vb!=null ? selectedTrendTool.life.latest_vb.toFixed(3)+' mm' : '-' }}</strong></span>
+                </div>
               </div>
             </div>
+            <div v-if="trendLoaded && trendPoints.length===0" class="empty-row" style="height:260px;display:flex;align-items:center;justify-content:center;">
+              该刀具暂无加工记录，前往「加工记录」新增后即可查看损耗趋势曲线。
+            </div>
+            <div v-show="!trendLoaded || trendPoints.length>0" id="chartTrend" class="chart-tall"></div>
           </div>
-          <div v-if="trendLoaded && trendPoints.length===0" class="empty-row" style="height:260px;display:flex;align-items:center;justify-content:center;">
-            该刀具暂无加工记录，前往「加工记录」新增后即可查看损耗趋势曲线。
-          </div>
-          <div v-show="!trendLoaded || trendPoints.length>0" id="chartTrend" class="chart-tall"></div>
         </div>
       </section>
 
@@ -1640,66 +1624,7 @@ tbody tr:hover td { background: var(--surface-2); }
         </div>
       </section>
 
-      <!-- ===== 6. 模型对照 ===== -->
-      <section v-if="page==='ml'" class="panel">
-        <div class="panel-head">
-          <div>
-            <h2>机器学习对照通道（scikit-learn）</h2>
-            <div class="panel-sub">使用库内带 VB 标签的加工记录横向对照回归拟合与换刀判别</div>
-          </div>
-          <div class="toolbar-left">
-            <span v-if="ml.trained" class="tag no-dot neutral">有效样本 {{ ml.samples }} 条</span>
-            <button :disabled="mlLoading" @click="loadML">
-              <span v-if="mlLoading" class="spinner"></span>{{ mlLoading ? '评估中…' : '重新评估' }}
-            </button>
-          </div>
-        </div>
 
-        <div v-if="mlLoading && !mlLoaded" class="empty-row">正在运行 scikit-learn 交叉验证评估…</div>
-        <div v-else-if="!ml.trained" class="empty-row">{{ ml.reason || '暂无足够样本进行评估' }}</div>
-        <div v-else class="grid2" style="margin-bottom:0">
-          <div style="border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px;background:var(--stage)">
-            <h3 style="margin:0 0 12px;font-size:15px">磨损量回归（R² / MAE）</h3>
-            <table>
-              <thead><tr><th>模型</th><th>R²</th><th>MAE (mm)</th></tr></thead>
-              <tbody>
-                <tr v-for="(v,k) in ml.regression" :key="k">
-                  <td><span class="mono-code">{{ k }}</span></td>
-                  <td>
-                    <div class="mini-bar-wrap">
-                      <span class="mini-bar"><i :class="v.R2>=0.7?'ok':(v.R2>=0.4?'warn':'')" :style="{width: Math.max(0, Math.min(100, v.R2*100))+'%'}"></i></span>
-                      <span>{{ Number(v.R2).toFixed(4) }}</span>
-                    </div>
-                  </td>
-                  <td class="mono">{{ Number(v.MAE).toFixed(4) }}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div style="border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px;background:var(--stage)">
-            <h3 style="margin:0 0 12px;font-size:15px">换刀判别（VB ≥ 0.30 mm）</h3>
-            <table>
-              <thead><tr><th>模型</th><th>交叉验证准确率</th></tr></thead>
-              <tbody>
-                <tr v-for="(v,k) in ml.classification" :key="k">
-                  <td><span class="mono-code">{{ k }}</span></td>
-                  <td>
-                    <span v-if="v.skipped" class="tag warn no-dot">已跳过：{{ v.reason }}</span>
-                    <div v-else class="mini-bar-wrap">
-                      <span class="mini-bar"><i class="ok" :style="{width: Math.max(0, Math.min(100, v.cv_accuracy*100))+'%'}"></i></span>
-                      <span>{{ (v.cv_accuracy*100).toFixed(2) }}%</span>
-                    </div>
-                  </td>
-                </tr>
-                <tr v-if="!ml.classification || Object.keys(ml.classification).length===0">
-                  <td colspan="2" class="muted" style="text-align:center;padding:18px">当前样本均属同一类别，暂无法执行二分类交叉验证。</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
     </main>
   </div>
 </div>
@@ -1976,18 +1901,6 @@ const api = async (url, opts = {}) => {
     if (a) a.status = '已处理';
     return { ok: true };
   }
-  if (url === '/api/ml-compare') {
-    return {
-      trained: true, samples: mockState.records.filter(r => r.wear_vb != null).length,
-      regression: {
-        LinearRegression: { R2: 0.7842, MAE: 0.0316 },
-        SVR: { R2: 0.8125, MAE: 0.0284 }
-      },
-      classification: {
-        LogisticRegression: { cv_accuracy: 0.8889 }
-      }
-    };
-  }
   if (url === '/api/records/upload-image' && method === 'POST') {
     await new Promise(r => setTimeout(r, 260));
     const tid = Number(body.get('tool_id'));
@@ -2020,19 +1933,18 @@ const PAGE_META = {
   records:   { title: '加工记录', sub: '记录切削参数、工时累计与人工测量 VB 磨损量' },
   predict:   { title: '图像识别', sub: 'CLIP 域路由 → 本地 ResNet18 集成 → 云端 VLM 三层自动降级管道' },
   alerts:    { title: '到期预警', sub: '汇总剩余寿命不足、VB 超限与视觉严重磨损告警' },
-  ml:        { title: '模型对照', sub: 'scikit-learn 回归拟合与换刀判别基线评估' },
 };
 
 createApp({
   data(){ return {
     token: localStorage.token||'demo-static-token', username: localStorage.username||'admin', role: localStorage.role||'admin',
     loginForm:{username:'',password:''}, loginErr:'', loginMsg:'', authBusy:false,
-    opErr:'', refreshing:false, predicting:false, mlLoaded:false, mlLoading:false, resolvingId:null,
+    opErr:'', predicting:false, resolvingId:null,
     toasts:[], _toastSeq:0,
     page:'dashboard', menus:[
       {key:'dashboard',name:'数据看板'},{key:'tools',name:'刀具管理'},{key:'records',name:'加工记录'},
-      {key:'predict',name:'图像识别'},{key:'alerts',name:'到期预警'},{key:'ml',name:'模型对照'}],
-    dash:{}, toolList:[], recordList:[], alertList:[], ml:{},
+      {key:'predict',name:'图像识别'},{key:'alerts',name:'到期预警'}],
+    dash:{}, toolList:[], recordList:[], alertList:[],
     trendTool:null, trendPoints:[], trendLoaded:false,
     toolSearch:'', toolFilter:'全部', showToolForm:false,
     toolForm:{code:'',type:'',spec:'',entry_date:'',rated_life_min:60},
@@ -2066,7 +1978,7 @@ createApp({
   },
   mounted(){
     this._onResize = () => {
-      ['chartLife', 'chartTrend'].forEach(id => {
+      ['chartTrend'].forEach(id => {
         const el = document.getElementById(id);
         const c = el && echarts.getInstanceByDom(el);
         if (c) c.resize();
@@ -2108,7 +2020,6 @@ createApp({
       }catch(e){ this.loginErr=e.message; }
       finally{ this.authBusy=false; }
     },
-    logout(){ localStorage.clear(); this.token=''; this.username=''; this.role=''; this.loginErr=''; this.loginMsg=''; },
     quickDemoLogin(){
       localStorage.token='demo-static-token'; localStorage.username='admin'; localStorage.role='admin';
       this.token='demo-static-token'; this.username='admin'; this.role='admin'; this.page='dashboard'; this.init();
@@ -2152,21 +2063,10 @@ createApp({
         this.$nextTick(()=>this.renderCharts());
       }catch(e){ this.opErr=e.message; }
     },
-    async refreshAll(){
-      this.refreshing=true; this.opErr='';
-      try{
-        await Promise.all([this.loadDash(), this.loadTools(), this.loadRecords(), this.loadAlerts()]);
-        if (this.page==='dashboard') this.$nextTick(()=>this.renderCharts());
-        if (this.page==='ml') await this.loadML();
-        this.toast('数据已刷新', 'info');
-      }catch(e){ this.opErr=e.message; }
-      finally{ this.refreshing=false; }
-    },
     switchPage(p){
       this.opErr=''; this.page=p;
       window.scrollTo({ top: 0 });
       if (p==='dashboard') this.$nextTick(()=>this.renderCharts());
-      if (p==='ml' && !this.mlLoaded) this.loadML();
     },
     selectFleetTool(id){
       this.trendTool = id;
@@ -2181,12 +2081,6 @@ createApp({
     },
     async loadRecords(){ this.recordList = await api('/api/records'); },
     async loadAlerts(){ this.alertList = await api('/api/alerts'); },
-    async loadML(){
-      this.mlLoading=true;
-      try{ this.ml = await api('/api/ml-compare'); this.mlLoaded=true; }
-      catch(e){ this.ml={trained:false,reason:e.message}; }
-      finally{ this.mlLoading=false; }
-    },
     async saveTool(){
       this.opErr='';
       try{
@@ -2377,21 +2271,6 @@ createApp({
     fmtTime(s){ return s ? String(s).slice(0, 19) : '-'; },
     getChart(id){ const el=document.getElementById(id); return el?(echarts.getInstanceByDom(el)||echarts.init(el)):null; },
     renderCharts(){
-      if (!this.dash.life_overview) return;
-      const tip = { backgroundColor:'#FFFFFF', borderColor:'#CBD5E1', borderWidth:1, textStyle:{color:'#0F172A', fontSize:12}, extraCssText:'box-shadow:0 4px 12px rgba(15,23,42,0.08);' };
-      const lc = this.getChart('chartLife');
-      if (lc) lc.setOption({
-        backgroundColor:'transparent',
-        tooltip:Object.assign({trigger:'axis', axisPointer:{type:'shadow'}}, tip),
-        legend:{top:0, textStyle:{color:'#475569', fontSize:12}},
-        grid:{left:46, right:18, top:38, bottom:30},
-        xAxis:{type:'category', data:this.dash.life_overview.map(x=>x.code), axisLabel:{color:'#475569', fontSize:12}, axisLine:{lineStyle:{color:'#CBD5E1'}}},
-        yAxis:{type:'value', name:'min', nameTextStyle:{color:'#64748B', fontSize:12}, axisLabel:{color:'#475569', fontSize:12}, splitLine:{lineStyle:{color:'#F1F5F9'}}},
-        series:[
-          {name:'已用', type:'bar', stack:'a', barMaxWidth:38, data:this.dash.life_overview.map(x=>x.used_min), itemStyle:{color:'#2563EB'}},
-          {name:'剩余', type:'bar', stack:'a', barMaxWidth:38, data:this.dash.life_overview.map(x=>x.remaining_min), itemStyle:{color:'#CBD5E1', borderRadius:[4,4,0,0]}}
-        ]
-      });
       this.loadTrend();
     },
     renderTrend(points){
