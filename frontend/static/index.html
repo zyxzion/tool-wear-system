@@ -1679,7 +1679,7 @@ tbody tr:hover td { background: var(--surface-2); }
                   <div class="verdict-head">
                     <div class="verdict-badges">
                       <img v-if="predictResultThumb" :src="predictResultThumb" class="verdict-thumb" alt="当前待检图" title="点击查看大图" @click="openLightbox(predictResultThumb, predictResultFilename || '当前待检图')">
-                      <span class="verdict-level" :class="wearClass(predictResult.wear_level)">{{ predictResult.wear_level }}</span>
+                      <span class="verdict-level" :class="wearClass(predictResult.wear_level)">{{ wearLabel(predictResult.wear_level) }}</span>
                       <span class="tag" :class="decisionClass(predictResult)">
                         {{ predictResult.decision || (predictResult.need_review ? '建议人工复核' : '自动判定') }}
                       </span>
@@ -1734,7 +1734,7 @@ tbody tr:hover td { background: var(--surface-2); }
                   <div class="meter-head">
                     <span>第 2 层 · 本地模型类别概率</span>
                     <span class="muted" style="font-size:12px" v-if="predictResult.local_prediction">
-                      初判：{{ predictResult.local_prediction.wear_level }}（{{ fmtPct(predictResult.local_prediction.confidence) }} · {{ predictResult.local_prediction.model }}）
+                      初判：{{ wearLabel(predictResult.local_prediction.wear_level) }}（{{ fmtPct(predictResult.local_prediction.confidence) }} · {{ predictResult.local_prediction.model }}）
                     </span>
                   </div>
                   <div class="bar-list">
@@ -1790,7 +1790,7 @@ tbody tr:hover td { background: var(--surface-2); }
                   <td><img :src="h.thumb" class="hist-thumb" alt="点击查看大图" title="点击查看大图" @click="openLightbox(h.thumb, h.filename)"></td>
                   <td><span class="mono-code">{{ h.toolCode }}</span></td>
                   <td class="muted mono" style="font-size:12px">{{ h.filename }}</td>
-                  <td><span class="tag" :class="wearClass(h.wear_level)">{{ h.wear_level }}</span></td>
+                  <td><span class="tag" :class="wearClass(h.wear_level)">{{ wearLabel(h.wear_level) }}</span></td>
                   <td><span class="tag no-dot" :class="decisionClass(h)">{{ h.decision }}</span></td>
                   <td class="text-sec">{{ routeLabel(h.route) }}</td>
                   <td class="mono">{{ fmtPct(h.confidence) }}</td>
@@ -2194,7 +2194,7 @@ createApp({
           if (old && old.thumb) URL.revokeObjectURL(old.thumb);
         }
         await Promise.all([this.loadAlerts(), this.loadTools(), this.loadDash()]);
-        this.toast(`识别完成：${pred.wear_level}（${elapsed} ms）`, pred.wear_level==='严重'?'info':'ok');
+        this.toast(`识别完成：${this.wearLabel(pred.wear_level)}（${elapsed} ms）`, pred.wear_level==='严重'?'info':'ok');
       }catch(e){ this.opErr=e.message; }
       finally{ this.predicting=false; }
     },
@@ -2254,6 +2254,7 @@ createApp({
     alertCount(st){ return st==='全部' ? this.alertList.length : this.alertList.filter(a=>a.status===st).length; },
     toolStatusClass(st){ return st==='在用'?'ok':(st==='待更换'?'warn':'neutral'); },
     wearClass(w){ return w==='轻微'?'ok':(w==='中等'?'warn':(w==='严重'?'crit':'neutral')); },
+    wearLabel(w){ return (w==='轻微' || w==='中等' || w==='严重') ? w + '磨损' : (w || '-'); },
     decisionClass(p){
       const d = p.decision || '';
       if (d.includes('VLM')) return 'vlm';
