@@ -989,12 +989,20 @@ tbody tr:hover td { background: var(--surface-2); }
 .preset-dot.neutral { background: var(--neu); }
 
 .hist-thumb {
-  width: 44px;
-  height: 32px;
+  width: 52px;
+  height: 38px;
   object-fit: cover;
-  border-radius: 4px;
+  border-radius: 5px;
   border: 1px solid var(--border-strong);
   display: block;
+}
+.verdict-thumb {
+  width: 64px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  flex-shrink: 0;
 }
 
 .mini-bar-wrap {
@@ -1464,6 +1472,7 @@ tbody tr:hover td { background: var(--surface-2); }
                 <div class="diag-section">
                   <div class="verdict-head">
                     <div class="verdict-badges">
+                      <img v-if="predictResultThumb" :src="predictResultThumb" class="verdict-thumb" alt="当前待检图">
                       <span class="verdict-level" :class="wearClass(predictResult.wear_level)">{{ predictResult.wear_level }}</span>
                       <span class="tag" :class="decisionClass(predictResult)">
                         {{ predictResult.decision || (predictResult.need_review ? '建议人工复核' : '自动判定') }}
@@ -1633,24 +1642,12 @@ tbody tr:hover td { background: var(--surface-2); }
 const { createApp } = Vue;
 // ===== GitHub Pages 纯前端模拟后端（无外部服务器依赖） =====
 const TAYLOR_N = 0.25, BASE_V0 = 150, ALERT_RATIO = 0.2;
-const demoSvg = (title, sub, bg, fg, accent) => {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220" viewBox="0 0 320 220">
-    <rect width="320" height="220" fill="${bg}"/>
-    <rect x="14" y="14" width="292" height="192" rx="10" fill="none" stroke="${accent}" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.65"/>
-    <circle cx="160" cy="86" r="34" fill="${accent}" opacity="0.16"/>
-    <circle cx="160" cy="86" r="18" fill="none" stroke="${accent}" stroke-width="2.5"/>
-    <line x1="126" y1="120" x2="194" y2="52" stroke="${accent}" stroke-width="2" opacity="0.85"/>
-    <text x="160" y="156" text-anchor="middle" fill="${fg}" font-family="Manrope,Microsoft YaHei,sans-serif" font-size="16" font-weight="600">${title}</text>
-    <text x="160" y="180" text-anchor="middle" fill="${fg}" opacity="0.78" font-family="JetBrains Mono,Microsoft YaHei,sans-serif" font-size="12">${sub}</text>
-  </svg>`;
-  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-};
 
 const DEMO_SCENARIOS = [
   {
     id: 'micro_ok', label: '显微高置信 · 轻微', dot: 'ok',
     filename: 'T10R1B1_demo.jpg',
-    thumb: demoSvg('显微刃口 · 轻微', 'T10R1B1 · CLIP 显微 74.5%', '#0E2419', '#86EFAC', '#34D399'),
+    thumb: 'samples/micro_ok.jpg',
     elapsed: 158,
     pred: {
       wear_level: '轻微', confidence: 0.9673, model: 'resnet18', threshold: 0.95,
@@ -1663,7 +1660,7 @@ const DEMO_SCENARIOS = [
   {
     id: 'micro_lowconf', label: '显微低置信 · VLM复核', dot: 'vlm',
     filename: 'T10R11B2_demo.jpg',
-    thumb: demoSvg('显微边界 · 低置信', '升第 3 层 VLM 复核', '#1D1733', '#DDD6FE', '#A78BFA'),
+    thumb: 'samples/micro_lowconf.jpg',
     elapsed: 1141,
     pred: {
       wear_level: '中等', confidence: 0.86, model: 'vlm:deepseek-flash(demo)', threshold: 0.95,
@@ -1678,7 +1675,7 @@ const DEMO_SCENARIOS = [
   {
     id: 'macro_vlm', label: '宏观刀具照 · VLM直判', dot: 'vlm',
     filename: 'Cutting_tools001_demo.jpg',
-    thumb: demoSvg('宏观刀片照片', '跳过显微层 · VLM 直判', '#1D1733', '#DDD6FE', '#A78BFA'),
+    thumb: 'samples/macro_vlm.jpg',
     elapsed: 982,
     pred: {
       wear_level: '轻微', confidence: 0.88, model: 'vlm:deepseek-flash(demo)', threshold: 0.95,
@@ -1691,7 +1688,7 @@ const DEMO_SCENARIOS = [
   {
     id: 'non_tool', label: '非刀具图 · 拒识零告警', dot: 'neutral',
     filename: 'Cat_photo_demo.jpg',
-    thumb: demoSvg('非刀具图像', '第 1 层拒识 · 零误告警', '#1C212B', '#E2E8F0', '#94A3B8'),
+    thumb: 'samples/non_tool.jpg',
     elapsed: 86,
     pred: {
       wear_level: '无法识别', confidence: 0.9962, model: 'clip-ood-gate', threshold: 0.95,
@@ -1704,7 +1701,7 @@ const DEMO_SCENARIOS = [
   {
     id: 'micro_severe', label: '显微严重磨损 · 触发预警', dot: 'crit',
     filename: 'T10R14B2_demo.jpg',
-    thumb: demoSvg('显微刃口 · 严重', '置信度 99.4% · 自动告警', '#2B1215', '#FECACA', '#F87171'),
+    thumb: 'samples/micro_severe.jpg',
     elapsed: 162,
     pred: {
       wear_level: '严重', confidence: 0.9944, model: 'resnet18', threshold: 0.95,
@@ -1717,7 +1714,7 @@ const DEMO_SCENARIOS = [
   {
     id: 'offline_degrade', label: '离线断网 · 自动降级', dot: 'warn',
     filename: 'T10R9B2_offline_demo.jpg',
-    thumb: demoSvg('云端不可用 · 降级', '保留本地概率转人工复核', '#271C0B', '#FDE68A', '#FBBF24'),
+    thumb: 'samples/offline_degrade.jpg',
     elapsed: 135,
     pred: {
       wear_level: '中等', confidence: 0.8210, model: 'resnet18', threshold: 0.95,
@@ -1954,7 +1951,7 @@ createApp({
     predictTool:null, predictFile:null, predictWorkFile:null,
     predictPreview:'', predictWorkPreview:'',
     dragMain:false, dragWork:false,
-    predictResult:null, predictElapsedMs:null, predictHistory:[], _histSeq:0, demoScenarios: DEMO_SCENARIOS, activePresetId: '',
+    predictResult:null, predictResultThumb:'', predictElapsedMs:null, predictHistory:[], _histSeq:0, demoScenarios: DEMO_SCENARIOS, activePresetId: '',
   }},
   computed:{
     currentMeta(){ return PAGE_META[this.page] || PAGE_META.dashboard; },
@@ -2034,6 +2031,7 @@ createApp({
         const r = await api('/api/records/upload-image', { method:'POST', body:fd });
         const pred = r.prediction;
         this.predictResult = pred;
+        this.predictResultThumb = sc.thumb;
         this.predictElapsedMs = sc.elapsed;
         this.predictHistory.unshift({
           id: ++this._histSeq,
@@ -2173,6 +2171,7 @@ createApp({
         this.predictResult = pred;
         this.predictElapsedMs = elapsed;
         const thumbUrl = URL.createObjectURL(fileSnapshot);
+        this.predictResultThumb = thumbUrl;
         this.predictHistory.unshift({
           id: ++this._histSeq,
           thumb: thumbUrl,
@@ -2187,7 +2186,7 @@ createApp({
         });
         while (this.predictHistory.length > 6) {
           const old = this.predictHistory.pop();
-          if (old && old.thumb) URL.revokeObjectURL(old.thumb);
+          if (old && old.thumb && old.thumb.startsWith('blob:')) URL.revokeObjectURL(old.thumb);
         }
         await Promise.all([this.loadAlerts(), this.loadTools(), this.loadDash()]);
         this.toast(`识别完成：${pred.wear_level}（${elapsed} ms）`, pred.wear_level==='严重'?'info':'ok');
