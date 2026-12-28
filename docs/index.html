@@ -371,11 +371,13 @@ label.field {
   font-size: 13px;
 }
 .op-err-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: transparent;
   border: 1px solid transparent;
   color: var(--crit);
-  padding: 2px 8px;
-  font-size: 16px;
+  padding: 4px;
   line-height: 1;
 }
 .op-err-close:hover:not(:disabled) {
@@ -1082,6 +1084,17 @@ tbody tr:hover td { background: var(--surface-2); }
   font-weight: 600;
   color: var(--text);
 }
+.lightbox-close {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-color: transparent;
+  color: var(--text-sec);
+}
+.lightbox-close:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
 .lightbox-img {
   display: block;
   max-width: min(760px, 92vw);
@@ -1153,8 +1166,8 @@ tbody tr:hover td { background: var(--surface-2); }
   <div v-if="lightbox.url" class="lightbox-backdrop" role="dialog" aria-modal="true" :aria-label="lightbox.title || '图片预览'" @click.self="closeLightbox">
     <div class="lightbox-card">
       <div class="lightbox-head">
-        <span class="mono">{{ lightbox.title || '图片预览' }}</span>
-        <button type="button" class="ghost sm" @click="closeLightbox" aria-label="关闭预览">关闭 ×</button>
+        <span>{{ lightbox.title || '图片预览' }}</span>
+        <button type="button" class="ghost sm lightbox-close" @click="closeLightbox" aria-label="关闭预览" title="关闭 (Esc)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
       </div>
       <img :src="lightbox.url" :alt="lightbox.title || '图片预览'" class="lightbox-img">
     </div>
@@ -1225,7 +1238,7 @@ tbody tr:hover td { background: var(--surface-2); }
 
       <div v-if="opErr" class="op-err" role="alert">
         <span>{{ opErr }}</span>
-        <button class="op-err-close" @click="opErr=''" title="关闭">×</button>
+        <button class="op-err-close" @click="opErr=''" title="关闭" aria-label="关闭提示"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
       </div>
 
       <!-- ===== 1. 数据看板 ===== -->
@@ -1846,7 +1859,7 @@ const TAYLOR_N = 0.25, BASE_V0 = 150, ALERT_RATIO = 0.2;
 const DEMO_SCENARIOS = [
   {
     id: 'micro_ok', label: '显微高置信 · 轻微', dot: 'ok',
-    filename: 'T10R1B1_demo.jpg',
+    filename: '显微刃口_轻微磨损.jpg',
     thumb: 'samples/micro_ok.jpg',
     elapsed: 158,
     pred: {
@@ -1859,7 +1872,7 @@ const DEMO_SCENARIOS = [
   },
   {
     id: 'micro_lowconf', label: '显微低置信 · VLM复核', dot: 'vlm',
-    filename: 'T10R11B2_demo.jpg',
+    filename: '显微刃口_边界待复核.jpg',
     thumb: 'samples/micro_lowconf.jpg',
     elapsed: 1141,
     pred: {
@@ -1874,7 +1887,7 @@ const DEMO_SCENARIOS = [
   },
   {
     id: 'macro_vlm', label: '宏观刀具照 · VLM直判', dot: 'vlm',
-    filename: 'Cutting_tools001_demo.jpg',
+    filename: '宏观车刀片_外观照.jpg',
     thumb: 'samples/macro_vlm.jpg',
     elapsed: 982,
     pred: {
@@ -1887,7 +1900,7 @@ const DEMO_SCENARIOS = [
   },
   {
     id: 'non_tool', label: '非刀具图 · 拒识零告警', dot: 'neutral',
-    filename: 'Cat_photo_demo.jpg',
+    filename: '非刀具样本_猫咪照.jpg',
     thumb: 'samples/non_tool.jpg',
     elapsed: 86,
     pred: {
@@ -1900,7 +1913,7 @@ const DEMO_SCENARIOS = [
   },
   {
     id: 'micro_severe', label: '显微严重磨损 · 触发预警', dot: 'crit',
-    filename: 'T10R14B2_demo.jpg',
+    filename: '显微刃口_严重磨损.jpg',
     thumb: 'samples/micro_severe.jpg',
     elapsed: 162,
     pred: {
@@ -1913,7 +1926,7 @@ const DEMO_SCENARIOS = [
   },
   {
     id: 'offline_degrade', label: '离线断网 · 自动降级', dot: 'warn',
-    filename: 'T10R9B2_offline_demo.jpg',
+    filename: '显微刃口_离线降级样本.jpg',
     thumb: 'samples/offline_degrade.jpg',
     elapsed: 135,
     pred: {

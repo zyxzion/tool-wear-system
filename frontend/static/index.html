@@ -371,11 +371,13 @@ label.field {
   font-size: 13px;
 }
 .op-err-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: transparent;
   border: 1px solid transparent;
   color: var(--crit);
-  padding: 2px 8px;
-  font-size: 16px;
+  padding: 4px;
   line-height: 1;
 }
 .op-err-close:hover:not(:disabled) {
@@ -1082,6 +1084,17 @@ tbody tr:hover td { background: var(--surface-2); }
   font-weight: 600;
   color: var(--text);
 }
+.lightbox-close {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-color: transparent;
+  color: var(--text-sec);
+}
+.lightbox-close:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
 .lightbox-img {
   display: block;
   max-width: min(760px, 92vw);
@@ -1153,8 +1166,8 @@ tbody tr:hover td { background: var(--surface-2); }
   <div v-if="lightbox.url" class="lightbox-backdrop" role="dialog" aria-modal="true" :aria-label="lightbox.title || '图片预览'" @click.self="closeLightbox">
     <div class="lightbox-card">
       <div class="lightbox-head">
-        <span class="mono">{{ lightbox.title || '图片预览' }}</span>
-        <button type="button" class="ghost sm" @click="closeLightbox" aria-label="关闭预览">关闭 ×</button>
+        <span>{{ lightbox.title || '图片预览' }}</span>
+        <button type="button" class="ghost sm lightbox-close" @click="closeLightbox" aria-label="关闭预览" title="关闭 (Esc)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
       </div>
       <img :src="lightbox.url" :alt="lightbox.title || '图片预览'" class="lightbox-img">
     </div>
@@ -1229,7 +1242,7 @@ tbody tr:hover td { background: var(--surface-2); }
 
       <div v-if="opErr" class="op-err" role="alert">
         <span>{{ opErr }}</span>
-        <button class="op-err-close" @click="opErr=''" title="关闭">×</button>
+        <button class="op-err-close" @click="opErr=''" title="关闭" aria-label="关闭提示"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
       </div>
 
       <!-- ===== 1. 数据看板 ===== -->
