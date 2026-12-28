@@ -759,7 +759,10 @@ tbody tr:hover td { background: var(--surface-2); }
   border: 1px solid var(--border-strong);
   background: var(--surface-2);
   flex-shrink: 0;
+  cursor: zoom-in;
+  transition: border-color 140ms ease-out;
 }
+.dz-thumb:hover { border-color: var(--accent); }
 .dz-thumb.sm { width: 52px; height: 52px; }
 .dz-fileinfo { flex: 1; min-width: 0; }
 .dz-fname {
@@ -989,12 +992,67 @@ tbody tr:hover td { background: var(--surface-2); }
 .preset-dot.neutral { background: var(--neu); }
 
 .hist-thumb {
-  width: 44px;
-  height: 32px;
+  width: 52px;
+  height: 38px;
   object-fit: cover;
-  border-radius: 4px;
+  border-radius: 5px;
   border: 1px solid var(--border-strong);
   display: block;
+  cursor: zoom-in;
+  transition: border-color 140ms ease-out;
+}
+.hist-thumb:hover { border-color: var(--accent); }
+.verdict-thumb {
+  width: 64px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  flex-shrink: 0;
+  cursor: zoom-in;
+  transition: border-color 140ms ease-out;
+}
+.verdict-thumb:hover { border-color: var(--accent); }
+
+/* ===== 图片放大灯箱 ===== */
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(15, 23, 42, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.lightbox-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  max-width: min(760px, 92vw);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.lightbox-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+.lightbox-img {
+  display: block;
+  max-width: min(760px, 92vw);
+  max-height: calc(88vh - 48px);
+  min-width: min(320px, 80vw);
+  object-fit: contain;
+  background: var(--surface-2);
 }
 
 .mini-bar-wrap {
@@ -1052,6 +1110,17 @@ tbody tr:hover td { background: var(--surface-2); }
   <!-- Toast 通知 -->
   <div class="toast-box" v-if="toasts.length">
     <div v-for="t in toasts" :key="t.id" class="toast" :class="t.type">{{ t.text }}</div>
+  </div>
+
+  <!-- 图片放大灯箱 -->
+  <div v-if="lightbox.url" class="lightbox-backdrop" role="dialog" aria-modal="true" :aria-label="lightbox.title || '图片预览'" @click.self="closeLightbox">
+    <div class="lightbox-card">
+      <div class="lightbox-head">
+        <span class="mono">{{ lightbox.title || '图片预览' }}</span>
+        <button type="button" class="ghost sm" @click="closeLightbox" aria-label="关闭预览">关闭 ×</button>
+      </div>
+      <img :src="lightbox.url" :alt="lightbox.title || '图片预览'" class="lightbox-img">
+    </div>
   </div>
 
   <!-- 登录 / 注册页 -->
@@ -1402,7 +1471,7 @@ tbody tr:hover td { background: var(--surface-2); }
                     <div class="dz-hint">JPG / PNG / BMP / WEBP · 显微与宏观自动分流</div>
                   </div>
                   <div v-else class="dz-preview" @click.stop>
-                    <img :src="predictPreview" class="dz-thumb" alt="刀具图预览">
+                    <img :src="predictPreview" class="dz-thumb" alt="刀具图预览" title="点击查看大图" @click.stop="openLightbox(predictPreview, predictFile?.name)">
                     <div class="dz-fileinfo">
                       <div class="dz-fname">{{ predictFile.name }}</div>
                       <div class="dz-fsize">{{ fmtSize(predictFile.size) }}</div>
@@ -1425,7 +1494,7 @@ tbody tr:hover td { background: var(--surface-2); }
                   <input ref="workFileInput" type="file" accept="image/*" @change="onPickFile($event, 'work')">
                   <div v-if="!predictWorkFile" class="dz-hint" style="margin:2px 0">拖拽或点击附加同工位工件表面图</div>
                   <div v-else class="dz-preview" @click.stop>
-                    <img :src="predictWorkPreview" class="dz-thumb sm" alt="工件图预览">
+                    <img :src="predictWorkPreview" class="dz-thumb sm" alt="工件图预览" title="点击查看大图" @click.stop="openLightbox(predictWorkPreview, predictWorkFile?.name)">
                     <div class="dz-fileinfo">
                       <div class="dz-fname">{{ predictWorkFile.name }}</div>
                       <div class="dz-fsize">{{ fmtSize(predictWorkFile.size) }}</div>
@@ -1457,6 +1526,7 @@ tbody tr:hover td { background: var(--surface-2); }
                 <div class="diag-section">
                   <div class="verdict-head">
                     <div class="verdict-badges">
+                      <img v-if="predictResultThumb" :src="predictResultThumb" class="verdict-thumb" alt="当前待检图" title="点击查看大图" @click="openLightbox(predictResultThumb, predictResultFilename || '当前待检图')">
                       <span class="verdict-level" :class="wearClass(predictResult.wear_level)">{{ predictResult.wear_level }}</span>
                       <span class="tag" :class="decisionClass(predictResult)">
                         {{ predictResult.decision || (predictResult.need_review ? '建议人工复核' : '自动判定') }}
@@ -1565,7 +1635,7 @@ tbody tr:hover td { background: var(--surface-2); }
               </thead>
               <tbody>
                 <tr v-for="h in predictHistory" :key="h.id">
-                  <td><img :src="h.thumb" class="hist-thumb" alt=""></td>
+                  <td><img :src="h.thumb" class="hist-thumb" alt="点击查看大图" title="点击查看大图" @click="openLightbox(h.thumb, h.filename)"></td>
                   <td><span class="mono-code">{{ h.toolCode }}</span></td>
                   <td class="muted mono" style="font-size:12px">{{ h.filename }}</td>
                   <td><span class="tag" :class="wearClass(h.wear_level)">{{ h.wear_level }}</span></td>
@@ -1727,7 +1797,7 @@ createApp({
     predictTool:null, predictFile:null, predictWorkFile:null,
     predictPreview:'', predictWorkPreview:'',
     dragMain:false, dragWork:false,
-    predictResult:null, predictElapsedMs:null, predictHistory:[], _histSeq:0,
+    predictResult:null, predictResultThumb:'', predictResultFilename:'', predictElapsedMs:null, predictHistory:[], _histSeq:0, lightbox:{url:'',title:''},
   }},
   computed:{
     currentMeta(){ return PAGE_META[this.page] || PAGE_META.dashboard; },
@@ -1757,16 +1827,25 @@ createApp({
         if (c) c.resize();
       });
     };
+    this._onKeyDown = e => { if (e.key === 'Escape' && this.lightbox.url) this.closeLightbox(); };
     window.addEventListener('resize', this._onResize);
+    window.addEventListener('keydown', this._onKeyDown);
     if (this.token) this.init();
   },
   beforeUnmount(){
     window.removeEventListener('resize', this._onResize);
+    window.removeEventListener('keydown', this._onKeyDown);
     if (this.predictPreview) URL.revokeObjectURL(this.predictPreview);
     if (this.predictWorkPreview) URL.revokeObjectURL(this.predictWorkPreview);
     this.predictHistory.forEach(h => { if (h.thumb) URL.revokeObjectURL(h.thumb); });
   },
   methods:{
+    openLightbox(url, title){
+      if (url) this.lightbox = { url, title: title || '图片预览' };
+    },
+    closeLightbox(){
+      this.lightbox = { url: '', title: '' };
+    },
     toast(text, type='ok'){
       const id = ++this._toastSeq;
       this.toasts.push({id, text, type});
@@ -1928,6 +2007,8 @@ createApp({
         this.predictResult = pred;
         this.predictElapsedMs = elapsed;
         const thumbUrl = URL.createObjectURL(fileSnapshot);
+        this.predictResultThumb = thumbUrl;
+        this.predictResultFilename = fileSnapshot.name;
         this.predictHistory.unshift({
           id: ++this._histSeq,
           thumb: thumbUrl,
