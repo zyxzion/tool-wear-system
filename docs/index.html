@@ -2071,7 +2071,7 @@ const api = async (url, opts = {}) => {
     return { deleted: id };
   }
   if (url === '/api/records' && method === 'GET') {
-    return [...mockState.records].sort((a, b) => b.id - a.id);
+    return [...mockState.records].sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')) || (b.id - a.id));
   }
   if (url === '/api/records' && method === 'POST') {
     const tool = mockState.tools.find(t => t.id === Number(body.tool_id));

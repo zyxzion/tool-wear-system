@@ -46,7 +46,7 @@ def _out(r: MachiningRecord):
 def list_records(tool_id: int = None, db: Session = Depends(get_db), u=Depends(current_user)):
     q = db.query(MachiningRecord)
     if tool_id: q = q.filter(MachiningRecord.tool_id == tool_id)
-    return [_out(r) for r in q.order_by(MachiningRecord.id.desc()).all()]
+    return [_out(r) for r in q.order_by(MachiningRecord.created_at.desc(), MachiningRecord.id.desc()).all()]
 
 
 @router.post("")
