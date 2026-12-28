@@ -501,6 +501,30 @@ label.field {
 .fleet-table tbody tr { cursor: pointer; }
 .fleet-table tbody tr.is-selected td { background: var(--accent-bg); }
 .fleet-table tbody tr.is-selected .mono-code { color: var(--accent); }
+.dash-retired {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border-strong);
+}
+.dash-retired-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.dash-retired-link {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-sec);
+  cursor: pointer;
+  text-decoration: none;
+}
+.dash-retired-link:hover { color: var(--accent); }
+.fleet-table.is-retired-table tbody tr td { color: var(--text-sec); padding-top: 9px; padding-bottom: 9px; }
 
 /* ===== 图表 ===== */
 .chart { width: 100%; height: 280px; }
@@ -1228,7 +1252,7 @@ tbody tr:hover td { background: var(--surface-2); }
             <div class="panel-head">
               <div>
                 <h2>刀具状态一览</h2>
-                <div class="panel-sub">仅展示在役刀具，点击行切换右侧趋势</div>
+                <div class="panel-sub">点击行切换右侧单刀损耗趋势</div>
               </div>
             </div>
             <div class="table-wrap">
@@ -1249,10 +1273,33 @@ tbody tr:hover td { background: var(--surface-2); }
                     <td class="mono" :class="{'vb-crit': t.life.severe_wear}">{{ t.life.latest_vb!=null ? t.life.latest_vb.toFixed(3)+' mm' : '-' }}</td>
                   </tr>
                   <tr v-if="!activeTools.length">
-                    <td colspan="4" class="empty-row">当前无在役刀具，已报废档案请至「刀具管理」查看</td>
+                    <td colspan="4" class="empty-row">当前无在役刀具</td>
                   </tr>
                 </tbody>
               </table>
+            </div>
+            <div class="dash-retired" v-if="retiredTools.length">
+              <div class="dash-retired-head">
+                <span>已报废归档（{{ retiredTools.length }}）</span>
+                <a class="dash-retired-link" @click="switchPage('tools')">去刀具管理查看 →</a>
+              </div>
+              <div class="table-wrap">
+                <table class="fleet-table is-retired-table">
+                  <tbody>
+                    <tr v-for="t in retiredTools" :key="t.id" :class="{'is-selected': trendTool===t.id}" @click="selectFleetTool(t.id)">
+                      <td><span class="mono-code">{{ t.code }}</span></td>
+                      <td><span class="tag neutral">{{ t.status }}</span></td>
+                      <td>
+                        <div class="progress-cell">
+                          <span class="progress"><i :class="lifeClass(t.life.remaining_ratio)" :style="{width: clampPct(t.life.remaining_ratio)+'%'}"></i></span>
+                          <span class="mono" style="font-size:12px">{{ t.life.remaining_min }}/{{ Math.round(t.life.used_min + t.life.remaining_min) }}m ({{ (t.life.remaining_ratio*100).toFixed(0) }}%)</span>
+                        </div>
+                      </td>
+                      <td class="mono" :class="{'vb-crit': t.life.severe_wear}">{{ t.life.latest_vb!=null ? t.life.latest_vb.toFixed(3)+' mm' : '-' }}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
 
@@ -1264,7 +1311,12 @@ tbody tr:hover td { background: var(--surface-2); }
               </div>
               <div class="toolbar-left">
                 <select v-model.number="trendTool" @change="loadTrend" class="filter-select" aria-label="选择刀具">
-                  <option v-for="t in activeTools" :key="t.id" :value="t.id">{{ t.code }} · {{ t.type || '刀具' }}</option>
+                  <optgroup label="在役刀具" v-if="activeTools.length">
+                    <option v-for="t in activeTools" :key="t.id" :value="t.id">{{ t.code }} · {{ t.type || '刀具' }}</option>
+                  </optgroup>
+                  <optgroup label="已报废归档" v-if="retiredTools.length">
+                    <option v-for="t in retiredTools" :key="t.id" :value="t.id">{{ t.code }} · {{ t.type || '刀具' }}</option>
+                  </optgroup>
                 </select>
                 <div class="inline-summary" v-if="selectedTrendTool">
                   <span>已用 <strong>{{ selectedTrendTool.life.used_min }}</strong> min</span>
@@ -1880,6 +1932,9 @@ createApp({
     activeTools(){
       return this.sortedTools.filter(t => t.status !== '已报废');
     },
+    retiredTools(){
+      return this.toolList.filter(t => t.status === '已报废').sort((a, b) => a.id - b.id);
+    },
     filteredActiveTools(){
       const kw = this.toolSearch.toLowerCase();
       return this.activeTools.filter(t => {
@@ -1890,10 +1945,7 @@ createApp({
     },
     filteredRetiredTools(){
       const kw = this.toolSearch.toLowerCase();
-      return this.toolList
-        .filter(t => t.status === '已报废')
-        .sort((a, b) => a.id - b.id)
-        .filter(t => !kw || [t.code, t.type, t.spec].some(v => (v||'').toLowerCase().includes(kw)));
+      return this.retiredTools.filter(t => !kw || [t.code, t.type, t.spec].some(v => (v||'').toLowerCase().includes(kw)));
     },
     filteredRecords(){
       if (!this.recFilterTool) return this.recordList;
@@ -1988,9 +2040,9 @@ createApp({
     async loadDash(){ this.dash = await api('/api/dashboard'); },
     async loadTools(){
       this.toolList = await api('/api/tools');
-      const active = this.activeTools;
-      if (!active.length) this.trendTool = null;
-      else if (!this.trendTool || !active.some(t => t.id === this.trendTool)) this.trendTool = active[0].id;
+      if (!this.trendTool || !this.toolList.some(t => t.id === this.trendTool)) {
+        this.trendTool = (this.activeTools[0] && this.activeTools[0].id) || (this.toolList[0] && this.toolList[0].id) || null;
+      }
       if (!this.predictTool && this.toolList.length) this.predictTool=this.toolList[0].id;
       if (!this.recForm.tool_id && this.toolList.length) this.recForm.tool_id=this.toolList[0].id;
     },
