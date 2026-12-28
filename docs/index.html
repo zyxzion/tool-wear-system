@@ -1209,13 +1209,6 @@ tbody tr:hover td { background: var(--surface-2); }
     <header class="app-header">
       <div class="header-inner">
         <div class="header-left">
-          <a class="brand" @click="switchPage('dashboard')">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="3"></circle>
-              <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"></path>
-            </svg>
-            <span class="brand-name">ToolWear</span>
-          </a>
           <nav class="top-nav" aria-label="主导航">
             <a v-for="m in menus" :key="m.key" class="nav-tab" :class="{active: page===m.key}" tabindex="0" @click="switchPage(m.key)" @keyup.enter="switchPage(m.key)">
               <span>{{ m.name }}</span>
