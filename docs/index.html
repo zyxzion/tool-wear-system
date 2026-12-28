@@ -1226,7 +1226,7 @@ tbody tr.is-retired:hover { opacity: 1; }
             <div class="panel-head">
               <div>
                 <h2>刀具状态一览</h2>
-                <div class="panel-sub">点击行切换右侧单刀损耗趋势</div>
+                <div class="panel-sub">仅展示在役刀具，点击行切换右侧趋势</div>
               </div>
             </div>
             <div class="table-wrap">
@@ -1235,7 +1235,7 @@ tbody tr.is-retired:hover { opacity: 1; }
                   <tr><th>编号</th><th>状态</th><th>剩余寿命</th><th>最新 VB</th></tr>
                 </thead>
                 <tbody>
-                  <tr v-for="t in sortedTools" :key="t.id" :class="{'is-selected': trendTool===t.id, 'is-retired': t.status==='已报废'}" @click="selectFleetTool(t.id)">
+                  <tr v-for="t in activeTools" :key="t.id" :class="{'is-selected': trendTool===t.id}" @click="selectFleetTool(t.id)">
                     <td><span class="mono-code">{{ t.code }}</span></td>
                     <td><span class="tag" :class="toolStatusClass(t.status)">{{ t.status }}</span></td>
                     <td>
@@ -1246,8 +1246,8 @@ tbody tr.is-retired:hover { opacity: 1; }
                     </td>
                     <td class="mono" :class="{'vb-crit': t.life.severe_wear}">{{ t.life.latest_vb!=null ? t.life.latest_vb.toFixed(3)+' mm' : '-' }}</td>
                   </tr>
-                  <tr v-if="!toolList.length">
-                    <td colspan="4" class="empty-row">暂无刀具数据</td>
+                  <tr v-if="!activeTools.length">
+                    <td colspan="4" class="empty-row">当前无在役刀具，已报废档案请至「刀具管理」查看</td>
                   </tr>
                 </tbody>
               </table>
@@ -1262,7 +1262,7 @@ tbody tr.is-retired:hover { opacity: 1; }
               </div>
               <div class="toolbar-left">
                 <select v-model.number="trendTool" @change="loadTrend" class="filter-select" aria-label="选择刀具">
-                  <option v-for="t in toolList" :key="t.id" :value="t.id">{{ toolLabel(t) }}</option>
+                  <option v-for="t in activeTools" :key="t.id" :value="t.id">{{ toolLabel(t) }}</option>
                 </select>
                 <div class="inline-summary" v-if="selectedTrendTool">
                   <span>已用 <strong>{{ selectedTrendTool.life.used_min }}</strong> min</span>
@@ -2031,6 +2031,9 @@ createApp({
       const rank = s => s === '待更换' ? 0 : (s === '已报废' ? 2 : 1);
       return [...this.toolList].sort((a, b) => rank(a.status) - rank(b.status) || a.id - b.id);
     },
+    activeTools(){
+      return this.sortedTools.filter(t => t.status !== '已报废');
+    },
     filteredTools(){
       const kw = this.toolSearch.toLowerCase();
       return this.sortedTools.filter(t => {
@@ -2158,7 +2161,9 @@ createApp({
     async loadDash(){ this.dash = await api('/api/dashboard'); },
     async loadTools(){
       this.toolList = await api('/api/tools');
-      if (!this.trendTool && this.toolList.length) this.trendTool=this.toolList[0].id;
+      const active = this.activeTools;
+      if (!active.length) this.trendTool = null;
+      else if (!this.trendTool || !active.some(t => t.id === this.trendTool)) this.trendTool = active[0].id;
       if (!this.predictTool && this.toolList.length) this.predictTool=this.toolList[0].id;
       if (!this.recForm.tool_id && this.toolList.length) this.recForm.tool_id=this.toolList[0].id;
     },
