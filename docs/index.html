@@ -595,8 +595,6 @@ td {
 }
 tbody tr:last-child td { border-bottom: none; }
 tbody tr:hover td { background: var(--surface-2); }
-tbody tr.is-retired { opacity: 0.62; transition: opacity 140ms ease-out; }
-tbody tr.is-retired:hover { opacity: 1; }
 .empty-row {
   text-align: center;
   padding: 32px 16px;
@@ -1280,77 +1278,144 @@ tbody tr.is-retired:hover { opacity: 1; }
       </section>
 
       <!-- ===== 2. 刀具管理 ===== -->
-      <section v-if="page==='tools'" class="panel">
-        <div class="toolbar">
-          <div class="toolbar-left">
-            <input v-model.trim="toolSearch" class="search-input" placeholder="搜索编号、类型或规格…">
-            <div class="pills">
-              <button v-for="st in ['全部','在用','待更换','已报废']" :key="st" type="button" class="pill" :class="{active: toolFilter===st}" @click="toolFilter=st">
-                {{ st }}<span class="cnt">({{ st==='全部' ? toolList.length : statusCount(st) }})</span>
-              </button>
+      <section v-if="page==='tools'">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>在役刀具</h2>
+              <div class="panel-sub">当前服役与待更换刀具，按处理优先级自动排序</div>
+            </div>
+            <button v-if="role==='admin'" @click="showToolForm=!showToolForm">{{ showToolForm ? '收起表单' : '+ 新增刀具' }}</button>
+          </div>
+
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <input v-model.trim="toolSearch" class="search-input" placeholder="搜索编号、类型或规格…">
+              <div class="pills">
+                <button v-for="st in ['全部','待更换','在用']" :key="st" type="button" class="pill" :class="{active: toolFilter===st}" @click="toolFilter=st">
+                  {{ st }}<span class="cnt">({{ st==='全部' ? activeTools.length : statusCount(st) }})</span>
+                </button>
+              </div>
             </div>
           </div>
-          <button v-if="role==='admin'" @click="showToolForm=!showToolForm">{{ showToolForm ? '收起表单' : '+ 新增刀具' }}</button>
-        </div>
 
-        <div v-if="showToolForm && role==='admin'" class="form-panel">
-          <div class="form-grid">
-            <label class="field">刀具编号 *<input v-model.trim="toolForm.code" placeholder="如 M03 精铣刀"></label>
-            <label class="field">类型<input v-model.trim="toolForm.type" placeholder="铣刀 / 车刀 / 钻头"></label>
-            <label class="field">规格<input v-model.trim="toolForm.spec" placeholder="如 Φ12 4刃"></label>
-            <label class="field">入库日期<input v-model="toolForm.entry_date" type="date"></label>
-            <label class="field">额定寿命 T₀ (min)<input v-model.number="toolForm.rated_life_min" type="number" min="1"></label>
-            <div><button style="width:100%" @click="saveTool">保存刀具</button></div>
+          <div v-if="showToolForm && role==='admin'" class="form-panel">
+            <div class="form-grid">
+              <label class="field">刀具编号 *<input v-model.trim="toolForm.code" placeholder="如 M03 精铣刀"></label>
+              <label class="field">类型<input v-model.trim="toolForm.type" placeholder="铣刀 / 车刀 / 钻头"></label>
+              <label class="field">规格<input v-model.trim="toolForm.spec" placeholder="如 Φ12 4刃"></label>
+              <label class="field">入库日期<input v-model="toolForm.entry_date" type="date"></label>
+              <label class="field">额定寿命 T₀ (min)<input v-model.number="toolForm.rated_life_min" type="number" min="1"></label>
+              <div><button style="width:100%" @click="saveTool">保存刀具</button></div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>编号</th><th>类型 / 规格</th><th>额定 / 修正寿命</th><th>已用 (min)</th>
+                  <th>剩余寿命</th><th>最新 VB</th><th>状态</th><th v-if="role==='admin'">操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="t in filteredActiveTools" :key="t.id">
+                  <td><span class="mono-code">{{ t.code }}</span></td>
+                  <td>
+                    <div>{{ t.type || '-' }}</div>
+                    <div class="muted" style="font-size:12px">{{ t.spec || '未填规格' }}</div>
+                  </td>
+                  <td class="mono">{{ t.rated_life_min }} / {{ t.life.corrected_life_min }} min</td>
+                  <td class="mono">{{ t.life.used_min }}</td>
+                  <td>
+                    <div class="progress-cell">
+                      <span class="progress"><i :class="lifeClass(t.life.remaining_ratio)" :style="{width: Math.min(100, Math.max(0, t.life.remaining_ratio*100))+'%'}"></i></span>
+                      <span class="mono">{{ t.life.remaining_min }} min</span>
+                      <span class="muted mono">({{ (t.life.remaining_ratio*100).toFixed(0) }}%)</span>
+                    </div>
+                  </td>
+                  <td class="mono">
+                    <span v-if="t.life.latest_vb!=null" :class="{'vb-crit': t.life.latest_vb>=0.3}">
+                      {{ t.life.latest_vb.toFixed(3) }} mm
+                    </span>
+                    <span v-else class="muted">-</span>
+                  </td>
+                  <td>
+                    <select v-if="role==='admin'" class="status-select" :class="toolStatusClass(t.status)" :value="t.status" @change="updateToolStatus(t, $event.target.value, $event)" aria-label="更新刀具状态">
+                      <option value="在用">在用</option>
+                      <option value="待更换">待更换</option>
+                      <option value="已报废">已报废</option>
+                    </select>
+                    <span v-else class="tag" :class="toolStatusClass(t.status)">{{ t.status }}</span>
+                  </td>
+                  <td v-if="role==='admin'">
+                    <button class="danger sm" @click="delTool(t.id)">删除</button>
+                  </td>
+                </tr>
+                <tr v-if="filteredActiveTools.length===0">
+                  <td :colspan="role==='admin'?8:7" class="empty-row">没有符合筛选条件的在役刀具。</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
 
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>编号</th><th>类型 / 规格</th><th>额定 / 修正寿命</th><th>已用 (min)</th>
-                <th>剩余寿命</th><th>最新 VB</th><th>状态</th><th v-if="role==='admin'">操作</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="t in filteredTools" :key="t.id" :class="{'is-retired': t.status==='已报废'}">
-                <td><span class="mono-code">{{ t.code }}</span></td>
-                <td>
-                  <div>{{ t.type || '-' }}</div>
-                  <div class="muted" style="font-size:12px">{{ t.spec || '未填规格' }}</div>
-                </td>
-                <td class="mono">{{ t.rated_life_min }} / {{ t.life.corrected_life_min }} min</td>
-                <td class="mono">{{ t.life.used_min }}</td>
-                <td>
-                  <div class="progress-cell">
-                    <span class="progress"><i :class="lifeClass(t.life.remaining_ratio)" :style="{width: Math.min(100, Math.max(0, t.life.remaining_ratio*100))+'%'}"></i></span>
-                    <span class="mono">{{ t.life.remaining_min }} min</span>
-                    <span class="muted mono">({{ (t.life.remaining_ratio*100).toFixed(0) }}%)</span>
-                  </div>
-                </td>
-                <td class="mono">
-                  <span v-if="t.life.latest_vb!=null" :class="{'vb-crit': t.life.latest_vb>=0.3}">
-                    {{ t.life.latest_vb.toFixed(3) }} mm
-                  </span>
-                  <span v-else class="muted">-</span>
-                </td>
-                <td>
-                  <select v-if="role==='admin'" class="status-select" :class="toolStatusClass(t.status)" :value="t.status" @change="updateToolStatus(t, $event.target.value, $event)" aria-label="更新刀具状态">
-                    <option value="在用">在用</option>
-                    <option value="待更换">待更换</option>
-                    <option value="已报废">已报废</option>
-                  </select>
-                  <span v-else class="tag" :class="toolStatusClass(t.status)">{{ t.status }}</span>
-                </td>
-                <td v-if="role==='admin'">
-                  <button class="danger sm" @click="delTool(t.id)">删除</button>
-                </td>
-              </tr>
-              <tr v-if="filteredTools.length===0">
-                <td :colspan="role==='admin'?8:7" class="empty-row">没有符合筛选条件的刀具记录。</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>已报废归档</h2>
+              <div class="panel-sub">已退出产线的历史刀具，保留加工与预警记录供质量追溯</div>
+            </div>
+            <span class="tag no-dot neutral">共 {{ filteredRetiredTools.length }} 把</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>编号</th><th>类型 / 规格</th><th>额定 / 修正寿命</th><th>已用 (min)</th>
+                  <th>剩余寿命</th><th>最新 VB</th><th>状态</th><th v-if="role==='admin'">操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="t in filteredRetiredTools" :key="t.id">
+                  <td><span class="mono-code">{{ t.code }}</span></td>
+                  <td>
+                    <div>{{ t.type || '-' }}</div>
+                    <div class="muted" style="font-size:12px">{{ t.spec || '未填规格' }}</div>
+                  </td>
+                  <td class="mono">{{ t.rated_life_min }} / {{ t.life.corrected_life_min }} min</td>
+                  <td class="mono">{{ t.life.used_min }}</td>
+                  <td>
+                    <div class="progress-cell">
+                      <span class="progress"><i :class="lifeClass(t.life.remaining_ratio)" :style="{width: Math.min(100, Math.max(0, t.life.remaining_ratio*100))+'%'}"></i></span>
+                      <span class="mono">{{ t.life.remaining_min }} min</span>
+                      <span class="muted mono">({{ (t.life.remaining_ratio*100).toFixed(0) }}%)</span>
+                    </div>
+                  </td>
+                  <td class="mono">
+                    <span v-if="t.life.latest_vb!=null" :class="{'vb-crit': t.life.latest_vb>=0.3}">
+                      {{ t.life.latest_vb.toFixed(3) }} mm
+                    </span>
+                    <span v-else class="muted">-</span>
+                  </td>
+                  <td>
+                    <select v-if="role==='admin'" class="status-select" :class="toolStatusClass(t.status)" :value="t.status" @change="updateToolStatus(t, $event.target.value, $event)" aria-label="更新刀具状态">
+                      <option value="在用">在用</option>
+                      <option value="待更换">待更换</option>
+                      <option value="已报废">已报废</option>
+                    </select>
+                    <span v-else class="tag" :class="toolStatusClass(t.status)">{{ t.status }}</span>
+                  </td>
+                  <td v-if="role==='admin'">
+                    <button class="danger sm" @click="delTool(t.id)">删除</button>
+                  </td>
+                </tr>
+                <tr v-if="filteredRetiredTools.length===0">
+                  <td :colspan="role==='admin'?8:7" class="empty-row">{{ toolSearch ? '没有匹配的已报废刀具。' : '暂无已报废刀具。' }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
@@ -2034,13 +2099,20 @@ createApp({
     activeTools(){
       return this.sortedTools.filter(t => t.status !== '已报废');
     },
-    filteredTools(){
+    filteredActiveTools(){
       const kw = this.toolSearch.toLowerCase();
-      return this.sortedTools.filter(t => {
+      return this.activeTools.filter(t => {
         if (this.toolFilter !== '全部' && t.status !== this.toolFilter) return false;
         if (!kw) return true;
         return [t.code, t.type, t.spec].some(v => (v||'').toLowerCase().includes(kw));
       });
+    },
+    filteredRetiredTools(){
+      const kw = this.toolSearch.toLowerCase();
+      return this.toolList
+        .filter(t => t.status === '已报废')
+        .sort((a, b) => a.id - b.id)
+        .filter(t => !kw || [t.code, t.type, t.spec].some(v => (v||'').toLowerCase().includes(kw)));
     },
     filteredRecords(){
       if (!this.recFilterTool) return this.recordList;
