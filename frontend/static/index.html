@@ -1307,7 +1307,7 @@ tbody tr:hover td { background: var(--surface-2); }
             <div class="panel-head">
               <div>
                 <h2>单刀具损耗趋势</h2>
-                <div class="panel-sub">横轴为累计加工时长，红区为 ISO 3685 换刀线（≥ 0.30 mm）</div>
+                <div class="panel-sub">{{ selectedTrendTool && selectedTrendTool.status==='已报废' ? '已报废历史轨迹（虚线归档，不再更新），红区为 ISO 3685 换刀线（≥ 0.30 mm）' : '横轴为累计加工时长，红区为 ISO 3685 换刀线（≥ 0.30 mm）' }}</div>
               </div>
               <div class="toolbar-left">
                 <select v-model.number="trendTool" @change="loadTrend" class="filter-select" aria-label="选择刀具">
@@ -1319,9 +1319,16 @@ tbody tr:hover td { background: var(--surface-2); }
                   </optgroup>
                 </select>
                 <div class="inline-summary" v-if="selectedTrendTool">
-                  <span>已用 <strong>{{ selectedTrendTool.life.used_min }}</strong> min</span>
-                  <span>剩余 <strong>{{ selectedTrendTool.life.remaining_min }}</strong> min</span>
-                  <span>VB <strong :class="{'vb-crit': selectedTrendTool.life.severe_wear}">{{ selectedTrendTool.life.latest_vb!=null ? selectedTrendTool.life.latest_vb.toFixed(3)+' mm' : '-' }}</strong></span>
+                  <template v-if="selectedTrendTool.status==='已报废'">
+                    <span class="tag no-dot neutral">历史归档</span>
+                    <span>累计 <strong>{{ selectedTrendTool.life.used_min }}</strong> min</span>
+                    <span>报废终值 VB <strong :class="{'vb-crit': selectedTrendTool.life.severe_wear}">{{ selectedTrendTool.life.latest_vb!=null ? selectedTrendTool.life.latest_vb.toFixed(3)+' mm' : '-' }}</strong></span>
+                  </template>
+                  <template v-else>
+                    <span>已用 <strong>{{ selectedTrendTool.life.used_min }}</strong> min</span>
+                    <span>剩余 <strong>{{ selectedTrendTool.life.remaining_min }}</strong> min</span>
+                    <span>VB <strong :class="{'vb-crit': selectedTrendTool.life.severe_wear}">{{ selectedTrendTool.life.latest_vb!=null ? selectedTrendTool.life.latest_vb.toFixed(3)+' mm' : '-' }}</strong></span>
+                  </template>
                 </div>
               </div>
             </div>
@@ -2251,12 +2258,14 @@ createApp({
     renderTrend(points){
       const tc = this.getChart('chartTrend');
       if (!tc) return;
+      const isRetired = Boolean(this.selectedTrendTool && this.selectedTrendTool.status === '已报废');
+      const lastIdx = points.length - 1;
       const vals = points.map(p => p.wear_vb == null ? NaN : Number(p.wear_vb)).filter(v => isFinite(v));
       const peak = vals.length ? Math.max(...vals) : 0;
       const exceeded = peak >= 0.3;
       const yMax = Math.max(0.42, Number((Math.ceil((peak + 0.08) * 20) / 20).toFixed(2)));
-      const lineColor = exceeded ? '#DC2626' : '#2563EB';
-      const areaColor = exceeded ? 'rgba(220, 38, 38, 0.08)' : 'rgba(37, 99, 235, 0.08)';
+      const lineColor = isRetired ? '#64748B' : (exceeded ? '#DC2626' : '#2563EB');
+      const areaColor = isRetired ? 'rgba(100, 116, 139, 0.06)' : (exceeded ? 'rgba(220, 38, 38, 0.08)' : 'rgba(37, 99, 235, 0.08)');
       tc.setOption({
         backgroundColor:'transparent',
         legend:{show:false},
@@ -2273,9 +2282,19 @@ createApp({
             const dateStr = pt.date ? String(pt.date).slice(0, 16) : '-';
             const vb = pt.wear_vb == null ? null : Number(pt.wear_vb);
             const vbText = vb != null && isFinite(vb) ? vb.toFixed(3) + ' mm' : '未测量';
-            const state = vb != null && vb >= 0.3 ? ' <span style="color:#B91C1C;font-weight:600">（已超换刀线）</span>' : (vb != null ? ' <span style="color:#15803D">（正常）</span>' : '');
+            const archiveTag = isRetired ? ' <span style="color:#64748B;font-weight:500">· 已报废归档</span>' : '';
+            let state = '';
+            if (isRetired && idx === lastIdx) {
+              state = vb != null && vb >= 0.3
+                ? ' <span style="color:#991B1B;font-weight:600">（已超换刀线 · 报废）</span>'
+                : ' <span style="color:#475569;font-weight:600">（报废终值）</span>';
+            } else if (vb != null && vb >= 0.3) {
+              state = ' <span style="color:#B91C1C;font-weight:600">（已超换刀线）</span>';
+            } else if (vb != null) {
+              state = ' <span style="color:#15803D">（正常）</span>';
+            }
             const spd = pt.speed ? `<br/>切削速度：${pt.speed} m/min` : '';
-            return `<div style="line-height:1.6"><strong>${dateStr}</strong><br/>累计加工：<strong>${pt.cum_min} min</strong><br/>磨损量 VB：<strong>${vbText}</strong>${state}${spd}</div>`;
+            return `<div style="line-height:1.6"><strong>${dateStr}</strong>${archiveTag}<br/>累计加工：<strong>${pt.cum_min} min</strong><br/>磨损量 VB：<strong>${vbText}</strong>${state}${spd}</div>`;
           }
         },
         grid:{left:52, right:24, top:36, bottom:36},
@@ -2302,7 +2321,7 @@ createApp({
           connectNulls:true,
           symbol:'circle',
           symbolSize:8,
-          lineStyle:{width:2.5, color:lineColor},
+          lineStyle:{width:isRetired ? 2.2 : 2.5, type:isRetired ? 'dashed' : 'solid', color:lineColor},
           areaStyle:{color:areaColor},
           label:{
             show:true,
@@ -2313,10 +2332,44 @@ createApp({
             fontFamily:'JetBrains Mono, monospace',
             formatter: p => (p.value != null && isFinite(Number(p.value))) ? Number(p.value).toFixed(3) + ' mm' : ''
           },
-          data: points.map(p => {
+          data: points.map((p, idx) => {
             const v = p.wear_vb == null ? null : Number(p.wear_vb);
             const over = v != null && isFinite(v) && v >= 0.3;
             const nearLine = v != null && isFinite(v) && v >= 0.24 && v < 0.3;
+            if (isRetired) {
+              const isEnd = idx === lastIdx;
+              if (isEnd) {
+                return {
+                  value: v,
+                  symbol: 'diamond',
+                  symbolSize: 11,
+                  itemStyle:{color: over ? '#991B1B' : '#475569', borderColor:'#FFFFFF', borderWidth:2},
+                  label:{
+                    position: nearLine ? 'bottom' : 'top',
+                    color: over ? '#991B1B' : '#334155',
+                    backgroundColor: over ? 'rgba(254, 242, 242, 0.94)' : 'rgba(241, 245, 249, 0.94)',
+                    borderColor: over ? '#FECACA' : '#CBD5E1',
+                    borderWidth: 1,
+                    padding:[2, 5],
+                    borderRadius:4,
+                    formatter: () => (v != null && isFinite(v)) ? v.toFixed(3) + ' mm · 报废' : ''
+                  }
+                };
+              }
+              return {
+                value: v,
+                symbol: 'emptyCircle',
+                symbolSize: 8,
+                itemStyle:{color:'#FFFFFF', borderColor:'#64748B', borderWidth:2},
+                label:{
+                  position: nearLine ? 'bottom' : 'top',
+                  color:'#475569',
+                  backgroundColor:'rgba(255, 255, 255, 0.90)',
+                  padding:[1, 4],
+                  borderRadius:3
+                }
+              };
+            }
             return {
               value: v,
               itemStyle:{color: over ? '#DC2626' : '#2563EB', borderColor:'#FFFFFF', borderWidth:2},
@@ -2331,14 +2384,14 @@ createApp({
           }),
           markArea:{
             silent:true,
-            itemStyle:{color:'rgba(220, 38, 38, 0.07)'},
+            itemStyle:{color:isRetired ? 'rgba(220, 38, 38, 0.04)' : 'rgba(220, 38, 38, 0.07)'},
             data:[[{yAxis:0.3}, {yAxis:yMax}]]
           },
           markLine:{
             silent:true,
             symbol:'none',
             data:[{yAxis:0.3}],
-            lineStyle:{color:'#DC2626', type:'dashed', width:1.5},
+            lineStyle:{color:isRetired ? 'rgba(220, 38, 38, 0.55)' : '#DC2626', type:'dashed', width:1.5},
             label:{
               position:'insideStartTop',
               formatter:'换刀警戒线 0.30 mm',
