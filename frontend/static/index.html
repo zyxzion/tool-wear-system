@@ -1256,7 +1256,7 @@ tbody tr:hover td { background: var(--surface-2); }
             <div class="panel-head">
               <div>
                 <h2>单刀具损耗趋势</h2>
-                <div class="panel-sub">累计加工时长与后刀面磨损量 VB（ISO 3685：0.30 mm）</div>
+                <div class="panel-sub">横轴为累计加工时长，红区为 ISO 3685 换刀线（≥ 0.30 mm）</div>
               </div>
               <div class="toolbar-left">
                 <select v-model.number="trendTool" @change="loadTrend" class="filter-select" aria-label="选择刀具">
@@ -2112,26 +2112,101 @@ createApp({
     renderTrend(points){
       const tc = this.getChart('chartTrend');
       if (!tc) return;
-      const tip = { backgroundColor:'#FFFFFF', borderColor:'#CBD5E1', borderWidth:1, textStyle:{color:'#0F172A', fontSize:12}, extraCssText:'box-shadow:0 4px 12px rgba(15,23,42,0.08);' };
-      const maxVb = Math.max(0.5, ...points.map(p=>Number(p.wear_vb||0)*1.2));
+      const vals = points.map(p => p.wear_vb == null ? NaN : Number(p.wear_vb)).filter(v => isFinite(v));
+      const peak = vals.length ? Math.max(...vals) : 0;
+      const exceeded = peak >= 0.3;
+      const yMax = Math.max(0.42, Number((Math.ceil((peak + 0.08) * 20) / 20).toFixed(2)));
+      const lineColor = exceeded ? '#DC2626' : '#2563EB';
+      const areaColor = exceeded ? 'rgba(220, 38, 38, 0.08)' : 'rgba(37, 99, 235, 0.08)';
       tc.setOption({
         backgroundColor:'transparent',
-        tooltip:Object.assign({trigger:'axis'}, tip),
-        legend:{top:0, data:['累计时长(min)','磨损量VB(mm)'], textStyle:{color:'#475569', fontSize:12}},
-        grid:{left:48, right:60, top:38, bottom:34},
-        xAxis:{type:'category', data:points.map(p=>p.date), axisLabel:{color:'#475569', fontSize:12}, axisLine:{lineStyle:{color:'#CBD5E1'}}},
-        yAxis:[
-          {type:'value', name:'min', nameTextStyle:{color:'#64748B', fontSize:12}, axisLabel:{color:'#475569', fontSize:12}, splitLine:{lineStyle:{color:'#F1F5F9'}}},
-          {type:'value', name:'mm', min:0, max:Number(maxVb.toFixed(2)), nameTextStyle:{color:'#64748B', fontSize:12}, axisLabel:{color:'#475569', fontSize:12}, splitLine:{show:false}}
-        ],
-        series:[
-          {name:'累计时长(min)', type:'line', smooth:true, data:points.map(p=>p.cum_min),
-           itemStyle:{color:'#2563EB'}, lineStyle:{width:2}, areaStyle:{color:'rgba(37, 99, 235, 0.08)'}},
-          {name:'磨损量VB(mm)', type:'line', smooth:true, yAxisIndex:1, data:points.map(p=>p.wear_vb),
-           itemStyle:{color:'#DC2626'}, lineStyle:{width:2.2},
-           markLine:{symbol:'none', data:[{yAxis:0.3}], lineStyle:{color:'#DC2626', type:'dashed', width:1.5}, label:{position:'insideEndTop', formatter:'ISO 3685 0.30 mm', color:'#B91C1C', fontSize:12, backgroundColor:'#FEF2F2', borderColor:'#FECACA', borderWidth:1, padding:[3,7], borderRadius:4}}}
-        ]
-      });
+        legend:{show:false},
+        tooltip:{
+          trigger:'axis',
+          backgroundColor:'#FFFFFF', borderColor:'#CBD5E1', borderWidth:1,
+          textStyle:{color:'#0F172A', fontSize:12},
+          extraCssText:'box-shadow:0 4px 12px rgba(15,23,42,0.08);',
+          formatter: params => {
+            const idx = params && params[0] ? params[0].dataIndex : -1;
+            const pt = points[idx];
+            if (!pt) return '';
+            const dateStr = pt.date ? String(pt.date).slice(0, 16) : '-';
+            const vb = pt.wear_vb == null ? null : Number(pt.wear_vb);
+            const vbText = vb != null && isFinite(vb) ? vb.toFixed(3) + ' mm' : '未测量';
+            const state = vb != null && vb >= 0.3 ? ' <span style="color:#B91C1C;font-weight:600">（已超换刀线）</span>' : (vb != null ? ' <span style="color:#15803D">（正常）</span>' : '');
+            const spd = pt.speed ? `<br/>切削速度：${pt.speed} m/min` : '';
+            return `<div style="line-height:1.6"><strong>${dateStr}</strong><br/>累计加工：<strong>${pt.cum_min} min</strong><br/>磨损量 VB：<strong>${vbText}</strong>${state}${spd}</div>`;
+          }
+        },
+        grid:{left:52, right:24, top:36, bottom:36},
+        xAxis:{
+          type:'category',
+          boundaryGap:true,
+          data:points.map(p=>`${p.cum_min} min`),
+          axisLabel:{color:'#475569', fontSize:12},
+          axisLine:{lineStyle:{color:'#CBD5E1'}}
+        },
+        yAxis:{
+          type:'value',
+          name:'VB (mm)',
+          min:0,
+          max:yMax,
+          nameTextStyle:{color:'#64748B', fontSize:12, padding:[0, 0, 0, 8]},
+          axisLabel:{color:'#475569', fontSize:12, formatter:v=>Number(v).toFixed(2)},
+          splitLine:{lineStyle:{color:'#F1F5F9'}}
+        },
+        series:[{
+          name:'磨损量 VB',
+          type:'line',
+          smooth:false,
+          connectNulls:true,
+          symbol:'circle',
+          symbolSize:8,
+          lineStyle:{width:2.5, color:lineColor},
+          areaStyle:{color:areaColor},
+          label:{
+            show:true,
+            position:'top',
+            distance:8,
+            fontSize:12,
+            fontWeight:600,
+            fontFamily:'JetBrains Mono, monospace',
+            formatter: p => (p.value != null && isFinite(Number(p.value))) ? Number(p.value).toFixed(3) + ' mm' : ''
+          },
+          data: points.map(p => {
+            const v = p.wear_vb == null ? null : Number(p.wear_vb);
+            const over = v != null && isFinite(v) && v >= 0.3;
+            return {
+              value: v,
+              itemStyle:{color: over ? '#DC2626' : '#2563EB', borderColor:'#FFFFFF', borderWidth:2},
+              label:{color: over ? '#B91C1C' : '#0F172A'}
+            };
+          }),
+          markArea:{
+            silent:true,
+            itemStyle:{color:'rgba(220, 38, 38, 0.07)'},
+            data:[[{yAxis:0.3}, {yAxis:yMax}]]
+          },
+          markLine:{
+            silent:true,
+            symbol:'none',
+            data:[{yAxis:0.3}],
+            lineStyle:{color:'#DC2626', type:'dashed', width:1.5},
+            label:{
+              position:'insideEndTop',
+              formatter:'换刀警戒线 0.30 mm',
+              color:'#B91C1C',
+              fontSize:12,
+              fontWeight:600,
+              backgroundColor:'#FEF2F2',
+              borderColor:'#FECACA',
+              borderWidth:1,
+              padding:[3, 7],
+              borderRadius:4
+            }
+          }
+        }]
+      }, true);
     },
   }
 }).mount('#app');
