@@ -2,6 +2,35 @@
 
 毕业设计配套程序：FastAPI 后端 + Vue3/ECharts 前端 + CLIP / ResNet18 / VLM 三层自动降级识别管道 + 机理定额寿命核算。
 
+## 工程架构与实测指标速览
+
+| 维度 | 实测指标 / 工程能力 | 口径与说明 |
+|---|---|---|
+| 10 折留一刀 CV（E3 双种子集成） | 折均 **`0.7562`** / 合并 **`0.7637`** | 较早期单模型 `0.7168` 提升 +3.94pp（未达开题 90% 目标，正文已如实说明） |
+| 未见刀具 T10 泛化 | **`48/56 = 85.71%`** | 早期单模型为 `44/56 = 78.6%` |
+| 选择性自动判定（`τ=0.95`） | 精度 **`96.77%`**（30/31，覆盖 55.4%） | 低置信样本自动转第 3 层 VLM 或人工复核 |
+| 真实 TCP/HTTP + MySQL 8.0.28 | 推理 P95 **`66.69ms`** / 看板 P95 **`13.74ms`** / 纯识别 **`36.14 RPS`** / 混合 **`117.32 RPS`** | `tests/real_http_result.json`（c=5，0 错误） |
+| 进程内 ASGI + SQLite WAL | 纯识别 **`38.79 RPS`**（c=10） / 混合 **`146.07 RPS`**（c=5） | `tests/concurrency_result.json`（独立口径，0 错误） |
+| 可观测性与弹性重试 | `trace_id` + 逐层 `timings_ms` + `GET /api/pipeline-metrics`（需鉴权） | 最近 200 次滚动窗口路由/降级/复核/P50/P95；VLM 对 `{429,500,502,503,504}` 与网络超时有界退避重试 |
+| 容器化与离线 CI | `Dockerfile`（CPU PyTorch + 非 root `appuser`）+ `docker-compose.yml` + GitHub Actions | `pytest -v tests/test_pipeline_harness.py`（零 GPU/外网） |
+
+### Docker 一键启动
+
+```bash
+# 1. MySQL 8.0 + FastAPI 完整编排（建议先配置 .env 覆盖默认口令与 SECRET_KEY）
+docker compose up --build
+
+# 2. 零数据库容器 SQLite 快速体验
+docker build -t tool-wear-system . && docker run --rm -p 8000:8000 tool-wear-system
+```
+
+### 离线 Harness 回归测试
+
+```bash
+pytest -v tests/test_pipeline_harness.py   # 6 路由 / trace_id / VLM 503 重试 / 指标接口鉴权
+python tests/test_phase2_pipeline.py       # 含本地 CLIP 与 T10 显微图的完整 Phase 2 回归
+```
+
 - **在线交互演示（GitHub Pages 纯前端模拟数据）**：https://zyxzion.github.io/tool-wear-system/
   > 说明：Pages 站点为纯静态前端演示（内置模拟数据与 6 个一键三层路由场景）；完整 FastAPI + MySQL/SQLite + 本地 CLIP + E3 ResNet18 双种子集成 + 云端 VLM 推理请在本地按下方「快速启动」运行。
 

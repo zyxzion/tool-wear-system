@@ -8,6 +8,7 @@ import base64
 import json
 import os
 import re
+import time
 import urllib.error
 import urllib.request
 from io import BytesIO
@@ -18,6 +19,7 @@ from PIL import Image
 from .. import config as cfg
 
 VALID_LEVELS = {"轻微", "中等", "严重", "无法识别"}
+TRANSIENT_HTTP_CODES = {429, 500, 502, 503, 504}
 
 _SYSTEM_PROMPT = (
     "你是 CNC 金属切削刀具磨损视觉检测专家。请严格根据输入图片判断是否属于切削刀具"
@@ -37,6 +39,14 @@ def _vlm_settings():
     model = (os.environ.get("VLM_MODEL") or cfg.VLM_MODEL or "").strip()
     timeout = float(os.environ.get("VLM_TIMEOUT_SEC") or cfg.VLM_TIMEOUT_SEC or 15)
     return base, key, model, timeout
+
+
+def _vlm_retry_settings():
+    raw_retries = os.environ.get("VLM_MAX_RETRIES")
+    raw_backoff = os.environ.get("VLM_RETRY_BACKOFF_S")
+    max_retries = int(raw_retries) if raw_retries is not None else int(getattr(cfg, "VLM_MAX_RETRIES", 2))
+    backoff_s = float(raw_backoff) if raw_backoff is not None else float(getattr(cfg, "VLM_RETRY_BACKOFF_S", 0.4))
+    return max(0, max_retries), max(0.0, backoff_s)
 
 
 def is_vlm_configured() -> bool:
@@ -79,7 +89,9 @@ def call_vlm(image_path: str, work_path: Optional[str] = None, context_hint: str
     """调用云端 OpenAI 兼容视觉大模型；未配置或网络/解析异常时安全返回 ok=False。"""
     base, key, model, timeout = _vlm_settings()
     if not (base and key and model):
-        return {"ok": False, "error": "VLM_NOT_CONFIGURED"}
+        return {"ok": False, "error": "VLM_NOT_CONFIGURED", "attempts": 0}
+
+    max_retries, backoff_s = _vlm_retry_settings()
 
     user_text = "请识别该刀具图片的磨损状态（仅输出 JSON）。"
     if context_hint:
@@ -111,15 +123,33 @@ def call_vlm(image_path: str, work_path: Optional[str] = None, context_hint: str
         },
         method="POST",
     )
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            body = json.loads(resp.read().decode("utf-8", errors="replace"))
-        msg_content = body["choices"][0]["message"]["content"]
-        parsed = _parse_vlm_json(msg_content)
-        parsed["ok"] = True
-        parsed["model"] = f"vlm:{model}"
-        return parsed
-    except urllib.error.HTTPError as exc:
-        return {"ok": False, "error": f"VLM_HTTP_{exc.code}"}
-    except Exception as exc:
-        return {"ok": False, "error": f"VLM_ERROR:{type(exc).__name__}"}
+
+    last_error = "VLM_ERROR:Unknown"
+    for attempt in range(1, max_retries + 2):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                body = json.loads(resp.read().decode("utf-8", errors="replace"))
+            msg_content = body["choices"][0]["message"]["content"]
+            parsed = _parse_vlm_json(msg_content)
+            parsed["ok"] = True
+            parsed["model"] = f"vlm:{model}"
+            parsed["attempts"] = attempt
+            return parsed
+        except urllib.error.HTTPError as exc:
+            last_error = f"VLM_HTTP_{exc.code}"
+            if exc.code in TRANSIENT_HTTP_CODES and attempt <= max_retries:
+                if backoff_s > 0:
+                    time.sleep(backoff_s * (2 ** (attempt - 1)))
+                continue
+            return {"ok": False, "error": last_error, "attempts": attempt}
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            last_error = f"VLM_ERROR:{type(exc).__name__}"
+            if attempt <= max_retries:
+                if backoff_s > 0:
+                    time.sleep(backoff_s * (2 ** (attempt - 1)))
+                continue
+            return {"ok": False, "error": last_error, "attempts": attempt}
+        except Exception as exc:
+            return {"ok": False, "error": f"VLM_ERROR:{type(exc).__name__}", "attempts": attempt}
+
+    return {"ok": False, "error": last_error, "attempts": max_retries + 1}

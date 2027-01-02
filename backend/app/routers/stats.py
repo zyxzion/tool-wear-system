@@ -6,6 +6,7 @@ from ..models import Tool, Alert, MachiningRecord, Prediction
 from .auth import current_user
 from ..services.life_calc import tool_life_summary
 from ..services.ml_baseline import train_baselines
+from ..services.recognition_pipeline import get_pipeline_telemetry
 from ..config import TAYLOR_N, BASE_SPEED_V0, LIFE_ALERT_RATIO
 
 router = APIRouter(prefix="/api", tags=["stats"])
@@ -97,3 +98,9 @@ def resolve_alert(
 def ml_compare(db: Session = Depends(get_db), u=Depends(current_user)):
     """跑一遍 sklearn 对照模型，返回回归与分类指标。"""
     return train_baselines(db)
+
+
+@router.get("/pipeline-metrics")
+def pipeline_metrics(u=Depends(current_user)):
+    """返回最近滚动窗口（200 次）的三层识别管道路由分布、降级率与分阶段延迟指标。"""
+    return get_pipeline_telemetry()

@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "feat/**"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  pipeline-harness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install lightweight test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install fastapi sqlalchemy pydantic pillow python-multipart numpy httpx pytest
+
+      - name: Syntax check modified backend modules
+        run: |
+          python -m py_compile backend/app/config.py backend/app/services/vlm_client.py backend/app/services/recognition_pipeline.py backend/app/routers/stats.py
+
+      - name: Run offline pipeline harness tests
+        run: pytest -v tests/test_pipeline_harness.py

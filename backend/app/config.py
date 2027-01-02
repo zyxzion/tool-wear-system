@@ -36,6 +36,8 @@ VLM_API_BASE = os.environ.get("VLM_API_BASE", "").strip()
 VLM_API_KEY = os.environ.get("VLM_API_KEY", "").strip()
 VLM_MODEL = os.environ.get("VLM_MODEL", "").strip()
 VLM_TIMEOUT_SEC = float(os.environ.get("VLM_TIMEOUT_SEC", "15"))
+VLM_MAX_RETRIES = int(os.environ.get("VLM_MAX_RETRIES", "2"))
+VLM_RETRY_BACKOFF_S = float(os.environ.get("VLM_RETRY_BACKOFF_S", "0.4"))
 
 UPLOAD_DIR = os.path.join(BASE_DIR, "uploads")
 MODEL_WEIGHTS = os.path.join(BASE_DIR, "model", "weights", "resnet18_wear.pt")

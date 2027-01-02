@@ -1,0 +1,50 @@
+# 部署提示：
+# 1. 生产或公网环境请在同目录创建 .env 覆盖 SECRET_KEY、MYSQL_ROOT_PASSWORD、MYSQL_PASSWORD 及 SEED_* 口令。
+# 2. 若想零数据库容器快速体验 SQLite 模式，可直接使用：
+#    docker build -t tool-wear-system . && docker run --rm -p 8000:8000 tool-wear-system
+
+services:
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-tool_wear}
+      MYSQL_USER: ${MYSQL_USER:-tool_wear}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-change_me_in_env}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-change_root_in_env}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u$$MYSQL_USER -p$$MYSQL_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    environment:
+      DATABASE_URL: mysql+pymysql://${MYSQL_USER:-tool_wear}:${MYSQL_PASSWORD:-change_me_in_env}@db:3306/${MYSQL_DATABASE:-tool_wear}
+      SECRET_KEY: ${SECRET_KEY:-replace-with-random-secret}
+      OOD_GATE_ENABLED: ${OOD_GATE_ENABLED:-1}
+      VLM_API_BASE: ${VLM_API_BASE:-}
+      VLM_API_KEY: ${VLM_API_KEY:-}
+      VLM_MODEL: ${VLM_MODEL:-}
+      VLM_MAX_RETRIES: ${VLM_MAX_RETRIES:-2}
+      VLM_RETRY_BACKOFF_S: ${VLM_RETRY_BACKOFF_S:-0.4}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-}
+      SEED_OPERATOR_PASSWORD: ${SEED_OPERATOR_PASSWORD:-}
+    volumes:
+      - app_uploads:/app/uploads
+      - app_data:/app/data
+
+volumes:
+  mysql_data:
+  app_uploads:
+  app_data:
